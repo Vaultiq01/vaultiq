@@ -1,0 +1,27 @@
+# Build & IDE outputs
+bin/
+obj/
+AppPackages/
+publish/
+release/
+.vs/
+.idea/
+*.user
+*.suo
+
+# Signing keys & secrets (never commit)
+signing/
+*.keystore
+*.jks
+*.pfx
+*.p12
+*.pem
+*.key
+
+# Unrelated sibling folders in local workspace
+Aktiekollen/
+stock-tracker/
+aktiesimulering.md
+website/
+brand-assets/
+STORE_PUBLISHING_GUIDE.md

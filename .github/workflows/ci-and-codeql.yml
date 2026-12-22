@@ -1,0 +1,72 @@
+name: CI & CodeQL Security Scan
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  schedule:
+    - cron: "0 4 * * 1"
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  unit-tests:
+    name: Core Crypto & Sync Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET 11 Preview/Release
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "11.0.x"
+          dotnet-quality: "preview"
+
+      - name: Run xUnit Test Suite
+        run: dotnet test tests/PasswordVault.Core.Tests/PasswordVault.Core.Tests.csproj -c Release --verbosity normal
+
+      - name: Syntax-check Browser Extension
+        run: |
+          node --check extension/background.js
+          node --check extension/content.js
+          node --check extension/popup.js
+
+  codeql-js:
+    name: CodeQL Static Analysis (Browser Extension)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Initialize CodeQL (JavaScript)
+        uses: github/codeql-action/init@v3
+        with:
+          languages: javascript-typescript
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v3
+
+  codeql-csharp:
+    name: CodeQL Static Analysis (Core C#)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "11.0.x"
+          dotnet-quality: "preview"
+
+      - name: Initialize CodeQL (C#)
+        uses: github/codeql-action/init@v3
+        with:
+          languages: csharp
+
+      - name: Build Core & Tests for Analysis
+        run: dotnet build tests/PasswordVault.Core.Tests/PasswordVault.Core.Tests.csproj -c Release
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v3

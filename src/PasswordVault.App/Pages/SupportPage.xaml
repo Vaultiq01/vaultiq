@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PasswordVault.App.Pages.SupportPage"
+             Title="Stöd Vaultiq"
+             BackgroundColor="{StaticResource VaultBackground}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16" MaximumWidthRequest="540" HorizontalOptions="Fill">
+
+            <!-- Hero Card -->
+            <Border BackgroundColor="{StaticResource VaultSurface}"
+                    Stroke="{StaticResource VaultBorder}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 18"
+                    Padding="22">
+                <VerticalStackLayout Spacing="12">
+                    <Image Source="vaultiq_logo.png"
+                           WidthRequest="60"
+                           HeightRequest="60"
+                           HorizontalOptions="Center" />
+
+                    <Label x:Name="HeroTitleLabel"
+                           Text="Stöd utvecklingen av Vaultiq"
+                           FontSize="21"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource VaultText}"
+                           HorizontalTextAlignment="Center" />
+
+                    <Label x:Name="HeroBodyLabel"
+                           Text="Vaultiq är 100 % lokalt, reklamfritt och spårar ingenting. Alla säkerhetsfunktioner är alltid gratis. Om appen hjälper dig i vardagen får du gärna skänka ett valfritt bidrag för att hålla projektet uppdaterat och underhållet!"
+                           FontSize="13"
+                           TextColor="{StaticResource VaultSecondaryText}"
+                           HorizontalTextAlignment="Center" />
+
+                    <Border BackgroundColor="{StaticResource VaultSurfaceAlt}"
+                            Stroke="{StaticResource Success}"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 10"
+                            Padding="10,6"
+                            HorizontalOptions="Center">
+                        <Label x:Name="VoluntaryBadgeLabel"
+                               Text="100 % frivilligt • Alla funktioner ingår alltid"
+                               FontSize="11"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource SuccessGlow}" />
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Website Support Card -->
+            <Border BackgroundColor="{StaticResource VaultSurface}"
+                    Stroke="{StaticResource Primary}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="18">
+                <VerticalStackLayout Spacing="10">
+                    <Label x:Name="WebsiteTitleLabel"
+                           Text="Donationssida online"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource VaultText}" />
+                    <Label x:Name="WebsiteHintLabel"
+                           Text="Öppna Vaultiqs webbsida för att välja belopp och betalningssätt tryggt i din webbläsare."
+                           FontSize="12"
+                           TextColor="{StaticResource VaultMutedText}" />
+
+                    <Button x:Name="OpenWebsiteButton"
+                            Text="Öppna donationssidan"
+                            BackgroundColor="{StaticResource Primary}"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            CornerRadius="12"
+                            HeightRequest="46"
+                            Clicked="OnOpenWebsiteClicked" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- External Platforms Card -->
+            <Border BackgroundColor="{StaticResource VaultSurface}"
+                    Stroke="{StaticResource VaultBorder}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="18">
+                <VerticalStackLayout Spacing="10">
+                    <Label x:Name="OtherMethodsLabel"
+                           Text="Andra sätt att stötta"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource VaultText}" />
+
+                    <Button x:Name="BuyMeACoffeeButton"
+                            Text="Buy Me a Coffee"
+                            BackgroundColor="{StaticResource VaultSurfaceAlt}"
+                            BorderColor="{StaticResource Warning}"
+                            BorderWidth="1"
+                            TextColor="{StaticResource Warning}"
+                            CornerRadius="10"
+                            HeightRequest="42"
+                            Clicked="OnOpenBuyMeACoffeeClicked" />
+
+                    <Button x:Name="GitHubSponsorsButton"
+                            Text="GitHub Sponsors"
+                            BackgroundColor="{StaticResource VaultSurfaceAlt}"
+                            BorderColor="{StaticResource VaultBorderStrong}"
+                            BorderWidth="1"
+                            TextColor="{StaticResource VaultText}"
+                            CornerRadius="10"
+                            HeightRequest="42"
+                            Clicked="OnOpenGitHubSponsorsClicked" />
+
+                    <Button x:Name="PayPalButton"
+                            Text="PayPal.me"
+                            BackgroundColor="{StaticResource VaultSurfaceAlt}"
+                            BorderColor="{StaticResource VaultBorderStrong}"
+                            BorderWidth="1"
+                            TextColor="{StaticResource VaultText}"
+                            CornerRadius="10"
+                            HeightRequest="42"
+                            Clicked="OnOpenPayPalClicked" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Feature Request / Feedback Card -->
+            <Border BackgroundColor="{StaticResource VaultSurface}"
+                    Stroke="{StaticResource VaultBorderStrong}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="18">
+                <VerticalStackLayout Spacing="10">
+                    <Label x:Name="FeatureTitleLabel"
+                           Text="Önska en funktion eller ge feedback"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource VaultText}" />
+                    <Label x:Name="FeatureHintLabel"
+                           Text="Har du en idé som skulle göra Vaultiq ännu bättre? Skriv här – ingen valvdata bifogas någonsin."
+                           FontSize="12"
+                           TextColor="{StaticResource VaultMutedText}" />
+
+                    <Entry x:Name="FeatureTitleEntry"
+                           Placeholder="Kort titel (t.ex. Stöd för hårdvarunyckel)"
+                           PlaceholderColor="{StaticResource Gray500}"
+                           TextColor="{StaticResource VaultText}"
+                           BackgroundColor="{StaticResource VaultSurfaceAlt}" />
+
+                    <Editor x:Name="FeatureBodyEditor"
+                            Placeholder="Beskriv funktionen eller problemet..."
+                            PlaceholderColor="{StaticResource Gray500}"
+                            TextColor="{StaticResource VaultText}"
+                            BackgroundColor="{StaticResource VaultSurfaceAlt}"
+                            HeightRequest="100" />
+
+                    <HorizontalStackLayout Spacing="8">
+                        <CheckBox x:Name="IncludeDeviceCheckBox"
+                                  IsChecked="True"
+                                  Color="{StaticResource Primary}" />
+                        <Label x:Name="IncludeDeviceLabel"
+                               Text="Inkludera plattform &amp; appversion (aldrig lösenord)"
+                               FontSize="12"
+                               TextColor="{StaticResource VaultSecondaryText}"
+                               VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                        <Button x:Name="SendEmailFeatureButton"
+                                Grid.Column="0"
+                                Text="Skicka via e-post"
+                                BackgroundColor="{StaticResource Primary}"
+                                TextColor="White"
+                                FontAttributes="Bold"
+                                CornerRadius="10"
+                                HeightRequest="42"
+                                Clicked="OnSendFeatureEmailClicked" />
+                        <Button x:Name="SendGitHubFeatureButton"
+                                Grid.Column="1"
+                                Text="Skapa på GitHub"
+                                BackgroundColor="{StaticResource VaultSurfaceAlt}"
+                                BorderColor="{StaticResource Tertiary}"
+                                BorderWidth="1"
+                                TextColor="{StaticResource TertiaryGlow}"
+                                CornerRadius="10"
+                                HeightRequest="42"
+                                Clicked="OnSendFeatureGitHubClicked" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Label x:Name="StatusLabel"
+                   FontSize="12"
+                   TextColor="{StaticResource SuccessGlow}"
+                   HorizontalTextAlignment="Center"
+                   IsVisible="False" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

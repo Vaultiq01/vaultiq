@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>Vaultiq-Setup</AssemblyName>
+    <ApplicationIcon>..\PasswordVault.App\Platforms\Windows\appicon.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\PasswordVault.App\Resources\Images\vaultiq_logo.png" LogicalName="VaultiqLogo.png" />
+    <EmbeddedResource Include="..\..\release\Vaultiq-Windows-win-x64.zip"
+                      LogicalName="VaultiqPayload.zip"
+                      Condition="Exists('..\..\release\Vaultiq-Windows-win-x64.zip')" />
+  </ItemGroup>
+
+</Project>

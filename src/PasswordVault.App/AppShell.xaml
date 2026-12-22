@@ -1,0 +1,22 @@
+<Shell
+    x:Class="PasswordVault.App.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:pages="clr-namespace:PasswordVault.App.Pages"
+    Shell.FlyoutBehavior="Disabled"
+    Shell.BackgroundColor="{StaticResource VaultBackground}"
+    Shell.ForegroundColor="{StaticResource VaultText}"
+    Shell.TitleColor="{StaticResource VaultText}"
+    Title="Vaultiq">
+
+    <ShellContent
+        Title="Lås upp"
+        ContentTemplate="{DataTemplate pages:UnlockPage}"
+        Route="UnlockPage" />
+
+    <ShellContent
+        Title="Vaultiq"
+        ContentTemplate="{DataTemplate pages:VaultListPage}"
+        Route="VaultListPage" />
+
+</Shell>

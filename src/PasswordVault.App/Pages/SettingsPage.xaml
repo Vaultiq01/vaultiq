@@ -1,0 +1,682 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PasswordVault.App.Pages.SettingsPage"
+             Title="Inställningar"
+             BackgroundColor="{StaticResource VaultBackground}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16" MaximumWidthRequest="560" HorizontalOptions="Fill">
+
+            <!-- Language -->
+            <Border BackgroundColor="{StaticResource VaultSurface}"
+                    Stroke="{StaticResource VaultBorder}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 14"
+                    Padding="16">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                    <VerticalStackLayout Grid.Column="0" Spacing="2">
+                        <Label x:Name="LanguageTitleLabel"
+                               Text="Språk / Language"
+                               FontSize="17"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource VaultText}" />
+                        <Label x:Name="LanguageHintLabel"
+                               Text="Välj språk för gränssnittet."
+                               FontSize="12"
+                               TextColor="{StaticResource VaultMutedText}" />
+                    </VerticalStackLayout>
+                    <Picker x:Name="LanguagePicker"
+                            Grid.Column="1"
+                            TextColor="{StaticResource TertiaryGlow}"
+                            BackgroundColor="{StaticResource VaultSurfaceAlt}"
+                            VerticalOptions="Center"
+                            SelectedIndexChanged="OnLanguagePickerChanged" />
+                </Grid>
+            </Border>
+
+            <!-- Android Autofill (Android 8.0+ only) -->
+            <Border x:Name="AndroidAutofillCard"
+                    BackgroundColor="{StaticResource VaultSurface}"
+                    Stroke="{StaticResource Tertiary}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 14"
+                    Padding="16"
+                    IsVisible="False">
+                <VerticalStackLayout Spacing="10">
+                    <Label x:Name="AndroidAutofillTitleLabel"
+                           Text="Android Autofyll"
+                           FontSize="17"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource VaultText}" />
+                    <Label x:Name="AndroidAutofillStatusLabel"
+                           Text="Låt Vaultiq fylla i användarnamn och lösenord i Chrome och andra appar."
+                           FontSize="13"
+                           TextColor="{StaticResource VaultMutedText}" />
+                    <Button x:Name="AndroidAutofillButton"
+                            Text="Öppna Android Autofyll-inställningar"
+                            BackgroundColor="{StaticResource Primary}"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            CornerRadius="10"
+                            HeightRequest="44"
+                            Clicked="OnOpenAndroidAutofillSettingsClicked" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Biometrics -->
+            <Border BackgroundColor="{StaticResource VaultSurface}"
+                    Stroke="{StaticResource VaultBorder}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 14"
+                    Padding="16">
+                <VerticalStackLayout Spacing="10">
+                    <Label x:Name="BiometricTitleLabel"
+                           Text="Biometrisk upplåsning"
+                           FontSize="17"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource VaultText}" />
+                    <Label x:Name="BiometricStatusLabel"
+                           FontSize="13"
+                           TextColor="{StaticResource VaultMutedText}" />
+                    <Button x:Name="BiometricToggleButton"
+                            Text="Aktivera"
+                            BackgroundColor="{StaticResource Primary}"
+                            TextColor="{StaticResource PrimaryDarkText}"
+                            FontAttributes="Bold"
+                            CornerRadius="10"
+                            HeightRequest="44"
+                            Clicked="OnBiometricToggleClicked" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Google Authenticator 2FA for App Login -->
+            <Border BackgroundColor="{StaticResource VaultSurface}"
+                    Stroke="{StaticResource Tertiary}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 14"
+                    Padding="16">
+                <VerticalStackLayout Spacing="12">
+                    <Label x:Name="AppTotpTitleLabel"
+                           Text="Google Authenticator vid inloggning"
+                           FontSize="17"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource VaultText}" />
+                    <Label x:Name="AppTotpStatusLabel"
+                           FontSize="13"
+                           TextColor="{StaticResource VaultMutedText}" />
+
+                    <Button x:Name="AppTotpStartButton"
+                            Text="Aktivera Google Authenticator"
+                            BackgroundColor="{StaticResource Tertiary}"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            CornerRadius="10"
+                            HeightRequest="44"
+                            Clicked="OnAppTotpStartOrDisableClicked" />
+
+                    <!-- Inline QR Setup Panel -->
+                    <VerticalStackLayout x:Name="AppTotpSetupPanel"
+                                         Spacing="12"
+                                         IsVisible="False">
+                        <Label Text="1. Skanna QR-koden med Google Authenticator på din telefon:"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource VaultText}" />
+
+                        <Border BackgroundColor="White"
+                                StrokeShape="RoundRectangle 12"
+                                Padding="12"
+                                HorizontalOptions="Center">
+                            <Image x:Name="SetupQrImage"
+                                   WidthRequest="200"
+                                   HeightRequest="200"
+                                   Aspect="AspectFit" />
+                        </Border>
+
+                        <Label Text="Eller ange nyckeln manuellt:"
+                               FontSize="12"
+                               TextColor="{StaticResource VaultMutedText}"
+                               HorizontalTextAlignment="Center" />
+
+                        <Label x:Name="SetupSecretLabel"
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource PrimaryDark}"
+                               HorizontalTextAlignment="Center" />
+
+                        <Button Text="Kopiera hemlig nyckel"
+                                BackgroundColor="{StaticResource VaultSurfaceAlt}"
+                                TextColor="{StaticResource VaultText}"
+                                CornerRadius="8"
+                                HeightRequest="38"
+                                Clicked="OnCopySetupSecretClicked" />
+
+                        <Border BackgroundColor="{StaticResource VaultSurfaceAlt}"
+                                Stroke="{StaticResource Warning}"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 10"
+                                Padding="12">
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="2. Spara dessa engångs-återställningskoder säkert (om du tappar telefonen):"
+                                       FontSize="12"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Warning}" />
+                                <Label x:Name="RecoveryCodesLabel"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource VaultText}" />
+                                <Button Text="Kopiera återställningskoder"
+                                        BackgroundColor="{StaticResource VaultSurface}"
+                                        TextColor="{StaticResource VaultText}"
+                                        CornerRadius="8"
+                                        HeightRequest="36"
+                                        Clicked="OnCopyRecoveryCodesClicked" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <Label Text="3. Skriv in den 6-siffriga koden som nu visas i Google Authenticator för att aktivera:"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource VaultText}" />
+
+                        <Entry x:Name="VerifySetupCodeEntry"
+                               Placeholder="6-siffrig kod från Google Authenticator"
+                               PlaceholderColor="{StaticResource Gray500}"
+                               TextColor="{StaticResource VaultText}"
+                               BackgroundColor="{StaticResource VaultSurfaceAlt}"
+                               Keyboard="Numeric"
+                               MaxLength="6" />
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                            <Button Grid.Column="0"
+                                    Text="Avbryt"
+                                    BackgroundColor="{StaticResource VaultSurfaceAlt}"
+                                    TextColor="{StaticResource VaultText}"
+                                    CornerRadius="10"
+                                    HeightRequest="44"
+                                    Clicked="OnCancelAppTotpSetupClicked" />
+                            <Button Grid.Column="1"
+                                    Text="Verifiera &amp; Aktivera"
+                                    BackgroundColor="{StaticResource Primary}"
+                                    TextColor="{StaticResource PrimaryDarkText}"
+                                    FontAttributes="Bold"
+                                    CornerRadius="10"
+                                    HeightRequest="44"
+                                    Clicked="OnConfirmAppTotpSetupClicked" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Auto-Lock -->
+            <Border BackgroundColor="{StaticResource VaultSurface}"
+                    Stroke="{StaticResource VaultBorder}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 14"
+                    Padding="16">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Autolås"
+                           FontSize="17"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource VaultText}" />
+                    <Label Text="Låser valvet automatiskt och rensar nyckeln ur minnet efter inaktivitet."
+                           FontSize="12"
+                           TextColor="{StaticResource VaultMutedText}" />
+
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                        <Label Text="Lås efter inaktivitet"
+                               TextColor="{StaticResource VaultText}"
+                               VerticalOptions="Center" />
+                        <Picker x:Name="AutoLockPicker"
+                                Grid.Column="1"
+                                TextColor="{StaticResource PrimaryDark}"
+                                BackgroundColor="{StaticResource VaultSurfaceAlt}"
+                                SelectedIndexChanged="OnAutoLockPickerChanged" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                        <Label Text="Lås direkt i bakgrunden / minimerad"
+                               TextColor="{StaticResource VaultText}"
+                               VerticalOptions="Center" />
+                        <Switch x:Name="LockOnBackgroundSwitch"
+                                Grid.Column="1"
+                                OnColor="{StaticResource Primary}"
+                                Toggled="OnLockOnBackgroundToggled" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Screen Capture Protection -->
+            <Border BackgroundColor="{StaticResource VaultSurface}"
+                    Stroke="{StaticResource VaultBorder}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 14"
+                    Padding="16">
+                <VerticalStackLayout Spacing="10">
+                    <Label x:Name="ScreenCaptureTitleLabel"
+                           Text="Skärmdumps- &amp; inspelningsskydd"
+                           FontSize="17"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource VaultText}" />
+                    <Label x:Name="ScreenCaptureHintLabel"
+                           Text="Blockerar skärmdumpar, skärminspelning och förhandsgranskning i appväxlaren när valvet är öppet."
+                           FontSize="12"
+                           TextColor="{StaticResource VaultMutedText}" />
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                        <Label x:Name="ScreenCaptureToggleLabel"
+                               Text="Blockera skärmdumpar och skärminspelning"
+                               TextColor="{StaticResource VaultText}"
+                               VerticalOptions="Center" />
+                        <Switch x:Name="ScreenCaptureSwitch"
+                                Grid.Column="1"
+                                OnColor="{StaticResource Primary}"
+                                Toggled="OnScreenCaptureToggled" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Windows System Tray & Global Hotkey -->
+            <Border x:Name="WindowsTrayCard"
+                    BackgroundColor="{StaticResource VaultSurface}"
+                    Stroke="{StaticResource VaultBorder}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 14"
+                    Padding="16"
+                    IsVisible="False">
+                <VerticalStackLayout Spacing="10">
+                    <Label x:Name="TrayTitleLabel"
+                           Text="Systemfält &amp; Snabbsök (Windows)"
+                           FontSize="17"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource VaultText}" />
+                    <Label x:Name="TrayHintLabel"
+                           Text="Håll Vaultiq redo nere vid klockan och öppna snabbsökning när som helst med Ctrl + Shift + V."
+                           FontSize="12"
+                           TextColor="{StaticResource VaultMutedText}" />
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                        <Label x:Name="TrayCloseToggleLabel"
+                               Text="Dölj till systemfältet när fönstret stängs"
+                               TextColor="{StaticResource VaultText}"
+                               VerticalOptions="Center" />
+                        <Switch x:Name="MinimizeToTraySwitch"
+                                Grid.Column="1"
+                                OnColor="{StaticResource Primary}"
+                                Toggled="OnMinimizeToTrayToggled" />
+                    </Grid>
+                    <Button x:Name="HideToTrayButton"
+                            Text="Dölj till systemfältet nu"
+                            BackgroundColor="{StaticResource VaultSurfaceAlt}"
+                            TextColor="{StaticResource VaultText}"
+                            CornerRadius="10"
+                            HeightRequest="40"
+                            Clicked="OnHideToTrayClicked" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Windows Chrome / Edge Browser Extension Bridge -->
+            <Border x:Name="BrowserBridgeCard"
+                    BackgroundColor="{StaticResource VaultSurface}"
+                    Stroke="{StaticResource Tertiary}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 14"
+                    Padding="16"
+                    IsVisible="False">
+                <VerticalStackLayout Spacing="10">
+                    <Label x:Name="BrowserBridgeTitleLabel"
+                           Text="Webbläsartillägg (Chrome &amp; Edge)"
+                           FontSize="17"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource VaultText}" />
+                    <Label x:Name="BrowserBridgeHintLabel"
+                           Text="Anslut Chrome/Edge-tillägget lokalt via krypterad Native Messaging-brygga (endast när valvet är upplåst)."
+                           FontSize="12"
+                           TextColor="{StaticResource VaultMutedText}" />
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                        <Label x:Name="BrowserBridgeToggleLabel"
+                               Text="Tillåt lokal webbläsarbrygga"
+                               TextColor="{StaticResource VaultText}"
+                               VerticalOptions="Center" />
+                        <Switch x:Name="BrowserBridgeSwitch"
+                                Grid.Column="1"
+                                OnColor="{StaticResource Tertiary}"
+                                Toggled="OnBrowserBridgeToggled" />
+                    </Grid>
+                    <Entry x:Name="ExtensionIdEntry"
+                           Placeholder="Klistra in Extension ID (32 tecken från tillägget)"
+                           PlaceholderColor="{StaticResource Gray500}"
+                           TextColor="{StaticResource VaultText}"
+                           BackgroundColor="{StaticResource VaultSurfaceAlt}" />
+                    <Button x:Name="RegisterBridgeButton"
+                            Text="Aktivera brygga för Chrome &amp; Edge"
+                            BackgroundColor="{StaticResource Tertiary}"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            CornerRadius="10"
+                            HeightRequest="42"
+                            Clicked="OnRegisterBrowserBridgeClicked" />
+                    <Label x:Name="BrowserBridgeStatusLabel"
+                           FontSize="11"
+                           TextColor="{StaticResource VaultMutedText}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Change Master Password -->
+            <Border BackgroundColor="{StaticResource VaultSurface}"
+                    Stroke="{StaticResource VaultBorder}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 14"
+                    Padding="16">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Byt huvudlösenord"
+                           FontSize="17"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource VaultText}" />
+                    <Label Text="Omkrypterar databasnyckeln (DEK) med nytt salt och ny Argon2id-nyckel."
+                           FontSize="12"
+                           TextColor="{StaticResource VaultMutedText}" />
+
+                    <Entry x:Name="NewPasswordEntry"
+                           Placeholder="Nytt huvudlösenord (minst 8 tecken)"
+                           PlaceholderColor="{StaticResource Gray500}"
+                           TextColor="{StaticResource VaultText}"
+                           BackgroundColor="{StaticResource VaultSurfaceAlt}"
+                           IsPassword="True" />
+
+                    <Entry x:Name="ConfirmNewPasswordEntry"
+                           Placeholder="Bekräfta nytt huvudlösenord"
+                           PlaceholderColor="{StaticResource Gray500}"
+                           TextColor="{StaticResource VaultText}"
+                           BackgroundColor="{StaticResource VaultSurfaceAlt}"
+                           IsPassword="True" />
+
+                    <Button x:Name="ChangePasswordButton"
+                            Text="Uppdatera huvudlösenord"
+                            BackgroundColor="{StaticResource VaultSurfaceAlt}"
+                            TextColor="{StaticResource VaultText}"
+                            CornerRadius="10"
+                            HeightRequest="44"
+                            Clicked="OnChangePasswordClicked" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Import & Encrypted Backup -->
+            <Border BackgroundColor="{StaticResource VaultSurface}"
+                    Stroke="{StaticResource VaultBorder}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 14"
+                    Padding="16">
+                <VerticalStackLayout Spacing="10">
+                    <Label x:Name="ImportBackupTitleLabel"
+                           Text="Import &amp; krypterad säkerhetskopia"
+                           FontSize="17"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource VaultText}" />
+                    <Label x:Name="ImportBackupHintLabel"
+                           Text="Importera lösenord från webbläsare eller exportera/återställ en helt AES-256-GCM-krypterad kopia av valvet."
+                           FontSize="12"
+                           TextColor="{StaticResource VaultMutedText}" />
+
+                    <Button x:Name="OpenAuditButton"
+                            Text="Säkerhetskoll (svaga &amp; återanvända)"
+                            BackgroundColor="{StaticResource VaultSurfaceAlt}"
+                            BorderColor="{StaticResource Tertiary}"
+                            BorderWidth="1"
+                            TextColor="{StaticResource TertiaryGlow}"
+                            CornerRadius="10"
+                            HeightRequest="42"
+                            Clicked="OnOpenSecurityAuditClicked" />
+
+                    <Button x:Name="OpenTrashButton"
+                            Text="Öppna papperskorgen"
+                            BackgroundColor="{StaticResource VaultSurfaceAlt}"
+                            TextColor="{StaticResource VaultText}"
+                            CornerRadius="10"
+                            HeightRequest="42"
+                            Clicked="OnOpenTrashClicked" />
+
+                    <Button x:Name="ImportCsvButton"
+                            Text="Importera CSV (Chrome / Edge / Bitwarden)"
+                            BackgroundColor="{StaticResource VaultSurfaceAlt}"
+                            TextColor="{StaticResource VaultText}"
+                            CornerRadius="10"
+                            HeightRequest="42"
+                            Clicked="OnImportCsvClicked" />
+
+                    <Button x:Name="ExportBackupButton"
+                            Text="Skapa krypterad backup nu (.vaultiq)"
+                            BackgroundColor="{StaticResource Primary}"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            CornerRadius="10"
+                            HeightRequest="42"
+                            Clicked="OnExportBackupClicked" />
+
+                    <Button x:Name="ImportBackupButton"
+                            Text="Återställ från krypterad backup (.vaultiq / .pvalv)"
+                            BackgroundColor="{StaticResource VaultSurfaceAlt}"
+                            TextColor="{StaticResource VaultText}"
+                            CornerRadius="10"
+                            HeightRequest="42"
+                            Clicked="OnImportBackupClicked" />
+
+                    <Label x:Name="LastBackupLabel"
+                           FontSize="11"
+                           TextColor="{StaticResource VaultMutedText}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Vaultiq Cold Key (USB + Paper Code) -->
+            <Border BackgroundColor="{StaticResource VaultSurface}"
+                    Stroke="{StaticResource Tertiary}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="18">
+                <VerticalStackLayout Spacing="12">
+                    <Border BackgroundColor="#122C3F"
+                            Stroke="{StaticResource Tertiary}"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 8"
+                            Padding="10,4"
+                            HorizontalOptions="Start">
+                        <Label x:Name="ColdKeyBadgeLabel"
+                               Text="2-AV-2 KALL ÅTERSTÄLLNING"
+                               FontSize="10"
+                               FontAttributes="Bold"
+                               CharacterSpacing="1.1"
+                               TextColor="{StaticResource TertiaryGlow}" />
+                    </Border>
+
+                    <Label x:Name="ColdKeyTitleLabel"
+                           Text="Vaultiq Cold Key"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource VaultText}" />
+                    <Label x:Name="ColdKeyHintLabel"
+                           Text="Skapa en kall USB-återställningsnyckel parad med en unik papperskod. Båda delarna krävs för att återskapa hela valvet."
+                           FontSize="12"
+                           TextColor="{StaticResource VaultMutedText}" />
+
+                    <Grid x:Name="ColdKeyUsbPickerRow"
+                          ColumnDefinitions="*,Auto"
+                          ColumnSpacing="8">
+                        <Border Grid.Column="0"
+                                BackgroundColor="{StaticResource VaultSurfaceAlt}"
+                                Stroke="{StaticResource VaultBorderStrong}"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 10"
+                                Padding="8,0">
+                            <Picker x:Name="ColdKeyUsbPicker"
+                                    TextColor="{StaticResource TertiaryGlow}"
+                                    BackgroundColor="Transparent" />
+                        </Border>
+                        <Button x:Name="ColdKeyRefreshUsbButton"
+                                Grid.Column="1"
+                                Text="Sök USB"
+                                BackgroundColor="{StaticResource VaultSurfaceAlt}"
+                                BorderColor="{StaticResource VaultBorderStrong}"
+                                BorderWidth="1"
+                                TextColor="{StaticResource VaultText}"
+                                CornerRadius="10"
+                                Padding="14,0"
+                                HeightRequest="42"
+                                Clicked="OnRefreshColdKeyUsbClicked" />
+                    </Grid>
+
+                    <Border x:Name="ColdKeyAndroidInfoBox"
+                            BackgroundColor="{StaticResource VaultSurfaceAlt}"
+                            Stroke="{StaticResource VaultBorder}"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 10"
+                            Padding="12,10"
+                            IsVisible="False">
+                        <Label x:Name="ColdKeyAndroidUsbHintLabel"
+                               Text="Anslut ett USB-C-minne (OTG) eller välj valfri mapp när du trycker på knappen nedan."
+                               FontSize="12"
+                               TextColor="{StaticResource VaultSecondaryText}" />
+                    </Border>
+
+                    <Button x:Name="ColdKeyToggleAdvancedButton"
+                            Text="Återanvänd befintlig papperskod ▾"
+                            FontSize="12"
+                            BackgroundColor="Transparent"
+                            TextColor="{StaticResource TertiaryGlow}"
+                            Padding="0,2"
+                            HorizontalOptions="Start"
+                            Clicked="OnToggleColdKeyAdvancedClicked" />
+
+                    <Border x:Name="ColdKeyOptionalPaperBorder"
+                            BackgroundColor="{StaticResource VaultSurfaceAlt}"
+                            Stroke="{StaticResource VaultBorderStrong}"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 10"
+                            Padding="10,2"
+                            IsVisible="False">
+                        <Entry x:Name="ColdKeyOptionalPaperEntry"
+                               Placeholder="Befintlig papperskod (tom = ny slumpad kod)"
+                               PlaceholderColor="{StaticResource Gray500}"
+                               TextColor="{StaticResource VaultText}"
+                               FontFamily="Consolas"
+                               CharacterSpacing="1.0"
+                               BackgroundColor="Transparent" />
+                    </Border>
+
+                    <Button x:Name="ColdKeyWriteButton"
+                            Text="Skapa Cold Key (.vaultiq-cold)"
+                            BackgroundColor="{StaticResource Tertiary}"
+                            TextColor="#070A12"
+                            FontAttributes="Bold"
+                            CornerRadius="12"
+                            HeightRequest="46"
+                            Clicked="OnWriteColdKeyClicked" />
+
+                    <Border x:Name="ColdKeyPaperResultBox"
+                            BackgroundColor="#0B1222"
+                            Stroke="{StaticResource Warning}"
+                            StrokeThickness="1.2"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="14"
+                            IsVisible="False">
+                        <VerticalStackLayout Spacing="10">
+                            <Label x:Name="ColdKeyPaperWarningLabel"
+                                   Text="VIKTIGT: Skriv ner denna papperskod för hand och förvara den separat från USB-minnet (sparas aldrig på USB):"
+                                   FontSize="12"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource Warning}" />
+                            <Border BackgroundColor="{StaticResource VaultSurfaceAlt}"
+                                    Stroke="{StaticResource VaultBorderStrong}"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 10"
+                                    Padding="12,10">
+                                <Label x:Name="ColdKeyPaperCodeValueLabel"
+                                       FontFamily="Consolas"
+                                       FontSize="16"
+                                       CharacterSpacing="1.3"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource VaultText}"
+                                       HorizontalTextAlignment="Center" />
+                            </Border>
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                <Button x:Name="ColdKeyCopyPaperButton"
+                                        Grid.Column="0"
+                                        Text="Kopiera kod (60s)"
+                                        BackgroundColor="{StaticResource VaultSurface}"
+                                        BorderColor="{StaticResource VaultBorderStrong}"
+                                        BorderWidth="1"
+                                        TextColor="{StaticResource VaultText}"
+                                        CornerRadius="10"
+                                        HeightRequest="38"
+                                        Clicked="OnCopyColdKeyPaperClicked" />
+                                <Button x:Name="ColdKeyHidePaperButton"
+                                        Grid.Column="1"
+                                        Text="Dölj"
+                                        BackgroundColor="{StaticResource VaultSurfaceAlt}"
+                                        TextColor="{StaticResource VaultMutedText}"
+                                        CornerRadius="10"
+                                        Padding="16,0"
+                                        HeightRequest="38"
+                                        Clicked="OnHideColdKeyPaperClicked" />
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Database Info -->
+            <Border BackgroundColor="{StaticResource VaultSurface}"
+                    Stroke="{StaticResource VaultBorder}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 14"
+                    Padding="16">
+                <VerticalStackLayout Spacing="8">
+                    <Label x:Name="DbInfoTitleLabel"
+                           Text="Säkerhetskopia &amp; databasfil"
+                           FontSize="17"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource VaultText}" />
+                    <Label x:Name="CountsLabel" FontSize="13" TextColor="{StaticResource VaultMutedText}" />
+                    <Label x:Name="DbPathLabel" FontSize="11" TextColor="{StaticResource Gray500}" />
+                    <Label x:Name="ShortcutsHintLabel"
+                           Text="Kortkommandon: Ctrl+F (Sök) • Ctrl+N (Nytt konto) • Ctrl+L (Lås valvet)"
+                           FontSize="11"
+                           TextColor="{StaticResource VaultMutedText}"
+                           IsVisible="False" />
+                    <Button x:Name="OpenDbFolderButton"
+                            Text="Visa databasfil i Utforskaren"
+                            BackgroundColor="{StaticResource VaultSurfaceAlt}"
+                            TextColor="{StaticResource VaultText}"
+                            CornerRadius="10"
+                            HeightRequest="40"
+                            IsVisible="False"
+                            Clicked="OnOpenDbFolderClicked" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label x:Name="StatusLabel"
+                   FontSize="13"
+                   TextColor="{StaticResource PrimaryDark}"
+                   IsVisible="False" />
+
+            <Button x:Name="SupportAppButton"
+                    Text="Stöd utvecklingen av Vaultiq"
+                    BackgroundColor="{StaticResource VaultSurface}"
+                    BorderColor="{StaticResource Tertiary}"
+                    BorderWidth="1"
+                    TextColor="{StaticResource TertiaryGlow}"
+                    FontAttributes="Bold"
+                    CornerRadius="12"
+                    HeightRequest="46"
+                    Clicked="OnOpenSupportClicked" />
+
+            <Button x:Name="LockNowButton"
+                    Text="Lås valvet nu"
+                    BackgroundColor="{StaticResource Danger}"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="12"
+                    HeightRequest="48"
+                    Clicked="OnLockClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

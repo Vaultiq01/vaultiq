@@ -1,0 +1,33 @@
+Vaultiq Source-Available License v1.0
+Copyright (c) 2026 Vaultiq (Vaultiq01). All rights reserved.
+
+1. Purpose
+This repository publishes the source code of Vaultiq so that users, developers,
+and independent security researchers can inspect, audit, and verify its
+cryptographic implementation and privacy claims.
+
+2. Permitted Uses (Inspection, Security Auditing & Personal Use)
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this source code and associated files (the "Software") to:
+  (a) Read, inspect, analyze, and perform security audits on the Software;
+  (b) Publish security reviews, vulnerability reports, or academic analysis
+      referencing the Software; and
+  (c) Compile and run the Software privately for personal, non-commercial use.
+
+3. Restrictions (No Commercial Redistribution or Rebranding)
+Except with prior written permission from the copyright holder, you may NOT:
+  (a) Sell, license, sublicense, rent, or charge fees for the Software or any
+      derivative work;
+  (b) Redistribute compiled binaries or modified versions of the Software to
+      the public, on application stores, or under another product name/brand; or
+  (c) Offer the Software or any derivative work as a hosted, managed, or
+      commercial service.
+
+4. Disclaimer of Warranty & Limitation of Liability
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

@@ -41,7 +41,22 @@ Most modern password managers force you into cloud accounts, recurring subscript
 
 ---
 
-## Links
+## Auditing & Running Tests Locally
+
+The entire cryptographic core (`src/PasswordVault.Core`), Windows/Android application (`src/PasswordVault.App`), Native Messaging host (`src/Vaultiq.NativeHost`), and MV3 browser extension (`extension/`) are included in this repository for public security inspection.
+
+See **[SECURITY.md](SECURITY.md)** for the complete binary vault layout (`vault.pvalv`), `2-of-2` Cold Key split-key derivation, Named Pipe ACLs, and threat model.
+
+```bash
+# Run the cryptographic, Cold Key, TOTP, HIBP k-Anonymity, and Wi-Fi sync test suite:
+dotnet test tests/PasswordVault.Core.Tests/PasswordVault.Core.Tests.csproj -c Release
+```
+
+---
+
+## Links & License
 - **Website & Support:** https://vaultiq01.github.io/vaultiq-web/
+- **Security Architecture:** [SECURITY.md](SECURITY.md)
 - **Privacy Policy:** https://vaultiq01.github.io/vaultiq-web/privacy.html
 - **Feature Requests:** https://vaultiq01.github.io/vaultiq-web/feedback.html
+- **License:** [Vaultiq Source-Available License v1.0](LICENSE) — free to inspect, audit, and build for personal use; commercial redistribution reserved.

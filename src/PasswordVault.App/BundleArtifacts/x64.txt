@@ -1,0 +1,5 @@
+MainPackage=C:\Users\B00MER\Documents\google projects\src\PasswordVault.App\bin\x64\Release\net11.0-windows10.0.19041.0\win-x64\PasswordVault.App_1.4.0.0_x64.msix
+ResourcePack=C:\Users\B00MER\Documents\google projects\src\PasswordVault.App\bin\x64\Release\net11.0-windows10.0.19041.0\win-x64\PasswordVault.App_1.4.0.0_scale-100.msix
+ResourcePack=C:\Users\B00MER\Documents\google projects\src\PasswordVault.App\bin\x64\Release\net11.0-windows10.0.19041.0\win-x64\PasswordVault.App_1.4.0.0_scale-125.msix
+ResourcePack=C:\Users\B00MER\Documents\google projects\src\PasswordVault.App\bin\x64\Release\net11.0-windows10.0.19041.0\win-x64\PasswordVault.App_1.4.0.0_scale-150.msix
+ResourcePack=C:\Users\B00MER\Documents\google projects\src\PasswordVault.App\bin\x64\Release\net11.0-windows10.0.19041.0\win-x64\PasswordVault.App_1.4.0.0_scale-400.msix

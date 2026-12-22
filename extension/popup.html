@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8" />
+  <title>Vaultiq</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon48.png" alt="Vaultiq" />
+      <span>Vaultiq</span>
+    </div>
+    <span id="statusBadge" class="badge">Ansluter...</span>
+  </header>
+
+  <main class="content">
+    <!-- Setup / Disconnected Card -->
+    <section id="setupPanel" class="card hidden">
+      <h2 id="setupTitle">Anslut till Vaultiq på datorn</h2>
+      <p id="setupDesc" class="muted">
+        För säker local-first autofyll behöver Chrome/Edge din lokala brygga aktiverad i Vaultiq-appen.
+      </p>
+      <div class="id-box">
+        <div class="id-label">Extension ID:</div>
+        <code id="extIdText"></code>
+        <button id="copyExtIdBtn" type="button" class="btn btn-secondary btn-sm">Kopiera ID</button>
+      </div>
+      <ol class="steps muted">
+        <li>Öppna <strong>Vaultiq</strong> → <strong>Inställningar</strong> → <strong>Webbläsartillägg</strong></li>
+        <li>Klistra in ditt Extension ID ovan och klicka <strong>Aktivera brygga</strong></li>
+      </ol>
+      <button id="retryBtn" type="button" class="btn btn-primary">Anslut till Vaultiq</button>
+    </section>
+
+    <!-- Locked Vault Card -->
+    <section id="lockedPanel" class="card hidden">
+      <h2>Valvet är låst</h2>
+      <p class="muted">Lås upp Vaultiq med huvudlösenord eller Windows Hello (snabbgenväg: Ctrl+Shift+V).</p>
+      <div class="row-actions">
+        <button id="openAppBtn" type="button" class="btn btn-primary">Öppna Vaultiq</button>
+        <button id="refreshLockedBtn" type="button" class="btn btn-secondary">Uppdatera</button>
+      </div>
+    </section>
+
+    <!-- Unlocked Search + Matches -->
+    <section id="vaultPanel" class="hidden">
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="Sök konto eller kort..." autocomplete="off" />
+      </div>
+      <div id="domainHint" class="domain-hint muted"></div>
+      <div id="itemsList" class="items-list"></div>
+      <div id="emptyState" class="card empty hidden">
+        <p class="muted">Inga matchande poster hittades.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="popup.js"></script>
+</body>
+</html>

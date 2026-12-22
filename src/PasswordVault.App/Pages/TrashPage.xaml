@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:pages="clr-namespace:PasswordVault.App.Pages"
+             x:Class="PasswordVault.App.Pages.TrashPage"
+             Title="Papperskorg"
+             BackgroundColor="{StaticResource VaultBackground}">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="18,14" RowSpacing="12">
+
+        <Label x:Name="TrashHintLabel"
+               Grid.Row="0"
+               Text="Raderade konton ligger kvar här så att borttagningar synkas över Wi-Fi. Återställ eller ta bort permanent."
+               FontSize="12"
+               TextColor="{StaticResource VaultMutedText}" />
+
+        <CollectionView x:Name="TrashCollection"
+                        Grid.Row="1"
+                        SelectionMode="None">
+            <CollectionView.EmptyView>
+                <Border BackgroundColor="{StaticResource VaultSurface}"
+                        Stroke="{StaticResource VaultBorder}"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 16"
+                        Padding="24"
+                        VerticalOptions="Center"
+                        HorizontalOptions="Center">
+                    <VerticalStackLayout Spacing="6">
+                        <Label x:Name="TrashEmptyTitleLabel"
+                               Text="Papperskorgen är tom"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource VaultText}"
+                               HorizontalOptions="Center" />
+                        <Label x:Name="TrashEmptySubLabel"
+                               Text="Konton du tar bort hamnar här först så du alltid kan ångra dig."
+                               FontSize="13"
+                               TextColor="{StaticResource VaultMutedText}"
+                               HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Border>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="pages:TrashEntryRow">
+                    <Border BackgroundColor="{StaticResource VaultSurface}"
+                            Stroke="{StaticResource VaultBorder}"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 14"
+                            Padding="14"
+                            Margin="0,0,0,8">
+                        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                            <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                                <Label Text="{Binding Title}" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource VaultText}" />
+                                <Label Text="{Binding Username}" FontSize="12" TextColor="{StaticResource VaultMutedText}" />
+                                <Label Text="{Binding DeletedDisplay}" FontSize="11" TextColor="{StaticResource Gray500}" />
+                            </VerticalStackLayout>
+
+                            <Button Grid.Column="1"
+                                    Text="{Binding RestoreText}"
+                                    FontSize="12"
+                                    Padding="10,4"
+                                    HeightRequest="34"
+                                    CornerRadius="8"
+                                    BackgroundColor="{StaticResource Primary}"
+                                    TextColor="White"
+                                    FontAttributes="Bold"
+                                    CommandParameter="{Binding Id}"
+                                    Clicked="OnRestoreClicked" />
+
+                            <Button Grid.Column="2"
+                                    Text="{Binding PurgeText}"
+                                    FontSize="12"
+                                    Padding="10,4"
+                                    HeightRequest="34"
+                                    CornerRadius="8"
+                                    BackgroundColor="{StaticResource VaultSurfaceAlt}"
+                                    BorderColor="{StaticResource Danger}"
+                                    BorderWidth="1"
+                                    TextColor="{StaticResource Danger}"
+                                    CommandParameter="{Binding Id}"
+                                    Clicked="OnPurgeClicked" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button x:Name="EmptyTrashButton"
+                Grid.Row="2"
+                Text="Töm papperskorg"
+                BackgroundColor="{StaticResource Danger}"
+                TextColor="White"
+                FontAttributes="Bold"
+                CornerRadius="12"
+                HeightRequest="46"
+                IsVisible="False"
+                Clicked="OnEmptyTrashClicked" />
+    </Grid>
+</ContentPage>

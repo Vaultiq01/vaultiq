@@ -1,0 +1,358 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:pages="clr-namespace:PasswordVault.App.Pages"
+             x:Class="PasswordVault.App.Pages.VaultListPage"
+             Title="Vaultiq"
+             BackgroundColor="{StaticResource VaultBackground}">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem x:Name="GeneratorToolbarItem" Text="Generator" Clicked="OnGeneratorClicked" />
+        <ToolbarItem x:Name="LockToolbarItem" Text="Lås" Clicked="OnLockClicked" />
+        <ToolbarItem x:Name="AuditToolbarItem" Text="Säkerhetskoll" Clicked="OnSecurityAuditClicked">
+            <ToolbarItem.Order>
+                <OnPlatform x:TypeArguments="ToolbarItemOrder" Default="Primary">
+                    <On Platform="Android" Value="Secondary" />
+                </OnPlatform>
+            </ToolbarItem.Order>
+        </ToolbarItem>
+        <ToolbarItem x:Name="TrashToolbarItem" Text="Papperskorg" Clicked="OnTrashClicked">
+            <ToolbarItem.Order>
+                <OnPlatform x:TypeArguments="ToolbarItemOrder" Default="Primary">
+                    <On Platform="Android" Value="Secondary" />
+                </OnPlatform>
+            </ToolbarItem.Order>
+        </ToolbarItem>
+        <ToolbarItem x:Name="SyncToolbarItem" Text="Wi-Fi Synk" Clicked="OnWifiSyncClicked">
+            <ToolbarItem.Order>
+                <OnPlatform x:TypeArguments="ToolbarItemOrder" Default="Primary">
+                    <On Platform="Android" Value="Secondary" />
+                </OnPlatform>
+            </ToolbarItem.Order>
+        </ToolbarItem>
+        <ToolbarItem x:Name="SettingsToolbarItem" Text="Inställningar" Clicked="OnSettingsClicked">
+            <ToolbarItem.Order>
+                <OnPlatform x:TypeArguments="ToolbarItemOrder" Default="Primary">
+                    <On Platform="Android" Value="Secondary" />
+                </OnPlatform>
+            </ToolbarItem.Order>
+        </ToolbarItem>
+        <ToolbarItem x:Name="SupportToolbarItem" Text="Stöd Vaultiq" Clicked="OnSupportClicked">
+            <ToolbarItem.Order>
+                <OnPlatform x:TypeArguments="ToolbarItemOrder" Default="Primary">
+                    <On Platform="Android" Value="Secondary" />
+                </OnPlatform>
+            </ToolbarItem.Order>
+        </ToolbarItem>
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="18,12" RowSpacing="12">
+
+        <!-- Search + Category Filter + Summary -->
+        <VerticalStackLayout Grid.Row="0" Spacing="10">
+            <Border BackgroundColor="{StaticResource VaultSurface}"
+                    Stroke="{StaticResource VaultBorderStrong}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 14"
+                    Padding="8,2">
+                <SearchBar x:Name="VaultSearchBar"
+                           Placeholder="Sök konto, användarnamn, kategori..."
+                           PlaceholderColor="{StaticResource VaultMutedText}"
+                           TextColor="{StaticResource VaultText}"
+                           CancelButtonColor="{StaticResource TertiaryGlow}"
+                           TextChanged="OnSearchTextChanged" />
+            </Border>
+
+            <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+                <HorizontalStackLayout x:Name="FilterChipsLayout" Spacing="6" Padding="0,2" />
+            </ScrollView>
+
+            <Grid ColumnDefinitions="*,Auto">
+                <Label x:Name="CountLabel"
+                       Text="0 konton"
+                       FontSize="12"
+                       TextColor="{StaticResource VaultMutedText}"
+                       VerticalOptions="Center" />
+                <Border x:Name="FeedbackPill"
+                        Grid.Column="1"
+                        BackgroundColor="{StaticResource VaultSurfaceAlt}"
+                        Stroke="{StaticResource Success}"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 10"
+                        Padding="10,3"
+                        IsVisible="False">
+                    <Label x:Name="FeedbackLabel"
+                           FontSize="12"
+                           TextColor="{StaticResource SuccessGlow}"
+                           VerticalOptions="Center" />
+                </Border>
+            </Grid>
+        </VerticalStackLayout>
+
+        <!-- Entries List -->
+        <CollectionView x:Name="EntriesCollection"
+                        Grid.Row="1"
+                        SelectionMode="None">
+            <CollectionView.EmptyView>
+                <Border BackgroundColor="{StaticResource VaultSurface}"
+                        Stroke="{StaticResource VaultBorder}"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 20"
+                        Padding="28"
+                        Margin="0,12"
+                        VerticalOptions="Center"
+                        HorizontalOptions="Center"
+                        MaximumWidthRequest="430">
+                    <VerticalStackLayout Spacing="12">
+                        <Image Source="vaultiq_logo.png"
+                               WidthRequest="52"
+                               HeightRequest="52"
+                               HorizontalOptions="Center" />
+                        <Label x:Name="EmptyTitleLabel"
+                               Text="Ditt Vaultiq-valv är redo"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource VaultText}"
+                               HorizontalTextAlignment="Center" />
+                        <Label x:Name="EmptySubtitleLabel"
+                               Text="Lägg till ditt första konto, eller hämta ditt befintliga valv från mobilen/datorn över Wi-Fi."
+                               FontSize="13"
+                               TextColor="{StaticResource VaultMutedText}"
+                               HorizontalTextAlignment="Center" />
+                        <Button x:Name="EmptyAddButton"
+                                Text="+ Lägg till första kontot"
+                                BackgroundColor="{StaticResource Primary}"
+                                TextColor="White"
+                                FontAttributes="Bold"
+                                CornerRadius="12"
+                                HeightRequest="46"
+                                Clicked="OnAddEntryClicked" />
+                        <Button x:Name="EmptySyncButton"
+                                Text="Synka över Wi-Fi"
+                                BackgroundColor="{StaticResource VaultSurfaceAlt}"
+                                BorderColor="{StaticResource VaultBorderStrong}"
+                                BorderWidth="1"
+                                TextColor="{StaticResource VaultText}"
+                                CornerRadius="12"
+                                HeightRequest="42"
+                                Clicked="OnWifiSyncClicked" />
+                    </VerticalStackLayout>
+                </Border>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="pages:VaultEntryRow">
+                    <Border BackgroundColor="{StaticResource VaultSurface}"
+                            Stroke="{StaticResource VaultBorder}"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 16"
+                            Padding="14"
+                            Margin="0,0,0,10">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnEntryTapped" CommandParameter="{Binding Id}" />
+                        </Border.GestureRecognizers>
+
+                        <VerticalStackLayout Spacing="8">
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                                <!-- Gradient Monogram Avatar -->
+                                <Border Grid.Column="0"
+                                        Background="{StaticResource AvatarGradientBrush}"
+                                        Stroke="{StaticResource VaultBorderStrong}"
+                                        StrokeThickness="1"
+                                        StrokeShape="RoundRectangle 12"
+                                        WidthRequest="44"
+                                        HeightRequest="44"
+                                        VerticalOptions="Center">
+                                    <Label Text="{Binding Initial}"
+                                           FontSize="18"
+                                           FontAttributes="Bold"
+                                           TextColor="{StaticResource TertiaryGlow}"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center" />
+                                </Border>
+
+                                <!-- Title + Username -->
+                                <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                    <HorizontalStackLayout Spacing="6">
+                                        <Label Text="★"
+                                               FontSize="14"
+                                               TextColor="{StaticResource Warning}"
+                                               IsVisible="{Binding IsFavorite}"
+                                               VerticalOptions="Center" />
+                                        <Label Text="{Binding Title}"
+                                               FontSize="16"
+                                               FontAttributes="Bold"
+                                               TextColor="{StaticResource VaultText}"
+                                               LineBreakMode="TailTruncation"
+                                               VerticalOptions="Center" />
+                                    </HorizontalStackLayout>
+                                    <Label Text="{Binding UsernameDisplay}"
+                                           FontSize="13"
+                                           TextColor="{StaticResource VaultMutedText}"
+                                           LineBreakMode="TailTruncation" />
+                                </VerticalStackLayout>
+
+                                <!-- Quick Copy Buttons -->
+                                <HorizontalStackLayout Grid.Column="2" Spacing="6" VerticalOptions="Center">
+                                    <Button Text="{Binding PrimaryBtnText}"
+                                            FontSize="12"
+                                            Padding="10,4"
+                                            HeightRequest="34"
+                                            CornerRadius="8"
+                                            BackgroundColor="{StaticResource VaultSurfaceAlt}"
+                                            BorderColor="{StaticResource VaultBorderStrong}"
+                                            BorderWidth="1"
+                                            TextColor="{StaticResource VaultSecondaryText}"
+                                            IsVisible="{Binding HasPrimaryBtn}"
+                                            CommandParameter="{Binding Id}"
+                                            Clicked="OnCopyPrimaryClicked" />
+                                    <Button Text="{Binding SecondaryBtnText}"
+                                            FontSize="12"
+                                            Padding="12,4"
+                                            HeightRequest="34"
+                                            CornerRadius="8"
+                                            BackgroundColor="{StaticResource Primary}"
+                                            TextColor="White"
+                                            FontAttributes="Bold"
+                                            IsVisible="{Binding HasSecondaryBtn}"
+                                            CommandParameter="{Binding Id}"
+                                            Clicked="OnCopySecondaryClicked" />
+                                </HorizontalStackLayout>
+                            </Grid>
+
+                            <!-- Type Badge + Category + Tags -->
+                            <HorizontalStackLayout Spacing="6" IsVisible="{Binding HasMetadata}">
+                                <Border BackgroundColor="{StaticResource VaultSurfaceAlt}"
+                                        Stroke="{StaticResource Tertiary}"
+                                        StrokeThickness="1"
+                                        StrokeShape="RoundRectangle 6"
+                                        Padding="8,2"
+                                        IsVisible="{Binding HasTypeBadge}">
+                                    <Label Text="{Binding TypeBadgeText}"
+                                           FontSize="11"
+                                           TextColor="{StaticResource TertiaryGlow}" />
+                                </Border>
+                                <Border BackgroundColor="{StaticResource VaultSurfaceAlt}"
+                                        Stroke="{StaticResource VaultBorderStrong}"
+                                        StrokeThickness="1"
+                                        StrokeShape="RoundRectangle 6"
+                                        Padding="8,2"
+                                        IsVisible="{Binding HasCategory}">
+                                    <Label Text="{Binding Category}"
+                                           FontSize="11"
+                                           TextColor="{StaticResource PrimaryDark}" />
+                                </Border>
+                                <Label Text="{Binding TagsDisplay}"
+                                       FontSize="11"
+                                       TextColor="{StaticResource VaultMutedText}"
+                                       VerticalOptions="Center"
+                                       LineBreakMode="TailTruncation"
+                                       IsVisible="{Binding HasTags}" />
+                            </HorizontalStackLayout>
+
+                            <!-- Live TOTP / Google Authenticator row -->
+                            <Border BackgroundColor="{StaticResource VaultSurfaceAlt}"
+                                    Stroke="{StaticResource Tertiary}"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 10"
+                                    Padding="10,6"
+                                    IsVisible="{Binding HasTotp}">
+                                <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="8">
+                                    <Label Grid.Column="0"
+                                           Text="2FA"
+                                           FontSize="11"
+                                           FontAttributes="Bold"
+                                           TextColor="{StaticResource TertiaryGlow}"
+                                           VerticalOptions="Center" />
+                                    <Label Grid.Column="1"
+                                           Text="{Binding TotpCodeDisplay}"
+                                           FontSize="16"
+                                           FontAttributes="Bold"
+                                           TextColor="{StaticResource VaultText}"
+                                           VerticalOptions="Center" />
+                                    <Label Grid.Column="2"
+                                           Text="{Binding TotpSecondsDisplay}"
+                                           FontSize="12"
+                                           TextColor="{StaticResource VaultMutedText}"
+                                           VerticalOptions="Center" />
+                                    <Button Grid.Column="3"
+                                            Text="{Binding Copy2FaBtnText}"
+                                            FontSize="11"
+                                            Padding="10,2"
+                                            HeightRequest="28"
+                                            CornerRadius="6"
+                                            BackgroundColor="{StaticResource VaultSurface}"
+                                            BorderColor="{StaticResource Tertiary}"
+                                            BorderWidth="1"
+                                            TextColor="{StaticResource TertiaryGlow}"
+                                            FontAttributes="Bold"
+                                            CommandParameter="{Binding Id}"
+                                            Clicked="OnCopyTotpClicked" />
+                                </Grid>
+                            </Border>
+
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="{Binding Url}"
+                                       FontSize="12"
+                                       TextColor="{StaticResource TertiaryGlow}"
+                                       LineBreakMode="TailTruncation"
+                                       IsVisible="{Binding HasUrl}" />
+                                <Label Grid.Column="1"
+                                       Text="{Binding UpdatedDisplay}"
+                                       FontSize="11"
+                                       TextColor="{StaticResource Gray500}" />
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Elevated Bottom Dock -->
+        <Border Grid.Row="2"
+                BackgroundColor="{StaticResource VaultSurface}"
+                Stroke="{StaticResource VaultBorder}"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 16"
+                Padding="8">
+            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                <Button x:Name="BottomAddButton"
+                        Grid.Column="0"
+                        Text="+ Nytt konto"
+                        BackgroundColor="{StaticResource Primary}"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        CornerRadius="10"
+                        HeightRequest="44"
+                        Clicked="OnAddEntryClicked" />
+
+                <Button x:Name="BottomSyncButton"
+                        Grid.Column="1"
+                        Text="Wi-Fi Synk"
+                        FontSize="13"
+                        Padding="12,0"
+                        BackgroundColor="{StaticResource VaultSurfaceAlt}"
+                        BorderColor="{StaticResource VaultBorderStrong}"
+                        BorderWidth="1"
+                        TextColor="{StaticResource VaultText}"
+                        CornerRadius="10"
+                        HeightRequest="44"
+                        Clicked="OnWifiSyncClicked" />
+
+                <Button x:Name="BottomSettingsButton"
+                        Grid.Column="2"
+                        Text="Inställningar"
+                        FontSize="13"
+                        Padding="12,0"
+                        BackgroundColor="{StaticResource VaultSurfaceAlt}"
+                        BorderColor="{StaticResource Tertiary}"
+                        BorderWidth="1"
+                        TextColor="{StaticResource TertiaryGlow}"
+                        FontAttributes="Bold"
+                        CornerRadius="10"
+                        HeightRequest="44"
+                        Clicked="OnSettingsClicked" />
+            </Grid>
+        </Border>
+    </Grid>
+</ContentPage>

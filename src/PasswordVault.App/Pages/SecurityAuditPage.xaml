@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:pages="clr-namespace:PasswordVault.App.Pages"
+             x:Class="PasswordVault.App.Pages.SecurityAuditPage"
+             Title="Säkerhetskoll"
+             BackgroundColor="{StaticResource VaultBackground}">
+
+    <Grid RowDefinitions="Auto,*" Padding="18,14" RowSpacing="14">
+
+        <!-- Summary Cards -->
+        <VerticalStackLayout Grid.Row="0" Spacing="10">
+            <Label x:Name="AuditHintLabel"
+                   Text="Lokal analys i minnet (ingen data lämnar din enhet)."
+                   FontSize="12"
+                   TextColor="{StaticResource VaultMutedText}" />
+
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                <Border Grid.Column="0"
+                        BackgroundColor="{StaticResource VaultSurface}"
+                        Stroke="{StaticResource Danger}"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 12"
+                        Padding="12">
+                    <VerticalStackLayout Spacing="2">
+                        <Label x:Name="ReusedCountLabel" Text="0" FontSize="24" FontAttributes="Bold" TextColor="{StaticResource Danger}" HorizontalOptions="Center" />
+                        <Label x:Name="ReusedCaptionLabel" Text="Återanvända" FontSize="11" TextColor="{StaticResource VaultMutedText}" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Column="1"
+                        BackgroundColor="{StaticResource VaultSurface}"
+                        Stroke="{StaticResource Warning}"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 12"
+                        Padding="12">
+                    <VerticalStackLayout Spacing="2">
+                        <Label x:Name="WeakCountLabel" Text="0" FontSize="24" FontAttributes="Bold" TextColor="{StaticResource Warning}" HorizontalOptions="Center" />
+                        <Label x:Name="WeakCaptionLabel" Text="Svaga" FontSize="11" TextColor="{StaticResource VaultMutedText}" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Column="2"
+                        BackgroundColor="{StaticResource VaultSurface}"
+                        Stroke="{StaticResource Tertiary}"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 12"
+                        Padding="12">
+                    <VerticalStackLayout Spacing="2">
+                        <Label x:Name="No2FaCountLabel" Text="0" FontSize="24" FontAttributes="Bold" TextColor="{StaticResource TertiaryGlow}" HorizontalOptions="Center" />
+                        <Label x:Name="No2FaCaptionLabel" Text="Utan 2FA" FontSize="11" TextColor="{StaticResource VaultMutedText}" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- Opt-in Anonymous Breach Check (k-Anonymity) -->
+            <Border BackgroundColor="{StaticResource VaultSurface}"
+                    Stroke="{StaticResource VaultBorderStrong}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 14"
+                    Padding="14">
+                <VerticalStackLayout Spacing="8">
+                    <Label x:Name="BreachTitleLabel"
+                           Text="Anonym dataläckekontroll (k-Anonymity)"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource VaultText}" />
+                    <Label x:Name="BreachHintLabel"
+                           Text="Valfri kontroll: skickar endast 5 tecken av en SHA-1-hash med padding. Dina lösenord lämnar aldrig enheten."
+                           FontSize="11"
+                           TextColor="{StaticResource VaultMutedText}" />
+                    <Button x:Name="BreachCheckButton"
+                            Text="Kontrollera mot kända dataläckor"
+                            BackgroundColor="{StaticResource Primary}"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            CornerRadius="10"
+                            HeightRequest="40"
+                            Clicked="OnRunBreachCheckClicked" />
+                    <Label x:Name="BreachStatusLabel"
+                           FontSize="12"
+                           IsVisible="False" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+
+        <!-- Findings List -->
+        <CollectionView x:Name="FindingsCollection"
+                        Grid.Row="1"
+                        SelectionMode="None">
+            <CollectionView.EmptyView>
+                <Border BackgroundColor="{StaticResource VaultSurface}"
+                        Stroke="{StaticResource Primary}"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 16"
+                        Padding="24"
+                        VerticalOptions="Center"
+                        HorizontalOptions="Center">
+                    <VerticalStackLayout Spacing="6">
+                        <Label x:Name="AuditCleanTitleLabel"
+                               Text="Allt ser starkt ut!"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource SuccessGlow}"
+                               HorizontalOptions="Center" />
+                        <Label x:Name="AuditCleanSubtitleLabel"
+                               Text="Inga svaga eller återanvända lösenord hittades i ditt valv."
+                               FontSize="13"
+                               TextColor="{StaticResource VaultMutedText}"
+                               HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Border>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="pages:AuditFindingRow">
+                    <Border BackgroundColor="{StaticResource VaultSurface}"
+                            Stroke="{StaticResource VaultBorder}"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="14"
+                            Margin="0,0,0,8">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnFindingTapped" CommandParameter="{Binding EntryId}" />
+                        </Border.GestureRecognizers>
+
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                            <VerticalStackLayout Grid.Column="0" Spacing="3">
+                                <Label Text="{Binding Title}"
+                                       FontSize="15"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource VaultText}" />
+                                <Label Text="{Binding Reason}"
+                                       FontSize="12"
+                                       TextColor="{Binding ReasonColor}" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1"
+                                   Text="{Binding ActionLabel}"
+                                   FontSize="12"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource TertiaryGlow}"
+                                   VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
