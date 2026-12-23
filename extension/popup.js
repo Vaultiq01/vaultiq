@@ -287,5 +287,5 @@
     debounce = setTimeout(() => loadSearch(searchInput.value), 120);
   });
 
-  boot();
+  boot().catch((err) => showToast(err?.message || "Init error"));
 })();

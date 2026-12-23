@@ -10,7 +10,6 @@ on:
 
 permissions:
   contents: read
-  security-events: write
 
 jobs:
   unit-tests:
@@ -37,6 +36,9 @@ jobs:
   codeql-js:
     name: CodeQL Static Analysis (Browser Extension)
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
     steps:
       - uses: actions/checkout@v4
 
@@ -51,6 +53,9 @@ jobs:
   codeql-csharp:
     name: CodeQL Static Analysis (Core C#)
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
     steps:
       - uses: actions/checkout@v4
 
