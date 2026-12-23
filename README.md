@@ -6,6 +6,7 @@
     <a href="https://apps.microsoft.com/detail/9NCFDHTDB5V5"><img src="https://img.shields.io/badge/Microsoft%20Store-Download-6366F1?style=for-the-badge&logo=microsoft" alt="Microsoft Store" /></a>
     <a href="https://github.com/Vaultiq01/vaultiq/releases/latest"><img src="https://img.shields.io/github/v/release/Vaultiq01/vaultiq?style=for-the-badge&color=06B6D4" alt="Latest Release" /></a>
     <a href="https://github.com/Vaultiq01/vaultiq/actions/workflows/ci-and-codeql.yml"><img src="https://img.shields.io/github/actions/workflow/status/Vaultiq01/vaultiq/ci-and-codeql.yml?branch=main&style=for-the-badge&label=CI%20%26%20CodeQL" alt="CI & CodeQL" /></a>
+    <a href="https://sonarcloud.io/summary/new_code?id=Vaultiq01_vaultiq"><img src="https://sonarcloud.io/api/project_badges/measure?project=Vaultiq01_vaultiq&metric=alert_status" alt="SonarCloud Quality Gate" /></a>
     <a href="https://vaultiq01.github.io/vaultiq-web/"><img src="https://img.shields.io/badge/Website-vaultiq01.github.io-10B981?style=for-the-badge" alt="Website" /></a>
   </p>
 </div>
