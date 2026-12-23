@@ -630,7 +630,7 @@ public partial class EntryDetailPage : ContentPage
 
         bool confirm = await DisplayAlertAsync(
             "Ta bort post?",
-            "Posten tas bort från valvet (och markeras som raderad vid nästa Wi-Fi-synk).",
+            "Posten flyttas till papperskorgen och kan återställas senare.",
             "Ta bort",
             "Avbryt");
 

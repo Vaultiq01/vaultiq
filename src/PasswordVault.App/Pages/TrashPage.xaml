@@ -18,7 +18,7 @@
 
         <Label x:Name="TrashHintLabel"
                Grid.Row="1"
-               Text="Raderade konton ligger kvar här så att borttagningar synkas över Wi-Fi. Återställ eller ta bort permanent."
+               Text="Raderade konton ligger kvar här så att du alltid kan ångra dig. Återställ eller ta bort permanent."
                FontSize="12.5"
                TextColor="{StaticResource VaultMutedText}" />
 

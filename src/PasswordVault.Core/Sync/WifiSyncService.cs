@@ -120,6 +120,49 @@ public sealed class WifiSyncService
         return addresses.Distinct().ToList();
     }
 
+    public static IReadOnlyList<IPAddress> GetBroadcastAddresses()
+    {
+        var targets = new List<IPAddress>();
+        try
+        {
+            foreach (NetworkInterface ni in NetworkInterface.GetAllNetworkInterfaces())
+            {
+                if (ni.OperationalStatus != OperationalStatus.Up ||
+                    ni.NetworkInterfaceType == NetworkInterfaceType.Loopback)
+                {
+                    continue;
+                }
+
+                foreach (UnicastIPAddressInformation ip in ni.GetIPProperties().UnicastAddresses)
+                {
+                    if (ip.Address.AddressFamily != AddressFamily.InterNetwork || IPAddress.IsLoopback(ip.Address))
+                    {
+                        continue;
+                    }
+
+                    byte[] ipBytes = ip.Address.GetAddressBytes();
+                    byte[] maskBytes = ip.IPv4Mask.GetAddressBytes();
+                    if (ipBytes.Length == 4 && maskBytes.Length == 4 && maskBytes.Any(b => b != 0))
+                    {
+                        byte[] bcast = new byte[4];
+                        for (int i = 0; i < 4; i++)
+                        {
+                            bcast[i] = (byte)(ipBytes[i] | ~maskBytes[i]);
+                        }
+                        targets.Add(new IPAddress(bcast));
+                    }
+                }
+            }
+        }
+        catch
+        {
+            // Fall back to global broadcast below if interface enumeration fails.
+        }
+
+        targets.Add(IPAddress.Broadcast);
+        return targets.Distinct().ToList();
+    }
+
     /// <summary>
     /// Starts a local Wi-Fi sync host (TCP listener + UDP discovery responder) until cancelled.
     /// </summary>
@@ -156,25 +199,53 @@ public sealed class WifiSyncService
     }
 
     /// <summary>
-    /// Broadcasts a UDP discovery probe on the local Wi-Fi network to find active sync hosts.
+    /// Broadcasts UDP discovery probes across every active IPv4 subnet and global broadcast to find active sync hosts.
     /// </summary>
     public async Task<IReadOnlyList<DiscoveredSyncHost>> DiscoverHostsAsync(
         TimeSpan? timeout = null,
         int discoveryPort = DefaultDiscoveryPort,
         CancellationToken cancellationToken = default)
     {
-        var waitTime = timeout ?? TimeSpan.FromSeconds(2);
+        var waitTime = timeout ?? TimeSpan.FromSeconds(2.5);
         var discovered = new Dictionary<string, DiscoveredSyncHost>(StringComparer.OrdinalIgnoreCase);
 
         using var udp = new UdpClient();
         udp.EnableBroadcast = true;
         udp.Client.Bind(new IPEndPoint(IPAddress.Any, 0));
 
-        var broadcastEndpoint = new IPEndPoint(IPAddress.Broadcast, discoveryPort);
-        await udp.SendAsync(DiscoveryMagic, broadcastEndpoint, cancellationToken).ConfigureAwait(false);
+        IReadOnlyList<IPAddress> broadcastTargets = GetBroadcastAddresses();
 
         using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         timeoutCts.CancelAfter(waitTime);
+
+        Task probeTask = Task.Run(async () =>
+        {
+            for (int attempt = 0; attempt < 4 && !timeoutCts.IsCancellationRequested; attempt++)
+            {
+                foreach (IPAddress addr in broadcastTargets)
+                {
+                    if (timeoutCts.IsCancellationRequested) break;
+                    try
+                    {
+                        await udp.SendAsync(DiscoveryMagic, new IPEndPoint(addr, discoveryPort), timeoutCts.Token)
+                            .ConfigureAwait(false);
+                    }
+                    catch
+                    {
+                        // Ignore per-interface send errors (e.g. virtual adapters).
+                    }
+                }
+
+                try
+                {
+                    await Task.Delay(450, timeoutCts.Token).ConfigureAwait(false);
+                }
+                catch (OperationCanceledException)
+                {
+                    break;
+                }
+            }
+        }, timeoutCts.Token);
 
         try
         {
@@ -200,6 +271,15 @@ public sealed class WifiSyncService
         catch (OperationCanceledException)
         {
             // Normal end of discovery window.
+        }
+
+        try
+        {
+            await probeTask.ConfigureAwait(false);
+        }
+        catch (OperationCanceledException)
+        {
+            // Probe loop stopped at timeout.
         }
 
         return discovered.Values.ToList();
@@ -412,28 +492,31 @@ public sealed class WifiSyncService
         }
 
         public int TcpPort { get; }
+        public int BoundDiscoveryPort { get; private set; }
         public string Pin { get; private set; }
         public SyncHostInfo Info { get; }
 
         internal void Start()
-        {
-            _tcpLoopTask = Task.Run(() => AcceptLoopAsync(_cts.Token), _cts.Token);
-            _udpLoopTask = Task.Run(() => DiscoveryLoopAsync(_cts.Token), _cts.Token);
-        }
-
-        private async Task DiscoveryLoopAsync(CancellationToken token)
         {
             try
             {
                 _udpResponder = new UdpClient();
                 _udpResponder.Client.SetSocketOption(SocketOptionLevel.Socket, SocketOptionName.ReuseAddress, true);
                 _udpResponder.Client.Bind(new IPEndPoint(IPAddress.Any, _discoveryPort));
+                BoundDiscoveryPort = ((IPEndPoint)_udpResponder.Client.LocalEndPoint!).Port;
+                _udpLoopTask = Task.Run(() => DiscoveryLoopAsync(_cts.Token), _cts.Token);
             }
             catch (Exception ex)
             {
                 _onLog?.Invoke($"UDP-upptäckt kunde inte startas på port {_discoveryPort}: {ex.Message}");
-                return;
             }
+
+            _tcpLoopTask = Task.Run(() => AcceptLoopAsync(_cts.Token), _cts.Token);
+        }
+
+        private async Task DiscoveryLoopAsync(CancellationToken token)
+        {
+            if (_udpResponder is null) return;
 
             while (!token.IsCancellationRequested)
             {

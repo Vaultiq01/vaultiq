@@ -360,7 +360,7 @@
                             <Label Text="AES-256-GCM" FontSize="11" FontAttributes="Bold" TextColor="{StaticResource TertiaryGlow}" HorizontalOptions="Center" />
                         </Border>
                         <Border Grid.Column="2" BackgroundColor="{StaticResource VaultSurfaceAlt}" Stroke="{StaticResource VaultBorder}" StrokeThickness="1" StrokeShape="RoundRectangle 10" Padding="8,6">
-                            <Label Text="Wi-Fi Synk" FontSize="11" FontAttributes="Bold" TextColor="{StaticResource SuccessGlow}" HorizontalOptions="Center" />
+                            <Label Text="Zero Cloud" FontSize="11" FontAttributes="Bold" TextColor="{StaticResource SuccessGlow}" HorizontalOptions="Center" />
                         </Border>
                     </Grid>
 
@@ -449,7 +449,7 @@
                    HorizontalTextAlignment="Center"
                    IsVisible="False" />
 
-            <!-- Initial Wi-Fi Provisioning & Cold Key Recovery Options (only when no vault exists yet) -->
+            <!-- Initial Backup & Cold Key Recovery Options (only when no vault exists yet) -->
             <Border x:Name="InitialImportCard"
                     BackgroundColor="{StaticResource VaultSurface}"
                     Stroke="{StaticResource VaultBorder}"
@@ -465,7 +465,7 @@
                     <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
                         <Button x:Name="FetchWifiButton"
                                 Grid.Column="0"
-                                Text="Hämta via Wi-Fi"
+                                Text="Återställ backup (.vaultiq)"
                                 FontSize="12"
                                 Padding="10,6"
                                 HeightRequest="38"
@@ -474,7 +474,7 @@
                                 BorderWidth="1"
                                 TextColor="{StaticResource VaultText}"
                                 CornerRadius="8"
-                                Clicked="OnReceiveOverWifiClicked" />
+                                Clicked="OnRestoreBackupFileClicked" />
                         <Button x:Name="ColdKeyUnlockButton"
                                 Grid.Column="1"
                                 Text="Cold Key (USB)"

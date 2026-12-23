@@ -51,7 +51,6 @@ public static class MauiProgram
         builder.Services.AddTransient<PasswordGeneratorPage>();
         builder.Services.AddTransient<SecurityAuditPage>();
         builder.Services.AddTransient<TrashPage>();
-        builder.Services.AddTransient<WifiSyncPage>();
         builder.Services.AddTransient<SettingsPage>();
         builder.Services.AddTransient<SupportPage>();
 

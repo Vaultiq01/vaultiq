@@ -133,7 +133,7 @@
                                TextColor="{StaticResource VaultText}"
                                HorizontalTextAlignment="Center" />
                         <Label x:Name="EmptySubtitleLabel"
-                               Text="Lägg till ditt första konto, eller hämta ditt befintliga valv från mobilen/datorn över Wi-Fi."
+                               Text="Lägg till ditt första konto, betalkort eller anteckning — eller återställ från krypterad backup i Inställningar."
                                FontSize="13"
                                TextColor="{StaticResource VaultMutedText}"
                                HorizontalTextAlignment="Center" />
@@ -146,14 +146,14 @@
                                 HeightRequest="44"
                                 Clicked="OnAddEntryClicked" />
                         <Button x:Name="EmptySyncButton"
-                                Text="Synka över Wi-Fi"
+                                Text="Importera backup / CSV"
                                 BackgroundColor="{StaticResource VaultSurfaceAlt}"
                                 BorderColor="{StaticResource VaultBorderStrong}"
                                 BorderWidth="1"
                                 TextColor="{StaticResource VaultText}"
                                 CornerRadius="10"
                                 HeightRequest="42"
-                                Clicked="OnWifiSyncClicked" />
+                                Clicked="OnImportSettingsClicked" />
                     </VerticalStackLayout>
                 </Border>
             </CollectionView.EmptyView>

@@ -18,8 +18,8 @@ public sealed class LocalizationService
 {
     private const string LanguageKey = "AppLanguage";
 
-    public static IReadOnlyList<LanguageOption> SupportedOptions { get; } =
-    [
+    public static IReadOnlyList<LanguageOption> SupportedOptions { get; } = new LanguageOption[]
+    {
         new("", "Auto (System)"),
         new("sv", "Svenska"),
         new("en", "English"),
@@ -32,7 +32,7 @@ public sealed class LocalizationService
         new("pl", "Polski"),
         new("no", "Norsk"),
         new("da", "Dansk")
-    ];
+    };
 
     private static readonly Dictionary<string, Dictionary<string, string>> ExtraDictionaries = LoadExtraDictionaries();
 
@@ -201,7 +201,7 @@ public sealed class LocalizationService
         ["CreateVaultBtn"] = "Skapa mitt valv",
         ["HaveVaultElsewhere"] = "Har du redan Vaultiq på mobilen eller datorn?",
         ["ForgotUseColdKeyHint"] = "Glömt huvudlösenord? Återställ valvet med USB + papperskod:",
-        ["FetchWifiBtn"] = "Hämta via Wi-Fi",
+        ["FetchWifiBtn"] = "Återställ backup (.vaultiq)",
         ["ColdKeyUnlockBtn"] = "Cold Key (USB)",
         ["ColdKeyPanelBadge"] = "VAULTIQ COLD KEY • USB + PAPPERSKOD",
         ["ColdKeyPanelTitle"] = "Återställ hela kontot från USB",
@@ -240,11 +240,11 @@ public sealed class LocalizationService
         ["CountOne"] = "1 sparat objekt",
         ["CountMany"] = "{0} sparade objekt",
         ["EmptyTitle"] = "Ditt Vaultiq-valv är redo",
-        ["EmptySubtitle"] = "Lägg till ditt första konto, betalkort eller anteckning — eller hämta ditt befintliga valv över Wi-Fi.",
+        ["EmptySubtitle"] = "Lägg till ditt första konto, betalkort eller anteckning — eller återställ från krypterad backup i Inställningar.",
         ["EmptyNoMatchTitle"] = "Inga träffar",
         ["EmptyNoMatchSubtitle"] = "Prova ett annat sökord eller välj 'Alla' i filtret ovan.",
         ["AddFirstBtn"] = "+ Lägg till första posten",
-        ["SyncWifiBtn"] = "Synka över Wi-Fi",
+        ["SyncWifiBtn"] = "Importera backup / CSV",
         ["UserBtn"] = "Användare",
         ["PassBtn"] = "Lösenord",
         ["CardNumBtn"] = "Kortnr",
@@ -317,12 +317,12 @@ public sealed class LocalizationService
         ["CreatedPrefix"] = "Skapad: ",
         ["UpdatedPrefix"] = "Senast ändrad: ",
         ["DeleteConfirmTitle"] = "Flytta till papperskorg?",
-        ["DeleteConfirmMsg"] = "Kontot flyttas till papperskorgen och kan återställas senare (markerat som raderat vid Wi-Fi-synk).",
+        ["DeleteConfirmMsg"] = "Kontot flyttas till papperskorgen och kan återställas senare.",
         ["MoveToTrash"] = "Flytta",
 
         // TrashPage
         ["TrashTitle"] = "Papperskorg",
-        ["TrashHint"] = "Raderade konton ligger kvar här så att borttagningar synkas över Wi-Fi. Återställ eller ta bort permanent.",
+        ["TrashHint"] = "Raderade konton ligger kvar här så du alltid kan ångra dig. Återställ eller ta bort permanent.",
         ["TrashEmptyTitle"] = "Papperskorgen är tom",
         ["TrashEmptySubtitle"] = "Konton du tar bort hamnar här först så du alltid kan ångra dig.",
         ["EmptyTrashBtn"] = "Töm papperskorg",
@@ -545,7 +545,7 @@ public sealed class LocalizationService
         ["CreateVaultBtn"] = "Create my vault",
         ["HaveVaultElsewhere"] = "Already using Vaultiq on another device?",
         ["ForgotUseColdKeyHint"] = "Forgot master password? Recover vault with USB + Paper Code:",
-        ["FetchWifiBtn"] = "Fetch via Wi-Fi",
+        ["FetchWifiBtn"] = "Restore backup (.vaultiq)",
         ["ColdKeyUnlockBtn"] = "Cold Key (USB)",
         ["ColdKeyPanelBadge"] = "VAULTIQ COLD KEY • USB + PAPER CODE",
         ["ColdKeyPanelTitle"] = "Restore full vault from USB",
@@ -583,11 +583,11 @@ public sealed class LocalizationService
         ["CountOne"] = "1 saved item",
         ["CountMany"] = "{0} saved items",
         ["EmptyTitle"] = "Your Vaultiq vault is ready",
-        ["EmptySubtitle"] = "Add your first login, payment card, or secure note — or sync an existing vault over Wi-Fi.",
+        ["EmptySubtitle"] = "Add your first login, payment card, or secure note — or restore an encrypted backup in Settings.",
         ["EmptyNoMatchTitle"] = "No matches",
         ["EmptyNoMatchSubtitle"] = "Try another search term or select 'All' above.",
         ["AddFirstBtn"] = "+ Add first item",
-        ["SyncWifiBtn"] = "Sync over Wi-Fi",
+        ["SyncWifiBtn"] = "Import backup / CSV",
         ["UserBtn"] = "Username",
         ["PassBtn"] = "Password",
         ["CardNumBtn"] = "Card #",
@@ -659,11 +659,11 @@ public sealed class LocalizationService
         ["CreatedPrefix"] = "Created: ",
         ["UpdatedPrefix"] = "Last updated: ",
         ["DeleteConfirmTitle"] = "Move to trash?",
-        ["DeleteConfirmMsg"] = "The account moves to Trash and can be restored later (marked deleted on Wi-Fi sync).",
+        ["DeleteConfirmMsg"] = "The account moves to Trash and can be restored later.",
         ["MoveToTrash"] = "Move to Trash",
 
         ["TrashTitle"] = "Trash",
-        ["TrashHint"] = "Deleted accounts stay here so deletions sync safely over Wi-Fi. Restore or delete permanently.",
+        ["TrashHint"] = "Deleted accounts stay here so you can always undo. Restore or delete permanently.",
         ["TrashEmptyTitle"] = "Trash is empty",
         ["TrashEmptySubtitle"] = "Accounts you delete appear here first so you can always undo.",
         ["EmptyTrashBtn"] = "Empty trash",

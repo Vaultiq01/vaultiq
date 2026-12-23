@@ -410,10 +410,29 @@ public partial class UnlockPage : ContentPage
         }
     }
 
-    private async void OnReceiveOverWifiClicked(object? sender, EventArgs e)
+    private async void OnRestoreBackupFileClicked(object? sender, EventArgs e)
     {
         if (_isBusy || _session.VaultExists) return;
-        await Shell.Current.GoToAsync(nameof(WifiSyncPage));
+        try
+        {
+            FileResult? picked = await FilePicker.Default.PickAsync(new PickOptions
+            {
+                PickerTitle = _loc.T("FetchWifiBtn"),
+                FileTypes = new FilePickerFileType(new Dictionary<DevicePlatform, IEnumerable<string>>
+                {
+                    { DevicePlatform.WinUI, new[] { ".vaultiq", ".pvalv" } },
+                    { DevicePlatform.Android, new[] { "*/*" } }
+                })
+            });
+            if (picked is null) return;
+
+            await _session.RestoreFromEncryptedBackupFileAsync(picked.FullPath);
+            await RefreshModeAsync();
+        }
+        catch (Exception ex)
+        {
+            ShowError(ex.Message);
+        }
     }
 
     private void OnOpenColdKeyRestoreClicked(object? sender, EventArgs e)

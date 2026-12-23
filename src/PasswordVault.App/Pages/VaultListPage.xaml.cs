@@ -504,10 +504,10 @@ public partial class VaultListPage : ContentPage
         }
     }
 
-    private async void OnWifiSyncClicked(object? sender, EventArgs e)
+    private async void OnImportSettingsClicked(object? sender, EventArgs e)
     {
         _autoLock.RecordActivity();
-        await Shell.Current.GoToAsync("//NavSync");
+        await Shell.Current.GoToAsync("//NavSettings");
     }
 
     private void ShowFeedback(string message)

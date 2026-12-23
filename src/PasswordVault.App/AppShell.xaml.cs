@@ -23,7 +23,6 @@ public partial class AppShell : Shell
         Routing.RegisterRoute(nameof(PasswordGeneratorPage), typeof(PasswordGeneratorPage));
         Routing.RegisterRoute(nameof(SecurityAuditPage), typeof(SecurityAuditPage));
         Routing.RegisterRoute(nameof(TrashPage), typeof(TrashPage));
-        Routing.RegisterRoute(nameof(WifiSyncPage), typeof(WifiSyncPage));
         Routing.RegisterRoute(nameof(SettingsPage), typeof(SettingsPage));
         Routing.RegisterRoute(nameof(SupportPage), typeof(SupportPage));
 
@@ -49,7 +48,6 @@ public partial class AppShell : Shell
         NavEntriesLabel.Text = _loc.T("NavEntries");
         NavGeneratorLabel.Text = _loc.T("NavGenerator");
         NavAuditLabel.Text = _loc.T("NavAudit");
-        NavSyncLabel.Text = _loc.T("NavSync");
         NavTrashLabel.Text = _loc.T("NavTrash");
         NavSupportLabel.Text = _loc.T("NavSupport");
         NavSettingsLabel.Text = _loc.T("NavSettings");
@@ -73,7 +71,7 @@ public partial class AppShell : Shell
         if (DeviceInfo.Idiom == DeviceIdiom.Phone)
         {
             bool isTopLevel = Current?.CurrentItem?.CurrentItem is not null &&
-                              (CurrentPage is VaultListPage or PasswordGeneratorPage or SecurityAuditPage or WifiSyncPage or TrashPage or SupportPage or SettingsPage) &&
+                              (CurrentPage is VaultListPage or PasswordGeneratorPage or SecurityAuditPage or TrashPage or SupportPage or SettingsPage) &&
                               Navigation.NavigationStack.Count <= 1;
             FlyoutBehavior = isTopLevel ? FlyoutBehavior.Flyout : FlyoutBehavior.Disabled;
         }
@@ -89,7 +87,6 @@ public partial class AppShell : Shell
         SetNavPillStyle(NavEntriesBorder, NavEntriesLabel, page is VaultListPage or EntryDetailPage);
         SetNavPillStyle(NavGeneratorBorder, NavGeneratorLabel, page is PasswordGeneratorPage);
         SetNavPillStyle(NavAuditBorder, NavAuditLabel, page is SecurityAuditPage);
-        SetNavPillStyle(NavSyncBorder, NavSyncLabel, page is WifiSyncPage);
         SetNavPillStyle(NavTrashBorder, NavTrashLabel, page is TrashPage);
         SetNavPillStyle(NavSupportBorder, NavSupportLabel, page is SupportPage);
         SetNavPillStyle(NavSettingsBorder, NavSettingsLabel, page is SettingsPage);
@@ -128,7 +125,6 @@ public partial class AppShell : Shell
     private async void OnNavEntriesTapped(object? sender, TappedEventArgs e) => await NavigateSidebarAsync("//VaultListPage");
     private async void OnNavGeneratorTapped(object? sender, TappedEventArgs e) => await NavigateSidebarAsync("//NavGenerator");
     private async void OnNavAuditTapped(object? sender, TappedEventArgs e) => await NavigateSidebarAsync("//NavAudit");
-    private async void OnNavSyncTapped(object? sender, TappedEventArgs e) => await NavigateSidebarAsync("//NavSync");
     private async void OnNavTrashTapped(object? sender, TappedEventArgs e) => await NavigateSidebarAsync("//NavTrash");
     private async void OnNavSupportTapped(object? sender, TappedEventArgs e) => await NavigateSidebarAsync("//NavSupport");
     private async void OnNavSettingsTapped(object? sender, TappedEventArgs e) => await NavigateSidebarAsync("//NavSettings");

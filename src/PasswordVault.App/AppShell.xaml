@@ -52,13 +52,6 @@
                             <Label x:Name="NavAuditLabel" Text="Security Audit" FontSize="13.5" VerticalOptions="Center" />
                         </Border>
 
-                        <Border x:Name="NavSyncBorder" Padding="14,10" StrokeShape="RoundRectangle 10" StrokeThickness="1">
-                            <Border.GestureRecognizers>
-                                <TapGestureRecognizer Tapped="OnNavSyncTapped" />
-                            </Border.GestureRecognizers>
-                            <Label x:Name="NavSyncLabel" Text="Local Wi-Fi Sync" FontSize="13.5" VerticalOptions="Center" />
-                        </Border>
-
                         <Border x:Name="NavTrashBorder" Padding="14,10" StrokeShape="RoundRectangle 10" StrokeThickness="1">
                             <Border.GestureRecognizers>
                                 <TapGestureRecognizer Tapped="OnNavTrashTapped" />
@@ -126,12 +119,6 @@
         Shell.NavBarIsVisible="{OnIdiom Phone=True, Default=False}"
         ContentTemplate="{DataTemplate pages:SecurityAuditPage}"
         Route="NavAudit" />
-
-    <ShellContent
-        Title="Local Wi-Fi Sync"
-        Shell.NavBarIsVisible="{OnIdiom Phone=True, Default=False}"
-        ContentTemplate="{DataTemplate pages:WifiSyncPage}"
-        Route="NavSync" />
 
     <ShellContent
         Title="Trash"

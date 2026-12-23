@@ -154,4 +154,33 @@ public class VaultSyncTests
                 SyncRequestMode.TwoWayMerge,
                 doc));
     }
+
+    [Fact]
+    public void WifiSync_GetBroadcastAddresses_IncludesGlobalBroadcast()
+    {
+        var addrs = WifiSyncService.GetBroadcastAddresses();
+        Assert.NotEmpty(addrs);
+        Assert.Contains(System.Net.IPAddress.Broadcast, addrs);
+    }
+
+    [Fact]
+    public async Task WifiSync_UdpDiscovery_FindsRunningHostOnSubnet()
+    {
+        var doc = new VaultDocument();
+        var syncService = new WifiSyncService();
+        await using var host = await syncService.StartHostAsync(
+            deviceName: "DiscoveryTestHost",
+            getHostStateAsync: () => Task.FromResult(new WifiSyncService.VaultHostState(true, doc.VaultId, doc, null)),
+            applyMergedDocumentAsync: (_, _) => Task.CompletedTask,
+            tcpPort: 0,
+            discoveryPort: 0,
+            fixedPin: "246810");
+
+        Assert.True(host.BoundDiscoveryPort > 0);
+        IReadOnlyList<DiscoveredSyncHost> found = await syncService.DiscoverHostsAsync(
+            timeout: TimeSpan.FromMilliseconds(900),
+            discoveryPort: host.BoundDiscoveryPort);
+
+        Assert.Contains(found, h => h.DeviceName == "DiscoveryTestHost" && h.TcpPort == host.TcpPort);
+    }
 }
