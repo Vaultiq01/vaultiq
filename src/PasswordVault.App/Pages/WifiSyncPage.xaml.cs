@@ -35,11 +35,12 @@ public partial class WifiSyncPage : ContentPage
             return;
         }
 
+        Shell.SetNavBarIsVisible(this, DeviceInfo.Idiom == DeviceIdiom.Phone || !_session.IsUnlocked);
         _autoLock.RecordActivity();
-        Title = _loc.T("WifiSyncTitle");
+        ApplyLocalization();
 
         bool canMerge = _session.IsUnlocked;
-        HostCard.IsVisible = _session.IsUnlocked;
+        HostCard.IsVisible = canMerge;
         ConnectSyncButton.Text = canMerge
             ? _loc.T("SyncNowBtn")
             : _loc.T("FetchInitialBtn");
@@ -48,6 +49,25 @@ public partial class WifiSyncPage : ContentPage
         {
             ToggleHostButton.Text = _loc.T("StartHostBtn");
         }
+    }
+
+    private void ApplyLocalization()
+    {
+        Title = _loc.T("WifiSyncTitle");
+        DesktopHeaderLabel.Text = _loc.T("WifiDesktopHeader");
+        HostHeaderLabel.Text = _loc.T("WifiHostHeader");
+        ClientHeaderLabel.Text = _loc.T("WifiClientHeader");
+        Guide1Label.Text = _loc.T("WifiGuide1");
+        Guide2Label.Text = _loc.T("WifiGuide2");
+        Guide3Label.Text = _loc.T("WifiGuide3");
+        HostPinCaptionLabel.Text = _loc.T("HostPinCaption");
+        ArchTitleLabel.Text = _loc.T("WifiArchTitle");
+        Arch1Label.Text = _loc.T("WifiArch1");
+        Arch2Label.Text = _loc.T("WifiArch2");
+        Arch3Label.Text = _loc.T("WifiArch3");
+        Arch4Label.Text = _loc.T("WifiArch4");
+        Arch5Label.Text = _loc.T("WifiArch5");
+        Arch6Label.Text = _loc.T("WifiArch6");
     }
 
     protected override async void OnDisappearing()
@@ -90,14 +110,16 @@ public partial class WifiSyncPage : ContentPage
                     });
                 });
 
-            HostPinLabel.Text = _hostSession.Pin;
+            string rawPin = _hostSession.Pin;
+            HostPinLabel.Text = rawPin.Length == 6 ? $"{rawPin[..3]} - {rawPin[3..]}" : rawPin;
+
             string ipList = _hostSession.Info.LocalIpAddresses.Count > 0
                 ? string.Join(" / ", _hostSession.Info.LocalIpAddresses)
                 : "okänd IP";
-            HostAddressLabel.Text = $"IP: {ipList}\nPort: {_hostSession.TcpPort}";
+            HostAddressLabel.Text = $"LOCAL ENDPOINT: {ipList} : {_hostSession.TcpPort}";
 
             HostInfoPanel.IsVisible = true;
-            ToggleHostButton.Text = "Stoppa synk-värd";
+            ToggleHostButton.Text = _loc.T("StopHostListeningBtn");
             ToggleHostButton.BackgroundColor = (Color)Application.Current!.Resources["Danger"];
             ToggleHostButton.TextColor = Colors.White;
         }
@@ -116,9 +138,9 @@ public partial class WifiSyncPage : ContentPage
         }
 
         HostInfoPanel.IsVisible = false;
-        ToggleHostButton.Text = "Starta synk-värd";
+        ToggleHostButton.Text = _loc.T("StartHostBtn");
         ToggleHostButton.BackgroundColor = (Color)Application.Current!.Resources["Primary"];
-        ToggleHostButton.TextColor = (Color)Application.Current!.Resources["PrimaryDarkText"];
+        ToggleHostButton.TextColor = Colors.White;
     }
 
     private async void OnDiscoverClicked(object? sender, EventArgs e)
@@ -260,7 +282,7 @@ public partial class WifiSyncPage : ContentPage
 
     private void ShowClientStatus(string message, bool isError)
     {
-        ClientStatusLabel.TextColor = (Color)Application.Current!.Resources[isError ? "Danger" : "PrimaryDark"];
+        ClientStatusLabel.TextColor = (Color)Application.Current!.Resources[isError ? "Danger" : "SuccessGlow"];
         ClientStatusLabel.Text = message;
         ClientStatusLabel.IsVisible = true;
     }

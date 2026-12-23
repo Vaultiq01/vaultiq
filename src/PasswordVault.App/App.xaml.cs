@@ -8,6 +8,7 @@ public partial class App : Application
     private readonly InactivityAutoLockService _autoLock;
     private readonly KeyboardShortcutService _shortcuts;
     private readonly ScreenCaptureProtectionService _screenProtection;
+    private readonly IServiceProvider _services;
 #if WINDOWS
     private readonly WindowsTrayService _tray;
     private readonly WindowsBrowserBridgeService _browserBridge;
@@ -25,7 +26,8 @@ public partial class App : Application
         WindowsTrayService tray,
         WindowsBrowserBridgeService browserBridge,
 #endif
-        ScreenCaptureProtectionService screenProtection)
+        ScreenCaptureProtectionService screenProtection,
+        IServiceProvider services)
     {
         InitializeComponent();
         UserAppTheme = AppTheme.Dark;
@@ -36,14 +38,16 @@ public partial class App : Application
         _browserBridge = browserBridge;
 #endif
         _screenProtection = screenProtection;
+        _services = services;
         _autoLock.Start();
     }
 
     protected override Window CreateWindow(IActivationState? activationState)
     {
-        var window = new Window(new AppShell())
+        var shell = _services.GetRequiredService<AppShell>();
+        var window = new Window(shell)
         {
-            Title = "Vaultiq"
+            Title = "Vaultiq — Encrypted Local Vault"
         };
 
 #if WINDOWS
@@ -61,7 +65,7 @@ public partial class App : Application
                     appWindow.SetIcon(iconPath);
                 }
 
-                appWindow.Resize(new global::Windows.Graphics.SizeInt32(960, 740));
+                appWindow.Resize(new global::Windows.Graphics.SizeInt32(1080, 740));
                 ApplyDarkWindowsTitleBar(hwnd, appWindow);
                 _screenProtection.ApplyToWindowsHandle(hwnd);
                 _tray.Initialize(hwnd, appWindow);
@@ -122,7 +126,7 @@ public partial class App : Application
             _ = DwmSetWindowAttribute(hwnd, 20, ref useDarkMode, sizeof(int));
 
             // DWMWA_BORDER_COLOR = 34, DWMWA_CAPTION_COLOR = 35, DWMWA_TEXT_COLOR = 36 (COLORREF = 0x00BBGGRR)
-            int captionColorRef = 0x00120A07; // #070A12
+            int captionColorRef = 0x001A0F0B; // #0B0F1A
             int textColorRef = 0x00FCFAF8;    // #F8FAFC
             int borderColorRef = 0x004D2F23;  // #232F4D
             _ = DwmSetWindowAttribute(hwnd, 35, ref captionColorRef, sizeof(int));
@@ -140,7 +144,7 @@ public partial class App : Application
         }
 
         var titleBar = appWindow.TitleBar;
-        var obsidian = global::Windows.UI.Color.FromArgb(255, 7, 10, 18);     // #070A12
+        var obsidian = global::Windows.UI.Color.FromArgb(255, 11, 15, 26);   // #0B0F1A
         var surfaceAlt = global::Windows.UI.Color.FromArgb(255, 23, 32, 54); // #172036
         var pressed = global::Windows.UI.Color.FromArgb(255, 35, 47, 77);    // #232F4D
         var text = global::Windows.UI.Color.FromArgb(255, 248, 250, 252);    // #F8FAFC

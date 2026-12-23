@@ -14,14 +14,20 @@
     <Color x:Key="Warning">#F59E0B</Color>
     <Color x:Key="Danger">#F43F5E</Color>
 
-    <Color x:Key="VaultBackground">#070A12</Color>
-    <Color x:Key="VaultSurface">#101626</Color>
-    <Color x:Key="VaultSurfaceAlt">#172036</Color>
-    <Color x:Key="VaultBorder">#232F4D</Color>
-    <Color x:Key="VaultBorderStrong">#334470</Color>
+    <Color x:Key="VaultBackground">#0B0F1A</Color>
+    <Color x:Key="VaultSidebar">#0F1422</Color>
+    <Color x:Key="VaultSurface">#141B2D</Color>
+    <Color x:Key="VaultSurfaceAlt">#1B233B</Color>
+    <Color x:Key="VaultCodeSurface">#080C15</Color>
+    <Color x:Key="VaultNavActiveBg">#1E2646</Color>
+    <Color x:Key="VaultNavActiveBorder">#5360AD</Color>
+    <Color x:Key="VaultTealBadgeBg">#0F2A3A</Color>
+    <Color x:Key="VaultTealBadgeBorder">#1D4C64</Color>
+    <Color x:Key="VaultBorder">#212A42</Color>
+    <Color x:Key="VaultBorderStrong">#2F3C5E</Color>
     <Color x:Key="VaultText">#F8FAFC</Color>
     <Color x:Key="VaultSecondaryText">#CBD5E1</Color>
-    <Color x:Key="VaultMutedText">#7C8BA1</Color>
+    <Color x:Key="VaultMutedText">#8B9BB4</Color>
 
     <Color x:Key="White">White</Color>
     <Color x:Key="Black">Black</Color>

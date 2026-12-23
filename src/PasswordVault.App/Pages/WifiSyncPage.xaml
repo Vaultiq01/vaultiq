@@ -7,169 +7,239 @@
              BackgroundColor="{StaticResource VaultBackground}">
 
     <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="16" MaximumWidthRequest="560" HorizontalOptions="Fill">
+        <VerticalStackLayout Padding="{OnIdiom Phone='16,14', Default='28,22,28,24'}" Spacing="18">
 
-            <Border BackgroundColor="{StaticResource VaultSurface}"
-                    Stroke="{StaticResource VaultBorder}"
-                    StrokeThickness="1"
-                    StrokeShape="RoundRectangle 14"
-                    Padding="14">
-                <VerticalStackLayout Spacing="4">
-                    <Label Text="Så här synkar du utan moln:" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource VaultText}" />
-                    <Label Text="• Se till att datorn och mobilen är på samma Wi-Fi." FontSize="12" TextColor="{StaticResource VaultMutedText}" />
-                    <Label Text="• Tryck 'Starta synk-värd' på enheten du vill synka med." FontSize="12" TextColor="{StaticResource VaultMutedText}" />
-                    <Label Text="• På andra enheten: tryck 'Sök enheter' och skriv in den 6-siffriga koden." FontSize="12" TextColor="{StaticResource VaultMutedText}" />
-                </VerticalStackLayout>
-            </Border>
+            <!-- Desktop Header -->
+            <Label x:Name="DesktopHeaderLabel"
+                   Text="Local Wi-Fi Sync — Windows ↔ Android"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource VaultText}"
+                   IsVisible="{OnIdiom Phone=False, Default=True}" />
 
-            <!-- Card 1: Host Mode -->
-            <Border x:Name="HostCard"
-                    BackgroundColor="{StaticResource VaultSurface}"
-                    Stroke="{StaticResource VaultBorder}"
-                    StrokeThickness="1"
-                    StrokeShape="RoundRectangle 16"
-                    Padding="18">
-                <VerticalStackLayout Spacing="12">
-                    <Label Text="1. Kör denna enhet som synk-värd"
-                           FontSize="17"
-                           FontAttributes="Bold"
-                           TextColor="{StaticResource VaultText}" />
+            <!-- Responsive 2-Column on Desktop, Stacked on Phone (matches mockup screenshot 3) -->
+            <Grid ColumnDefinitions="{OnIdiom Phone='*', Default='1.08*,0.92*'}"
+                  RowDefinitions="{OnIdiom Phone='Auto,Auto', Default='Auto'}"
+                  ColumnSpacing="18"
+                  RowSpacing="16">
 
-                    <Button x:Name="ToggleHostButton"
-                            Text="Starta synk-värd"
-                            BackgroundColor="{StaticResource Primary}"
-                            TextColor="{StaticResource PrimaryDarkText}"
-                            FontAttributes="Bold"
-                            CornerRadius="10"
-                            HeightRequest="46"
-                            Clicked="OnToggleHostClicked" />
+                <!-- Left Column: Host & Connect Cards -->
+                <VerticalStackLayout Grid.Column="0" Grid.Row="0" Spacing="16">
 
-                    <Border x:Name="HostInfoPanel"
-                            BackgroundColor="{StaticResource VaultSurfaceAlt}"
-                            Stroke="{StaticResource Primary}"
+                    <!-- Host Card -->
+                    <Border x:Name="HostCard"
+                            BackgroundColor="{StaticResource VaultSurface}"
+                            Stroke="{StaticResource VaultBorder}"
                             StrokeThickness="1"
-                            StrokeShape="RoundRectangle 12"
-                            Padding="14"
-                            IsVisible="False">
-                        <VerticalStackLayout Spacing="6">
-                            <Label Text="Engångs-PIN för parning:" FontSize="12" TextColor="{StaticResource VaultMutedText}" HorizontalOptions="Center" />
-                            <Label x:Name="HostPinLabel"
-                                   Text="000000"
-                                   FontSize="32"
+                            StrokeShape="RoundRectangle 14"
+                            Padding="22">
+                        <VerticalStackLayout Spacing="12">
+                            <Label x:Name="HostHeaderLabel"
+                                   Text="1. Kör denna enhet som synk-värd"
+                                   FontSize="16"
                                    FontAttributes="Bold"
-                                   TextColor="{StaticResource PrimaryDark}"
-                                   HorizontalOptions="Center" />
-                            <Label x:Name="HostAddressLabel"
-                                   FontSize="13"
-                                   TextColor="{StaticResource VaultText}"
-                                   HorizontalTextAlignment="Center" />
+                                   TextColor="{StaticResource VaultText}" />
+
+                            <VerticalStackLayout Spacing="4">
+                                <Label x:Name="Guide1Label" Text="1. Se till att datorn och mobilen är anslutna till samma Wi-Fi." FontSize="12.5" TextColor="{StaticResource VaultMutedText}" />
+                                <Label x:Name="Guide2Label" Text="2. Starta lokal parning — enheterna autentiserar med engångs-PIN." FontSize="12.5" TextColor="{StaticResource VaultMutedText}" />
+                                <Label x:Name="Guide3Label" Text="3. Poster slås ihop automatiskt utifrån senaste ändringstid." FontSize="12.5" TextColor="{StaticResource VaultMutedText}" />
+                            </VerticalStackLayout>
+
+                            <!-- Inset Deep Dark Pairing Code Display (matches mockup) -->
+                            <Border x:Name="HostInfoPanel"
+                                    BackgroundColor="{StaticResource VaultCodeSurface}"
+                                    Stroke="{StaticResource VaultBorder}"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 10"
+                                    Padding="16"
+                                    IsVisible="False">
+                                <VerticalStackLayout Spacing="6">
+                                    <Label x:Name="HostAddressLabel"
+                                           FontSize="11.5"
+                                           TextColor="{StaticResource VaultMutedText}" />
+                                    <HorizontalStackLayout Spacing="12" VerticalOptions="Center">
+                                        <Label x:Name="HostPinCaptionLabel"
+                                               Text="PAIRING CODE:"
+                                               FontSize="14"
+                                               FontAttributes="Bold"
+                                               TextColor="{StaticResource TertiaryGlow}"
+                                               VerticalOptions="Center" />
+                                        <Label x:Name="HostPinLabel"
+                                               Text="000 - 000"
+                                               FontSize="22"
+                                               FontAttributes="Bold"
+                                               FontFamily="OpenSansSemibold"
+                                               CharacterSpacing="1.2"
+                                               TextColor="{StaticResource TertiaryGlow}"
+                                               VerticalOptions="Center" />
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+                            </Border>
+
+                            <Button x:Name="ToggleHostButton"
+                                    Text="Starta synk-värd"
+                                    BackgroundColor="{StaticResource Primary}"
+                                    TextColor="White"
+                                    FontAttributes="Bold"
+                                    CornerRadius="10"
+                                    HeightRequest="44"
+                                    HorizontalOptions="{OnIdiom Phone=Fill, Default=Start}"
+                                    Padding="20,0"
+                                    Clicked="OnToggleHostClicked" />
+
+                            <Label x:Name="HostLogLabel"
+                                   FontSize="12"
+                                   TextColor="{StaticResource VaultMutedText}"
+                                   IsVisible="False" />
                         </VerticalStackLayout>
                     </Border>
 
-                    <Label x:Name="HostLogLabel"
-                           FontSize="12"
-                           TextColor="{StaticResource VaultMutedText}"
-                           IsVisible="False" />
-                </VerticalStackLayout>
-            </Border>
+                    <!-- Client Card -->
+                    <Border BackgroundColor="{StaticResource VaultSurface}"
+                            Stroke="{StaticResource VaultBorder}"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 14"
+                            Padding="22">
+                        <VerticalStackLayout Spacing="12">
+                            <Label x:Name="ClientHeaderLabel"
+                                   Text="2. Anslut till en annan enhet"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource VaultText}" />
 
-            <!-- Card 2: Client Mode -->
-            <Border BackgroundColor="{StaticResource VaultSurface}"
-                    Stroke="{StaticResource VaultBorder}"
-                    StrokeThickness="1"
-                    StrokeShape="RoundRectangle 16"
-                    Padding="18">
-                <VerticalStackLayout Spacing="12">
-                    <Label Text="2. Anslut till en annan enhet"
-                           FontSize="17"
-                           FontAttributes="Bold"
-                           TextColor="{StaticResource VaultText}" />
+                            <Button x:Name="DiscoverButton"
+                                    Text="Sök enheter på lokalt Wi-Fi"
+                                    BackgroundColor="{StaticResource VaultSurfaceAlt}"
+                                    BorderColor="{StaticResource VaultBorderStrong}"
+                                    BorderWidth="1"
+                                    TextColor="{StaticResource VaultText}"
+                                    CornerRadius="10"
+                                    HeightRequest="42"
+                                    Clicked="OnDiscoverClicked" />
 
-                    <Button x:Name="DiscoverButton"
-                            Text="Sök enheter på lokalt Wi-Fi"
-                            BackgroundColor="{StaticResource VaultSurfaceAlt}"
-                            TextColor="{StaticResource VaultText}"
-                            CornerRadius="10"
-                            HeightRequest="44"
-                            Clicked="OnDiscoverClicked" />
+                            <CollectionView x:Name="DiscoveredCollection"
+                                            HeightRequest="110"
+                                            IsVisible="False"
+                                            SelectionMode="None">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate x:DataType="sync:DiscoveredSyncHost">
+                                        <Border BackgroundColor="{StaticResource VaultSurfaceAlt}"
+                                                Stroke="{StaticResource VaultTealBadgeBorder}"
+                                                StrokeThickness="1"
+                                                StrokeShape="RoundRectangle 10"
+                                                Padding="12,10"
+                                                Margin="0,0,0,6">
+                                            <Border.GestureRecognizers>
+                                                <TapGestureRecognizer Tapped="OnDiscoveredHostTapped" CommandParameter="{Binding .}" />
+                                            </Border.GestureRecognizers>
+                                            <Grid ColumnDefinitions="*,Auto">
+                                                <VerticalStackLayout>
+                                                    <Label Text="{Binding DeviceName}" FontAttributes="Bold" TextColor="{StaticResource VaultText}" />
+                                                    <Label Text="{Binding IpAddress}" FontSize="12" TextColor="{StaticResource VaultMutedText}" />
+                                                </VerticalStackLayout>
+                                                <Label Grid.Column="1"
+                                                       Text="{Binding TcpPort, StringFormat='Port {0}'}"
+                                                       FontSize="12"
+                                                       TextColor="{StaticResource TertiaryGlow}"
+                                                       VerticalOptions="Center" />
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
 
-                    <CollectionView x:Name="DiscoveredCollection"
-                                    HeightRequest="110"
-                                    IsVisible="False"
-                                    SelectionMode="None">
-                        <CollectionView.ItemTemplate>
-                            <DataTemplate x:DataType="sync:DiscoveredSyncHost">
-                                <Border BackgroundColor="{StaticResource VaultSurfaceAlt}"
-                                        Stroke="{StaticResource Tertiary}"
+                            <Grid ColumnDefinitions="2*,*" ColumnSpacing="10">
+                                <Border Grid.Column="0"
+                                        BackgroundColor="{StaticResource VaultCodeSurface}"
+                                        Stroke="{StaticResource VaultBorder}"
                                         StrokeThickness="1"
                                         StrokeShape="RoundRectangle 10"
-                                        Padding="10"
-                                        Margin="0,0,0,6">
-                                    <Border.GestureRecognizers>
-                                        <TapGestureRecognizer Tapped="OnDiscoveredHostTapped" CommandParameter="{Binding .}" />
-                                    </Border.GestureRecognizers>
-                                    <Grid ColumnDefinitions="*,Auto">
-                                        <VerticalStackLayout>
-                                            <Label Text="{Binding DeviceName}" FontAttributes="Bold" TextColor="{StaticResource VaultText}" />
-                                            <Label Text="{Binding IpAddress}" FontSize="12" TextColor="{StaticResource VaultMutedText}" />
-                                        </VerticalStackLayout>
-                                        <Label Grid.Column="1"
-                                               Text="{Binding TcpPort, StringFormat='Port {0}'}"
-                                               FontSize="12"
-                                               TextColor="{StaticResource PrimaryDark}"
-                                               VerticalOptions="Center" />
-                                    </Grid>
+                                        Padding="10,2">
+                                    <Entry x:Name="TargetIpEntry"
+                                           Placeholder="IP-adress (t.ex. 192.168.1.42)"
+                                           PlaceholderColor="{StaticResource VaultMutedText}"
+                                           TextColor="{StaticResource VaultText}"
+                                           BackgroundColor="Transparent" />
                                 </Border>
-                            </DataTemplate>
-                        </CollectionView.ItemTemplate>
-                    </CollectionView>
+                                <Border Grid.Column="1"
+                                        BackgroundColor="{StaticResource VaultCodeSurface}"
+                                        Stroke="{StaticResource VaultBorder}"
+                                        StrokeThickness="1"
+                                        StrokeShape="RoundRectangle 10"
+                                        Padding="10,2">
+                                    <Entry x:Name="TargetPortEntry"
+                                           Placeholder="Port"
+                                           PlaceholderColor="{StaticResource VaultMutedText}"
+                                           TextColor="{StaticResource VaultText}"
+                                           BackgroundColor="Transparent"
+                                           Keyboard="Numeric" />
+                                </Border>
+                            </Grid>
 
-                    <Grid ColumnDefinitions="2*,*" ColumnSpacing="8">
-                        <Entry x:Name="TargetIpEntry"
-                               Grid.Column="0"
-                               Placeholder="IP-adress (t.ex. 192.168.1.42)"
-                               PlaceholderColor="{StaticResource Gray500}"
-                               TextColor="{StaticResource VaultText}"
-                               BackgroundColor="{StaticResource VaultSurfaceAlt}" />
-                        <Entry x:Name="TargetPortEntry"
-                               Grid.Column="1"
-                               Placeholder="Port"
-                               PlaceholderColor="{StaticResource Gray500}"
-                               TextColor="{StaticResource VaultText}"
-                               BackgroundColor="{StaticResource VaultSurfaceAlt}"
-                               Keyboard="Numeric" />
-                    </Grid>
+                            <Border BackgroundColor="{StaticResource VaultCodeSurface}"
+                                    Stroke="{StaticResource VaultBorder}"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 10"
+                                    Padding="10,2">
+                                <Entry x:Name="PinEntry"
+                                       Placeholder="6-siffrig PIN-kod från andra enheten"
+                                       PlaceholderColor="{StaticResource VaultMutedText}"
+                                       TextColor="{StaticResource VaultText}"
+                                       BackgroundColor="Transparent"
+                                       Keyboard="Numeric"
+                                       MaxLength="6" />
+                            </Border>
 
-                    <Entry x:Name="PinEntry"
-                           Placeholder="6-siffrig PIN-kod från andra enheten"
-                           PlaceholderColor="{StaticResource Gray500}"
-                           TextColor="{StaticResource VaultText}"
-                           BackgroundColor="{StaticResource VaultSurfaceAlt}"
-                           Keyboard="Numeric"
-                           MaxLength="6" />
+                            <Button x:Name="ConnectSyncButton"
+                                    Text="Synka tvåvägs nu"
+                                    BackgroundColor="{StaticResource Primary}"
+                                    TextColor="White"
+                                    FontAttributes="Bold"
+                                    CornerRadius="10"
+                                    HeightRequest="44"
+                                    Clicked="OnConnectSyncClicked" />
 
-                    <Button x:Name="ConnectSyncButton"
-                            Text="Synka tvåvägs nu"
-                            BackgroundColor="{StaticResource Primary}"
-                            TextColor="{StaticResource PrimaryDarkText}"
-                            FontAttributes="Bold"
-                            CornerRadius="10"
-                            HeightRequest="48"
-                            Clicked="OnConnectSyncClicked" />
+                            <ActivityIndicator x:Name="SyncBusyIndicator"
+                                               IsVisible="False"
+                                               IsRunning="False"
+                                               Color="{StaticResource TertiaryGlow}"
+                                               HorizontalOptions="Center" />
 
-                    <ActivityIndicator x:Name="SyncBusyIndicator"
-                                       IsVisible="False"
-                                       IsRunning="False"
-                                       Color="{StaticResource Primary}"
-                                       HorizontalOptions="Center" />
-
-                    <Label x:Name="ClientStatusLabel"
-                           FontSize="13"
-                           TextColor="{StaticResource PrimaryDark}"
-                           IsVisible="False" />
+                            <Label x:Name="ClientStatusLabel"
+                                   FontSize="12.5"
+                                   TextColor="{StaticResource TertiaryGlow}"
+                                   IsVisible="False" />
+                        </VerticalStackLayout>
+                    </Border>
                 </VerticalStackLayout>
-            </Border>
 
+                <!-- Right Column: Zero-Cloud Security Architecture (matches mockup screenshot 3) -->
+                <Border Grid.Column="{OnIdiom Phone='0', Default='1'}"
+                        Grid.Row="{OnIdiom Phone='1', Default='0'}"
+                        BackgroundColor="{StaticResource VaultSurface}"
+                        Stroke="{StaticResource VaultBorder}"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 14"
+                        Padding="22"
+                        VerticalOptions="Start">
+                    <VerticalStackLayout Spacing="14">
+                        <Label x:Name="ArchTitleLabel"
+                               Text="Zero-Cloud Security Architecture"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource VaultText}" />
+
+                        <Label x:Name="Arch1Label" Text="✓ End-to-end AES-256-GCM transport encryption" FontSize="13" TextColor="{StaticResource SuccessGlow}" />
+                        <Label x:Name="Arch2Label" Text="✓ Master password never transmitted over the network" FontSize="13" TextColor="{StaticResource SuccessGlow}" />
+                        <Label x:Name="Arch3Label" Text="✓ Two-way conflict-free entry &amp; trash merge" FontSize="13" TextColor="{StaticResource SuccessGlow}" />
+                        <Label x:Name="Arch4Label" Text="✓ Works completely offline on any home router" FontSize="13" TextColor="{StaticResource SuccessGlow}" />
+                        <Label x:Name="Arch5Label" Text="✓ Android Fingerprint &amp; Autofill companion app" FontSize="13" TextColor="{StaticResource SuccessGlow}" />
+                        <Label x:Name="Arch6Label" Text="✓ Atomic .tmp / .bak vault storage prevents corruption" FontSize="13" TextColor="{StaticResource SuccessGlow}" />
+                    </VerticalStackLayout>
+                </Border>
+
+            </Grid>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

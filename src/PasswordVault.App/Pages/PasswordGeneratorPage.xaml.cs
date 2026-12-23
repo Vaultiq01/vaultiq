@@ -30,11 +30,29 @@ public partial class PasswordGeneratorPage : ContentPage
     protected override void OnAppearing()
     {
         base.OnAppearing();
+        bool isPickerModal = _selection.OnPasswordSelected is not null;
+        Shell.SetNavBarIsVisible(this, DeviceInfo.Idiom == DeviceIdiom.Phone || isPickerModal);
+
         Title = _loc.T("GeneratorTitle");
+        DesktopHeaderLabel.Text = _loc.T("GeneratorTitle");
+        CardHeaderLabel.Text = _loc.T("GeneratorCardTitle");
+        RegenerateButton.Text = _loc.T("RegenerateBtn");
+        CopyButton.Text = _loc.T("Copy");
         PasswordModeButton.Text = _loc.T("PasswordTab");
         PassphraseModeButton.Text = _loc.T("PassphraseTab");
         UsePasswordButton.Text = _loc.T("UsePasswordBtn");
-        UsePasswordButton.IsVisible = _selection.OnPasswordSelected is not null;
+        UsePasswordButton.IsVisible = isPickerModal;
+
+        LengthCaptionLabel.Text = _loc.T("LengthLabel");
+        UpperCaptionLabel.Text = _loc.T("UpperLabel");
+        LowerCaptionLabel.Text = _loc.T("LowerLabel");
+        DigitsCaptionLabel.Text = _loc.T("DigitsLabel");
+        SymbolsCaptionLabel.Text = _loc.T("SymbolsLabel");
+        AmbiguousCaptionLabel.Text = _loc.T("AmbiguousLabel");
+        WordCountCaptionLabel.Text = _loc.T("WordCountLabel");
+        CapitalizeCaptionLabel.Text = _loc.T("CapitalizeLabel");
+        AppendDigitCaptionLabel.Text = _loc.T("AppendDigitLabel");
+
         UpdateModeButtons();
         Regenerate();
     }
@@ -84,7 +102,7 @@ public partial class PasswordGeneratorPage : ContentPage
     {
         if (string.IsNullOrEmpty(_currentValue)) return;
         await ClipboardHelper.CopyWithAutoClearAsync(_currentValue, isSensitive: true, clearAfterSeconds: 30);
-        CopyFeedbackLabel.Text = "Kopierat till urklipp (rensas automatiskt om 30s).";
+        CopyFeedbackLabel.Text = _loc.T("CopiedPass");
         CopyFeedbackLabel.IsVisible = true;
     }
 
@@ -101,15 +119,23 @@ public partial class PasswordGeneratorPage : ContentPage
         PasswordOptionsPanel.IsVisible = !_isPassphraseMode;
         PassphraseOptionsPanel.IsVisible = _isPassphraseMode;
 
-        var primary = (Color)Application.Current!.Resources["Primary"];
-        var primaryText = (Color)Application.Current!.Resources["PrimaryDarkText"];
-        var surface = (Color)Application.Current!.Resources["VaultSurface"];
-        var text = (Color)Application.Current!.Resources["VaultText"];
+        var resources = Application.Current!.Resources;
+        var activeBg = (Color)resources["VaultNavActiveBg"];
+        var activeBorder = (Color)resources["VaultNavActiveBorder"];
+        var surface = (Color)resources["VaultSurface"];
+        var border = (Color)resources["VaultBorder"];
+        var text = (Color)resources["VaultText"];
+        var muted = (Color)resources["VaultMutedText"];
 
-        PasswordModeButton.BackgroundColor = !_isPassphraseMode ? primary : surface;
-        PasswordModeButton.TextColor = !_isPassphraseMode ? primaryText : text;
-        PassphraseModeButton.BackgroundColor = _isPassphraseMode ? primary : surface;
-        PassphraseModeButton.TextColor = _isPassphraseMode ? primaryText : text;
+        PasswordModeButton.BackgroundColor = !_isPassphraseMode ? activeBg : surface;
+        PasswordModeButton.BorderColor = !_isPassphraseMode ? activeBorder : border;
+        PasswordModeButton.TextColor = !_isPassphraseMode ? text : muted;
+        PasswordModeButton.FontAttributes = !_isPassphraseMode ? FontAttributes.Bold : FontAttributes.None;
+
+        PassphraseModeButton.BackgroundColor = _isPassphraseMode ? activeBg : surface;
+        PassphraseModeButton.BorderColor = _isPassphraseMode ? activeBorder : border;
+        PassphraseModeButton.TextColor = _isPassphraseMode ? text : muted;
+        PassphraseModeButton.FontAttributes = _isPassphraseMode ? FontAttributes.Bold : FontAttributes.None;
     }
 
     private void Regenerate()
@@ -141,6 +167,6 @@ public partial class PasswordGeneratorPage : ContentPage
         OutputLabel.Text = _currentValue;
         PasswordStrengthResult strength = _generator.EstimateStrength(_currentValue);
         StrengthBar.Progress = strength.Score / 100.0;
-        StrengthLabel.Text = $"Styrka: {strength.Label} ({strength.EntropyBits} bitar entropi)";
+        StrengthLabel.Text = _loc.Format("GenStrengthFormat", _currentValue.Length, strength.EntropyBits, strength.Label);
     }
 }

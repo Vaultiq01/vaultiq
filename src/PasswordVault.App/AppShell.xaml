@@ -4,19 +4,151 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:pages="clr-namespace:PasswordVault.App.Pages"
     Shell.FlyoutBehavior="Disabled"
+    Shell.FlyoutWidth="226"
+    Shell.FlyoutBackgroundColor="{StaticResource VaultSidebar}"
     Shell.BackgroundColor="{StaticResource VaultBackground}"
     Shell.ForegroundColor="{StaticResource VaultText}"
     Shell.TitleColor="{StaticResource VaultText}"
     Title="Vaultiq">
 
+    <Shell.FlyoutContent>
+        <Grid ColumnDefinitions="*,1" BackgroundColor="{StaticResource VaultSidebar}">
+            <Grid Grid.Column="0" RowDefinitions="Auto,*,Auto" Padding="14,18,14,16">
+
+                <!-- Phone Drawer Brand Header -->
+                <HorizontalStackLayout Grid.Row="0"
+                                       Spacing="10"
+                                       Margin="8,0,0,18"
+                                       IsVisible="{OnIdiom Phone=True, Default=False}">
+                    <Image Source="vaultiq_logo.png" WidthRequest="28" HeightRequest="28" VerticalOptions="Center" />
+                    <Label Text="Vaultiq"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource VaultText}"
+                           VerticalOptions="Center" />
+                </HorizontalStackLayout>
+
+                <!-- Primary Navigation List -->
+                <ScrollView Grid.Row="1" VerticalScrollBarVisibility="Never">
+                    <VerticalStackLayout Spacing="4">
+                        <Border x:Name="NavEntriesBorder" Padding="14,10" StrokeShape="RoundRectangle 10" StrokeThickness="1">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnNavEntriesTapped" />
+                            </Border.GestureRecognizers>
+                            <Label x:Name="NavEntriesLabel" Text="Vault Entries" FontSize="13.5" VerticalOptions="Center" />
+                        </Border>
+
+                        <Border x:Name="NavGeneratorBorder" Padding="14,10" StrokeShape="RoundRectangle 10" StrokeThickness="1">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnNavGeneratorTapped" />
+                            </Border.GestureRecognizers>
+                            <Label x:Name="NavGeneratorLabel" Text="Password Generator" FontSize="13.5" VerticalOptions="Center" />
+                        </Border>
+
+                        <Border x:Name="NavAuditBorder" Padding="14,10" StrokeShape="RoundRectangle 10" StrokeThickness="1">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnNavAuditTapped" />
+                            </Border.GestureRecognizers>
+                            <Label x:Name="NavAuditLabel" Text="Security Audit" FontSize="13.5" VerticalOptions="Center" />
+                        </Border>
+
+                        <Border x:Name="NavSyncBorder" Padding="14,10" StrokeShape="RoundRectangle 10" StrokeThickness="1">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnNavSyncTapped" />
+                            </Border.GestureRecognizers>
+                            <Label x:Name="NavSyncLabel" Text="Local Wi-Fi Sync" FontSize="13.5" VerticalOptions="Center" />
+                        </Border>
+
+                        <Border x:Name="NavTrashBorder" Padding="14,10" StrokeShape="RoundRectangle 10" StrokeThickness="1">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnNavTrashTapped" />
+                            </Border.GestureRecognizers>
+                            <Label x:Name="NavTrashLabel" Text="Trash" FontSize="13.5" VerticalOptions="Center" />
+                        </Border>
+
+                        <Border x:Name="NavSupportBorder" Padding="14,10" StrokeShape="RoundRectangle 10" StrokeThickness="1">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnNavSupportTapped" />
+                            </Border.GestureRecognizers>
+                            <Label x:Name="NavSupportLabel" Text="Support &amp; Feedback" FontSize="13.5" VerticalOptions="Center" />
+                        </Border>
+
+                        <Border x:Name="NavSettingsBorder" Padding="14,10" StrokeShape="RoundRectangle 10" StrokeThickness="1">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnNavSettingsTapped" />
+                            </Border.GestureRecognizers>
+                            <Label x:Name="NavSettingsLabel" Text="Settings" FontSize="13.5" VerticalOptions="Center" />
+                        </Border>
+                    </VerticalStackLayout>
+                </ScrollView>
+
+                <!-- Bottom Actions -->
+                <VerticalStackLayout Grid.Row="2" Spacing="10" Margin="0,12,0,0">
+                    <Button x:Name="NavLockButton"
+                            Text="Lock Vault"
+                            FontSize="12.5"
+                            HeightRequest="38"
+                            CornerRadius="10"
+                            BackgroundColor="{StaticResource VaultSurface}"
+                            BorderColor="{StaticResource VaultBorder}"
+                            BorderWidth="1"
+                            TextColor="{StaticResource VaultSecondaryText}"
+                            Clicked="OnLockVaultClicked" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- Crisp 1px Sidebar Divider -->
+            <BoxView Grid.Column="1" BackgroundColor="{StaticResource VaultBorder}" WidthRequest="1" />
+        </Grid>
+    </Shell.FlyoutContent>
+
     <ShellContent
-        Title="Lås upp"
+        Title="Unlock"
+        Shell.FlyoutBehavior="Disabled"
+        Shell.NavBarIsVisible="False"
         ContentTemplate="{DataTemplate pages:UnlockPage}"
         Route="UnlockPage" />
 
     <ShellContent
-        Title="Vaultiq"
+        Title="Vault Entries"
+        Shell.NavBarIsVisible="False"
         ContentTemplate="{DataTemplate pages:VaultListPage}"
         Route="VaultListPage" />
+
+    <ShellContent
+        Title="Password Generator"
+        Shell.NavBarIsVisible="{OnIdiom Phone=True, Default=False}"
+        ContentTemplate="{DataTemplate pages:PasswordGeneratorPage}"
+        Route="NavGenerator" />
+
+    <ShellContent
+        Title="Security Audit"
+        Shell.NavBarIsVisible="{OnIdiom Phone=True, Default=False}"
+        ContentTemplate="{DataTemplate pages:SecurityAuditPage}"
+        Route="NavAudit" />
+
+    <ShellContent
+        Title="Local Wi-Fi Sync"
+        Shell.NavBarIsVisible="{OnIdiom Phone=True, Default=False}"
+        ContentTemplate="{DataTemplate pages:WifiSyncPage}"
+        Route="NavSync" />
+
+    <ShellContent
+        Title="Trash"
+        Shell.NavBarIsVisible="{OnIdiom Phone=True, Default=False}"
+        ContentTemplate="{DataTemplate pages:TrashPage}"
+        Route="NavTrash" />
+
+    <ShellContent
+        Title="Support"
+        Shell.NavBarIsVisible="{OnIdiom Phone=True, Default=False}"
+        ContentTemplate="{DataTemplate pages:SupportPage}"
+        Route="NavSupport" />
+
+    <ShellContent
+        Title="Settings"
+        Shell.NavBarIsVisible="{OnIdiom Phone=True, Default=False}"
+        ContentTemplate="{DataTemplate pages:SettingsPage}"
+        Route="NavSettings" />
 
 </Shell>

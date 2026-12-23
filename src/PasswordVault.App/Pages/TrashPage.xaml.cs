@@ -39,6 +39,7 @@ public partial class TrashPage : ContentPage
             return;
         }
 
+        Shell.SetNavBarIsVisible(this, DeviceInfo.Idiom == DeviceIdiom.Phone || Navigation.NavigationStack.Count > 1);
         _autoLock.RecordActivity();
         ApplyLocalization();
         RefreshList();
@@ -47,6 +48,7 @@ public partial class TrashPage : ContentPage
     private void ApplyLocalization()
     {
         Title = _loc.T("TrashTitle");
+        DesktopHeaderLabel.Text = _loc.T("TrashTitle");
         TrashHintLabel.Text = _loc.T("TrashHint");
         TrashEmptyTitleLabel.Text = _loc.T("TrashEmptyTitle");
         TrashEmptySubLabel.Text = _loc.T("TrashEmptySubtitle");

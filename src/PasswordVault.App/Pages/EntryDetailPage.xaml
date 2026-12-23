@@ -6,7 +6,7 @@
              BackgroundColor="{StaticResource VaultBackground}">
 
     <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="14" MaximumWidthRequest="580" HorizontalOptions="Fill">
+        <VerticalStackLayout Padding="{OnIdiom Phone='16,14', Default='28,22,28,24'}" Spacing="14" MaximumWidthRequest="760" HorizontalOptions="Fill">
 
             <!-- Main Fields -->
             <Border BackgroundColor="{StaticResource VaultSurface}"

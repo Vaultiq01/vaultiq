@@ -45,6 +45,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<WifiSyncService>();
 
         builder.Services.AddTransient<UnlockPage>();
+        builder.Services.AddTransient<AppShell>();
         builder.Services.AddTransient<VaultListPage>();
         builder.Services.AddTransient<EntryDetailPage>();
         builder.Services.AddTransient<PasswordGeneratorPage>();

@@ -24,9 +24,11 @@ Most modern password managers force you into cloud accounts, recurring subscript
 - **Edge & Chrome Browser Extension (MV3):** Communicates strictly locally via Windows Named Pipe (`Vaultiq.NativeHost.exe`) only while your desktop vault is unlocked.
 - **Cards, Notes, History & Breach Audit:** Encrypted logins, payment cards, secure notes, 1-click password history restore, screenshot protection (`SetWindowDisplayAffinity` / `FLAG_SECURE`), and opt-in HIBP `k-Anonymity` leak checks.
 
+- **UI & Languages (v1.5.0):** Redesigned obsidian desktop sidebar + mobile UI, with automatic OS language detection across **11 European languages** (`sv`, `en`, `nl`, `de`, `fr`, `es`, `it`, `pt`, `pl`, `no`, `da`).
+
 ---
 
-## Downloads (v1.4.0)
+## Downloads (v1.5.0)
 
 | Platform | Download |
 | :--- | :--- |
@@ -41,17 +43,17 @@ Most modern password managers force you into cloud accounts, recurring subscript
 3. Copy the **32-character Extension ID**.
 4. Open **Vaultiq** on Windows → **Settings → Browser Extension (Chrome & Edge)**, enable the local bridge, paste your ID, and click **Enable bridge**.
 
-### Release SHA-256 Checksums (`v1.4.0`)
+### Release SHA-256 Checksums (`v1.5.0`)
 
 Verify downloaded binaries locally (e.g. `Get-FileHash <file> -Algorithm SHA256` on Windows or `sha256sum` on Linux/macOS):
 
 | File | SHA-256 |
 | :--- | :--- |
-| `Vaultiq-Setup.exe` | `bde1b9132630a79503c547dedde28c9d25b0c6e87c20141cddf22cbe38eae8b8` |
-| `Vaultiq-Windows-win-x64.zip` | `0e37a4bb64b4b4b7c3cfbf643e399efc1c356ea977d9550b21c2e4fae99ef50e` |
-| `Vaultiq-Android.apk` | `3e4b6477807c75f276ccecc1cb71cdedce2d466afbd4c90bcbafc887ed56a4a5` |
+| `Vaultiq-Setup.exe` | `5bb89f9a01d04c76d11933baf8879554f566688229814edfe3b683992b668265` |
+| `Vaultiq-Windows-win-x64.zip` | `378aa4b699416f9287da2002e157b206d15f9ccddb20f08a38402cf9edd521e3` |
+| `Vaultiq-Android.apk` | `b5ec0820436a9c6502ca57ac9de4f8895c40589a0dd1e986af19cbaed31c96e4` |
 | `Vaultiq-Chrome-Edge-Extension.zip` | `06087fcfe9798305bf66e11c2502e558a06a5dbf2e29477c0b97a27df444df40` |
-| `Vaultiq-Password-Manager_1.4.0.0_x64.msix` | `e5dd1b8a4f52f3c51ecf1cf20682f191a852a8cb927996fc18647b0b567704a1` |
+| `Vaultiq-Password-Manager_1.5.0.0_x64.msix` | `b8cd916d2188cdc87c200a671044a317653e219b982cace5fb5e4f2fc4410ee3` |
 
 ---
 

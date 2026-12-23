@@ -39,7 +39,7 @@ public partial class UnlockPage : ContentPage
 
     private void ApplyLocalization()
     {
-        LangToggleButton.Text = _loc.IsEnglish ? "EN / SV" : "SV / EN";
+        LangToggleButton.Text = $"🌐 {_loc.CurrentLanguage.ToUpperInvariant()}";
         SubtitleLabel.Text = _loc.T("UnlockHeroTag");
         UnlockEyebrowLabel.Text = _loc.T("UnlockEyebrow");
         UnlockWelcomeLabel.Text = _loc.T("UnlockWelcome");
@@ -107,9 +107,17 @@ public partial class UnlockPage : ContentPage
 #endif
     }
 
-    private void OnToggleLanguageClicked(object? sender, EventArgs e)
+    private async void OnToggleLanguageClicked(object? sender, EventArgs e)
     {
-        _loc.CurrentLanguage = _loc.IsEnglish ? "sv" : "en";
+        string[] labels = LocalizationService.SupportedOptions.Select(o => o.DisplayName).ToArray();
+        string chosen = await DisplayActionSheetAsync(_loc.T("LanguageSection"), _loc.T("Cancel"), null, labels);
+        if (string.IsNullOrEmpty(chosen)) return;
+
+        LanguageOption? opt = LocalizationService.SupportedOptions
+            .FirstOrDefault(o => string.Equals(o.DisplayName, chosen, StringComparison.Ordinal));
+        if (opt is null) return;
+
+        _loc.SetLanguagePreference(opt.Code);
         ApplyLocalization();
     }
 

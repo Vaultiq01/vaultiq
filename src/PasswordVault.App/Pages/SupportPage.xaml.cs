@@ -18,6 +18,7 @@ public partial class SupportPage : ContentPage
     protected override void OnAppearing()
     {
         base.OnAppearing();
+        Shell.SetNavBarIsVisible(this, DeviceInfo.Idiom == DeviceIdiom.Phone || Navigation.NavigationStack.Count > 1);
         _autoLock.RecordActivity();
         ApplyLocalization();
         ConfigureVisibility();
@@ -26,6 +27,7 @@ public partial class SupportPage : ContentPage
     private void ApplyLocalization()
     {
         Title = _loc.T("SupportTitle");
+        DesktopHeaderLabel.Text = _loc.T("SupportTitle");
         HeroTitleLabel.Text = _loc.T("SupportHeroTitle");
         HeroBodyLabel.Text = _loc.T("SupportHeroBody");
         VoluntaryBadgeLabel.Text = _loc.T("SupportVoluntaryBadge");

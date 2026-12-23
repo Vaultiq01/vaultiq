@@ -6,81 +6,123 @@
              Title="Säkerhetskoll"
              BackgroundColor="{StaticResource VaultBackground}">
 
-    <Grid RowDefinitions="Auto,*" Padding="18,14" RowSpacing="14">
+    <Grid RowDefinitions="Auto,*" Padding="{OnIdiom Phone='16,14', Default='28,22,28,20'}" RowSpacing="16">
 
-        <!-- Summary Cards -->
-        <VerticalStackLayout Grid.Row="0" Spacing="10">
-            <Label x:Name="AuditHintLabel"
-                   Text="Lokal analys i minnet (ingen data lämnar din enhet)."
-                   FontSize="12"
-                   TextColor="{StaticResource VaultMutedText}" />
+        <!-- Summary Hero Metrics + Breach Check -->
+        <VerticalStackLayout Grid.Row="0" Spacing="14">
 
-            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+            <!-- Desktop Header -->
+            <Label x:Name="DesktopHeaderLabel"
+                   Text="Vault Health &amp; Security Audit"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource VaultText}"
+                   IsVisible="{OnIdiom Phone=False, Default=True}" />
+
+            <!-- 3 Hero Metric Cards (matches mockup screenshot 2) -->
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="14">
                 <Border Grid.Column="0"
                         BackgroundColor="{StaticResource VaultSurface}"
-                        Stroke="{StaticResource Danger}"
+                        Stroke="{StaticResource VaultBorder}"
                         StrokeThickness="1"
-                        StrokeShape="RoundRectangle 12"
-                        Padding="12">
-                    <VerticalStackLayout Spacing="2">
-                        <Label x:Name="ReusedCountLabel" Text="0" FontSize="24" FontAttributes="Bold" TextColor="{StaticResource Danger}" HorizontalOptions="Center" />
-                        <Label x:Name="ReusedCaptionLabel" Text="Återanvända" FontSize="11" TextColor="{StaticResource VaultMutedText}" HorizontalOptions="Center" />
+                        StrokeShape="RoundRectangle 14"
+                        Padding="{OnIdiom Phone='12,14', Default='20,18'}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label x:Name="ScoreCaptionLabel"
+                               Text="Overall Vault Score"
+                               FontSize="12"
+                               TextColor="{StaticResource VaultMutedText}"
+                               LineBreakMode="TailTruncation" />
+                        <Label x:Name="VaultScoreLabel"
+                               Text="100 / 100"
+                               FontSize="{OnIdiom Phone='20', Default='28'}"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource SuccessGlow}" />
                     </VerticalStackLayout>
                 </Border>
 
                 <Border Grid.Column="1"
                         BackgroundColor="{StaticResource VaultSurface}"
-                        Stroke="{StaticResource Warning}"
+                        Stroke="{StaticResource VaultBorder}"
                         StrokeThickness="1"
-                        StrokeShape="RoundRectangle 12"
-                        Padding="12">
-                    <VerticalStackLayout Spacing="2">
-                        <Label x:Name="WeakCountLabel" Text="0" FontSize="24" FontAttributes="Bold" TextColor="{StaticResource Warning}" HorizontalOptions="Center" />
-                        <Label x:Name="WeakCaptionLabel" Text="Svaga" FontSize="11" TextColor="{StaticResource VaultMutedText}" HorizontalOptions="Center" />
+                        StrokeShape="RoundRectangle 14"
+                        Padding="{OnIdiom Phone='12,14', Default='20,18'}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label x:Name="WeakCaptionLabel"
+                               Text="Weak Passwords"
+                               FontSize="12"
+                               TextColor="{StaticResource VaultMutedText}"
+                               LineBreakMode="TailTruncation" />
+                        <Label x:Name="WeakCountLabel"
+                               Text="0 Found"
+                               FontSize="{OnIdiom Phone='20', Default='28'}"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TertiaryGlow}" />
                     </VerticalStackLayout>
                 </Border>
 
                 <Border Grid.Column="2"
                         BackgroundColor="{StaticResource VaultSurface}"
-                        Stroke="{StaticResource Tertiary}"
+                        Stroke="{StaticResource VaultBorder}"
                         StrokeThickness="1"
-                        StrokeShape="RoundRectangle 12"
-                        Padding="12">
-                    <VerticalStackLayout Spacing="2">
-                        <Label x:Name="No2FaCountLabel" Text="0" FontSize="24" FontAttributes="Bold" TextColor="{StaticResource TertiaryGlow}" HorizontalOptions="Center" />
-                        <Label x:Name="No2FaCaptionLabel" Text="Utan 2FA" FontSize="11" TextColor="{StaticResource VaultMutedText}" HorizontalOptions="Center" />
+                        StrokeShape="RoundRectangle 14"
+                        Padding="{OnIdiom Phone='12,14', Default='20,18'}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label x:Name="ReusedCaptionLabel"
+                               Text="Reused Passwords"
+                               FontSize="12"
+                               TextColor="{StaticResource VaultMutedText}"
+                               LineBreakMode="TailTruncation" />
+                        <Label x:Name="ReusedCountLabel"
+                               Text="0 Found"
+                               FontSize="{OnIdiom Phone='20', Default='28'}"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TertiaryGlow}" />
                     </VerticalStackLayout>
                 </Border>
             </Grid>
 
-            <!-- Opt-in Anonymous Breach Check (k-Anonymity) -->
+            <!-- Local Diagnostics & Opt-in Anonymous Breach Check -->
             <Border BackgroundColor="{StaticResource VaultSurface}"
-                    Stroke="{StaticResource VaultBorderStrong}"
+                    Stroke="{StaticResource VaultBorder}"
                     StrokeThickness="1"
                     StrokeShape="RoundRectangle 14"
-                    Padding="14">
-                <VerticalStackLayout Spacing="8">
-                    <Label x:Name="BreachTitleLabel"
-                           Text="Anonym dataläckekontroll (k-Anonymity)"
-                           FontSize="14"
-                           FontAttributes="Bold"
-                           TextColor="{StaticResource VaultText}" />
-                    <Label x:Name="BreachHintLabel"
-                           Text="Valfri kontroll: skickar endast 5 tecken av en SHA-1-hash med padding. Dina lösenord lämnar aldrig enheten."
-                           FontSize="11"
-                           TextColor="{StaticResource VaultMutedText}" />
+                    Padding="20">
+                <Grid ColumnDefinitions="{OnIdiom Phone='*', Default='*,Auto'}"
+                      RowDefinitions="{OnIdiom Phone='Auto,Auto', Default='Auto'}"
+                      ColumnSpacing="18"
+                      RowSpacing="12">
+                    <VerticalStackLayout Grid.Column="0" Grid.Row="0" Spacing="6" VerticalOptions="Center">
+                        <Label x:Name="BreachTitleLabel"
+                               Text="Anonym dataläckekontroll (k-Anonymity)"
+                               FontSize="15"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource VaultText}" />
+                        <Label x:Name="BreachHintLabel"
+                               Text="Valfri kontroll: skickar endast 5 tecken av en SHA-1-hash med padding. Dina lösenord lämnar aldrig enheten."
+                               FontSize="12.5"
+                               TextColor="{StaticResource VaultMutedText}" />
+                        <Label x:Name="No2FaSummaryLabel"
+                               FontSize="12.5"
+                               TextColor="{StaticResource SuccessGlow}" />
+                        <Label x:Name="BreachStatusLabel"
+                               FontSize="12.5"
+                               IsVisible="False" />
+                    </VerticalStackLayout>
+
                     <Button x:Name="BreachCheckButton"
+                            Grid.Column="{OnIdiom Phone='0', Default='1'}"
+                            Grid.Row="{OnIdiom Phone='1', Default='0'}"
                             Text="Kontrollera mot kända dataläckor"
                             BackgroundColor="{StaticResource Primary}"
                             TextColor="White"
                             FontAttributes="Bold"
                             CornerRadius="10"
-                            HeightRequest="40"
+                            Padding="18,0"
+                            HeightRequest="42"
+                            VerticalOptions="Center"
                             Clicked="OnRunBreachCheckClicked" />
-                    <Label x:Name="BreachStatusLabel"
-                           FontSize="12"
-                           IsVisible="False" />
-                </VerticalStackLayout>
+                </Grid>
             </Border>
         </VerticalStackLayout>
 
@@ -90,13 +132,13 @@
                         SelectionMode="None">
             <CollectionView.EmptyView>
                 <Border BackgroundColor="{StaticResource VaultSurface}"
-                        Stroke="{StaticResource Primary}"
+                        Stroke="{StaticResource VaultTealBadgeBorder}"
                         StrokeThickness="1"
-                        StrokeShape="RoundRectangle 16"
-                        Padding="24"
-                        VerticalOptions="Center"
-                        HorizontalOptions="Center">
-                    <VerticalStackLayout Spacing="6">
+                        StrokeShape="RoundRectangle 14"
+                        Padding="28"
+                        VerticalOptions="Start"
+                        HorizontalOptions="Fill">
+                    <VerticalStackLayout Spacing="6" HorizontalOptions="Center">
                         <Label x:Name="AuditCleanTitleLabel"
                                Text="Allt ser starkt ut!"
                                FontSize="18"
@@ -118,25 +160,25 @@
                             Stroke="{StaticResource VaultBorder}"
                             StrokeThickness="1"
                             StrokeShape="RoundRectangle 12"
-                            Padding="14"
-                            Margin="0,0,0,8">
+                            Padding="16,14"
+                            Margin="0,0,0,10">
                         <Border.GestureRecognizers>
                             <TapGestureRecognizer Tapped="OnFindingTapped" CommandParameter="{Binding EntryId}" />
                         </Border.GestureRecognizers>
 
-                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
                             <VerticalStackLayout Grid.Column="0" Spacing="3">
                                 <Label Text="{Binding Title}"
                                        FontSize="15"
                                        FontAttributes="Bold"
                                        TextColor="{StaticResource VaultText}" />
                                 <Label Text="{Binding Reason}"
-                                       FontSize="12"
+                                       FontSize="12.5"
                                        TextColor="{Binding ReasonColor}" />
                             </VerticalStackLayout>
                             <Label Grid.Column="1"
                                    Text="{Binding ActionLabel}"
-                                   FontSize="12"
+                                   FontSize="12.5"
                                    FontAttributes="Bold"
                                    TextColor="{StaticResource TertiaryGlow}"
                                    VerticalOptions="Center" />

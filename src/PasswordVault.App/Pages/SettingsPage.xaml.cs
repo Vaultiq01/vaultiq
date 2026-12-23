@@ -71,7 +71,7 @@ public partial class SettingsPage : ContentPage
 
         _suppressAutoLockEvents = true;
         AutoLockPicker.ItemsSource = TimeoutOptions.Select(o => o.Label).ToList();
-        LanguagePicker.ItemsSource = new List<string> { "Svenska", "English" };
+        LanguagePicker.ItemsSource = LocalizationService.SupportedOptions.Select(o => o.DisplayName).ToList();
         _suppressAutoLockEvents = false;
     }
 
@@ -141,16 +141,14 @@ public partial class SettingsPage : ContentPage
         AutoLockPicker.SelectedIndex = idx >= 0 ? idx : 2;
         LockOnBackgroundSwitch.IsToggled = _autoLock.LockOnBackground;
         ScreenCaptureSwitch.IsToggled = _screenProtection.IsEnabled;
-        LanguagePicker.SelectedIndex = _loc.IsEnglish ? 1 : 0;
+        LanguagePicker.SelectedIndex = _loc.GetSelectedOptionIndex();
         _suppressAutoLockEvents = false;
 
         ApplyLocalization();
 
         (int active, int deleted) = _session.GetCounts();
-        CountsLabel.Text = _loc.IsEnglish
-            ? $"Active accounts: {active}  |  Trash: {deleted}"
-            : $"Aktiva konton: {active}  |  Papperskorg: {deleted}";
-        DbPathLabel.Text = $"Vault file: {_session.VaultFilePath}";
+        CountsLabel.Text = _loc.Format("AccountsCountFormat", active, deleted);
+        DbPathLabel.Text = _loc.Format("VaultFileFormat", _session.VaultFilePath);
 #if WINDOWS
         OpenDbFolderButton.IsVisible = true;
         ShortcutsHintLabel.IsVisible = true;
@@ -182,6 +180,7 @@ public partial class SettingsPage : ContentPage
     private void ApplyLocalization()
     {
         Title = _loc.T("SettingsTitle");
+        DesktopHeaderLabel.Text = _loc.T("SettingsTitle");
         LanguageTitleLabel.Text = _loc.T("LanguageSection");
         LanguageHintLabel.Text = _loc.T("LanguageHint");
         AndroidAutofillTitleLabel.Text = _loc.T("AndroidAutofillSection");
@@ -332,8 +331,9 @@ public partial class SettingsPage : ContentPage
 
     private async void OnLanguagePickerChanged(object? sender, EventArgs e)
     {
-        if (_suppressAutoLockEvents || LanguagePicker.SelectedIndex < 0) return;
-        _loc.CurrentLanguage = LanguagePicker.SelectedIndex == 1 ? "en" : "sv";
+        int idx = LanguagePicker.SelectedIndex;
+        if (_suppressAutoLockEvents || idx < 0 || idx >= LocalizationService.SupportedOptions.Count) return;
+        _loc.SetLanguagePreference(LocalizationService.SupportedOptions[idx].Code);
         await RefreshUiAsync();
     }
 

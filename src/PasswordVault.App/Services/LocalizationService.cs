@@ -1,54 +1,166 @@
 using System.Globalization;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace PasswordVault.App.Services;
 
+[JsonSerializable(typeof(Dictionary<string, Dictionary<string, string>>))]
+internal partial class LocalizationJsonContext : JsonSerializerContext
+{
+}
+
+public sealed record LanguageOption(string Code, string DisplayName);
+
 /// <summary>
-/// Provides bilingual Swedish (sv) and English (en) UI localization persisted across app launches.
+/// Provides multi-language UI localization with OS language auto-detection across major European languages.
 /// </summary>
 public sealed class LocalizationService
 {
     private const string LanguageKey = "AppLanguage";
 
+    public static IReadOnlyList<LanguageOption> SupportedOptions { get; } =
+    [
+        new("", "Auto (System)"),
+        new("sv", "Svenska"),
+        new("en", "English"),
+        new("nl", "Nederlands"),
+        new("de", "Deutsch"),
+        new("fr", "Français"),
+        new("es", "Español"),
+        new("it", "Italiano"),
+        new("pt", "Português"),
+        new("pl", "Polski"),
+        new("no", "Norsk"),
+        new("da", "Dansk")
+    ];
+
+    private static readonly Dictionary<string, Dictionary<string, string>> ExtraDictionaries = LoadExtraDictionaries();
+
+    private string _preferenceCode;
     private string _currentLanguage;
 
     public LocalizationService()
     {
         string saved = Preferences.Default.Get(LanguageKey, string.Empty);
-        if (saved is "sv" or "en")
-        {
-            _currentLanguage = saved;
-        }
-        else
-        {
-            _currentLanguage = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName
-                .Equals("sv", StringComparison.OrdinalIgnoreCase)
-                ? "sv"
-                : "en";
-        }
+        _preferenceCode = NormalizeSavedPreference(saved);
+        _currentLanguage = string.IsNullOrEmpty(_preferenceCode)
+            ? ResolveSystemLanguage()
+            : _preferenceCode;
     }
+
+    public string PreferenceCode => _preferenceCode;
 
     public string CurrentLanguage
     {
         get => _currentLanguage;
-        set
-        {
-            string normalized = value == "en" ? "en" : "sv";
-            if (_currentLanguage == normalized) return;
-            _currentLanguage = normalized;
-            Preferences.Default.Set(LanguageKey, normalized);
-            LanguageChanged?.Invoke();
-        }
+        set => SetLanguagePreference(value);
     }
 
     public bool IsEnglish => _currentLanguage == "en";
 
     public event Action? LanguageChanged;
 
+    public int GetSelectedOptionIndex()
+    {
+        for (int i = 0; i < SupportedOptions.Count; i++)
+        {
+            if (string.Equals(SupportedOptions[i].Code, _preferenceCode, StringComparison.OrdinalIgnoreCase))
+            {
+                return i;
+            }
+        }
+        return 0;
+    }
+
+    public void SetLanguagePreference(string code)
+    {
+        string normalizedPref = NormalizeSavedPreference(code);
+        string resolved = string.IsNullOrEmpty(normalizedPref)
+            ? ResolveSystemLanguage()
+            : normalizedPref;
+
+        bool changed = _preferenceCode != normalizedPref || _currentLanguage != resolved;
+        _preferenceCode = normalizedPref;
+        _currentLanguage = resolved;
+
+        if (string.IsNullOrEmpty(normalizedPref))
+        {
+            Preferences.Default.Remove(LanguageKey);
+        }
+        else
+        {
+            Preferences.Default.Set(LanguageKey, normalizedPref);
+        }
+
+        if (changed)
+        {
+            LanguageChanged?.Invoke();
+        }
+    }
+
+    public static string ResolveSystemLanguage()
+    {
+        string twoLetter = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.ToLowerInvariant();
+        if (twoLetter is "iv" or "")
+        {
+            twoLetter = CultureInfo.CurrentCulture.TwoLetterISOLanguageName.ToLowerInvariant();
+        }
+
+        return twoLetter switch
+        {
+            "sv" => "sv",
+            "nl" => "nl",
+            "de" => "de",
+            "fr" => "fr",
+            "es" => "es",
+            "it" => "it",
+            "pt" => "pt",
+            "pl" => "pl",
+            "no" or "nb" or "nn" => "no",
+            "da" => "da",
+            _ => "en"
+        };
+    }
+
+    private static string NormalizeSavedPreference(string code)
+    {
+        string normalized = (code ?? string.Empty).Trim().ToLowerInvariant();
+        if (normalized is "nb" or "nn") normalized = "no";
+        return normalized is "sv" or "en" or "nl" or "de" or "fr" or "es" or "it" or "pt" or "pl" or "no" or "da"
+            ? normalized
+            : string.Empty;
+    }
+
+    private static Dictionary<string, Dictionary<string, string>> LoadExtraDictionaries()
+    {
+        try
+        {
+            var assembly = typeof(LocalizationService).Assembly;
+            string? resName = assembly.GetManifestResourceNames()
+                .FirstOrDefault(n => n.EndsWith("translations.json", StringComparison.OrdinalIgnoreCase));
+            if (resName is null) return new();
+
+            using Stream? stream = assembly.GetManifestResourceStream(resName);
+            if (stream is null) return new();
+
+            return JsonSerializer.Deserialize(stream, LocalizationJsonContext.Default.DictionaryStringDictionaryStringString) ?? new();
+        }
+        catch
+        {
+            return new();
+        }
+    }
+
     public string T(string key)
     {
-        var dict = IsEnglish ? English : Swedish;
-        if (dict.TryGetValue(key, out string? val)) return val;
-        if (Swedish.TryGetValue(key, out string? fallback)) return fallback;
+        if (_currentLanguage == "sv" && Swedish.TryGetValue(key, out string? svVal)) return svVal;
+        if (_currentLanguage == "en" && English.TryGetValue(key, out string? enVal)) return enVal;
+        if (ExtraDictionaries.TryGetValue(_currentLanguage, out var extra) && extra.TryGetValue(key, out string? exVal))
+        {
+            return exVal;
+        }
+        if (English.TryGetValue(key, out string? fallbackEn)) return fallbackEn;
+        if (Swedish.TryGetValue(key, out string? fallbackSv)) return fallbackSv;
         return key;
     }
 
@@ -359,6 +471,42 @@ public sealed class LocalizationService
         ["FeatureMissingText"] = "Skriv minst en kort titel på din idé.",
         ["FeatureCopiedFallback"] = "Texten kopierades till urklipp.",
 
+        // Navigation & Shell Sidebar
+        ["NavEntries"] = "Alla poster",
+        ["NavGenerator"] = "Lösenordsgenerator",
+        ["NavAudit"] = "Säkerhetskoll",
+        ["NavSync"] = "Lokal Wi-Fi-synk",
+        ["NavTrash"] = "Papperskorg",
+        ["NavSupport"] = "Support & Feedback",
+        ["NavSettings"] = "Inställningar",
+        ["NavLockVault"] = "Lås valv",
+        ["ZkBadgeTitle"] = "ZERO-KNOWLEDGE ACTIVE",
+        ["ZkBadgeSub"] = "Argon2id + AES-256-GCM",
+        ["AllItemsHeader"] = "Alla poster ({0})",
+        ["AddNewEntryDesktopBtn"] = "+ Ny post",
+        ["AddNewEntryMobileBtn"] = "+ Lägg till ny post",
+        ["PasswordLabelColon"] = "Lösenord:",
+        ["OverallScoreTitle"] = "Övergripande valvpoäng",
+        ["WeakPasswordsTitle"] = "Svaga lösenord",
+        ["ReusedPasswordsTitle"] = "Återanvända lösenord",
+        ["FoundZeroFormat"] = "{0} st",
+        ["GeneratorCardTitle"] = "Kryptografisk lösenords- & frasgenerator",
+        ["WifiDesktopHeader"] = "Lokal Wi-Fi-synk — Dator ↔ Mobil",
+        ["WifiArchTitle"] = "Zero-Cloud Säkerhetsarkitektur",
+        ["WifiArch1"] = "✓ End-to-end AES-256-GCM-kryptering över nätverk",
+        ["WifiArch2"] = "✓ Huvudlösenord skickas aldrig över nätverket",
+        ["WifiArch3"] = "✓ Tvåvägs konfliktfri synk av poster & papperskorg",
+        ["WifiArch4"] = "✓ Fungerar helt offline på valfritt hemma-Wi-Fi",
+        ["WifiArch5"] = "✓ Stöd för Android-fingeravtryck & Autofyll",
+        ["WifiArch6"] = "✓ Atomisk .tmp/.bak-lagring skyddar mot korruption",
+        ["AuditDesktopHeader"] = "Valvhälsa & Säkerhetskoll",
+        ["No2FaSummaryFormat"] = "✓ Lokal minnesanalys aktiv  •  {0} inloggning(ar) utan 2FA",
+        ["GenStrengthFormat"] = "Längd: {0} tecken  •  Entropi: {1} bitar (CSPRNG)  •  {2}",
+        ["HostPinCaption"] = "PARNINGSKOD:",
+        ["StopHostListeningBtn"] = "Lyssnar på lokalt Wi-Fi (Stoppa)",
+        ["AccountsCountFormat"] = "Aktiva konton: {0}  |  Papperskorg: {1}",
+        ["VaultFileFormat"] = "Valvfil: {0}",
+
         // Platform Biometrics
         ["ProviderFingerprint"] = "Fingeravtryck",
         ["ProviderWindowsHello"] = "Windows Hello"
@@ -658,6 +806,41 @@ public sealed class LocalizationService
         ["FeatureSendGitHubBtn"] = "Open on GitHub",
         ["FeatureMissingText"] = "Please enter at least a short title for your idea.",
         ["FeatureCopiedFallback"] = "Request text copied to clipboard.",
+
+        ["NavEntries"] = "Vault Entries",
+        ["NavGenerator"] = "Password Generator",
+        ["NavAudit"] = "Security Audit",
+        ["NavSync"] = "Local Wi-Fi Sync",
+        ["NavTrash"] = "Trash",
+        ["NavSupport"] = "Support & Feedback",
+        ["NavSettings"] = "Settings",
+        ["NavLockVault"] = "Lock Vault",
+        ["ZkBadgeTitle"] = "ZERO-KNOWLEDGE ACTIVE",
+        ["ZkBadgeSub"] = "Argon2id + AES-256-GCM",
+        ["AllItemsHeader"] = "All Vault Items ({0})",
+        ["AddNewEntryDesktopBtn"] = "+ New Entry",
+        ["AddNewEntryMobileBtn"] = "+ Add New Vault Entry",
+        ["PasswordLabelColon"] = "Password:",
+        ["OverallScoreTitle"] = "Overall Vault Score",
+        ["WeakPasswordsTitle"] = "Weak Passwords",
+        ["ReusedPasswordsTitle"] = "Reused Passwords",
+        ["FoundZeroFormat"] = "{0} Found",
+        ["GeneratorCardTitle"] = "Cryptographic Password & Passphrase Generator",
+        ["WifiDesktopHeader"] = "Local Wi-Fi Sync — Windows ↔ Android",
+        ["WifiArchTitle"] = "Zero-Cloud Security Architecture",
+        ["WifiArch1"] = "✓ End-to-end AES-256-GCM transport encryption",
+        ["WifiArch2"] = "✓ Master password never transmitted over the network",
+        ["WifiArch3"] = "✓ Two-way conflict-free entry & trash merge",
+        ["WifiArch4"] = "✓ Works completely offline on any home router",
+        ["WifiArch5"] = "✓ Android Fingerprint & Autofill companion app",
+        ["WifiArch6"] = "✓ Atomic .tmp / .bak vault storage prevents corruption",
+        ["AuditDesktopHeader"] = "Vault Health & Security Audit",
+        ["No2FaSummaryFormat"] = "✓ Local memory analysis active  •  {0} login(s) without 2FA",
+        ["GenStrengthFormat"] = "Length: {0} characters  •  Entropy: {1} bits (CSPRNG)  •  {2}",
+        ["HostPinCaption"] = "PAIRING CODE:",
+        ["StopHostListeningBtn"] = "Listening on Local LAN (Stop)",
+        ["AccountsCountFormat"] = "Active accounts: {0}  |  Trash: {1}",
+        ["VaultFileFormat"] = "Vault file: {0}",
 
         ["ProviderFingerprint"] = "Fingerprint",
         ["ProviderWindowsHello"] = "Windows Hello"

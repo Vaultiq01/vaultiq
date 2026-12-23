@@ -54,10 +54,10 @@ public partial class SecurityAuditPage : ContentPage
     private void ApplyLocalization()
     {
         Title = _loc.T("AuditTitle");
-        AuditHintLabel.Text = _loc.T("AuditHint");
-        ReusedCaptionLabel.Text = _loc.T("AuditReused");
-        WeakCaptionLabel.Text = _loc.T("AuditWeak");
-        No2FaCaptionLabel.Text = _loc.T("AuditNo2Fa");
+        DesktopHeaderLabel.Text = _loc.T("AuditDesktopHeader");
+        ScoreCaptionLabel.Text = _loc.T("OverallScoreTitle");
+        WeakCaptionLabel.Text = _loc.T("WeakPasswordsTitle");
+        ReusedCaptionLabel.Text = _loc.T("ReusedPasswordsTitle");
         AuditCleanTitleLabel.Text = _loc.T("AuditCleanTitle");
         AuditCleanSubtitleLabel.Text = _loc.T("AuditCleanSubtitle");
         BreachTitleLabel.Text = _loc.T("BreachCardTitle");
@@ -114,13 +114,30 @@ public partial class SecurityAuditPage : ContentPage
 
         PasswordAuditReport report = _audit.Analyze(doc);
 
-        int reusedEntriesCount = report.ReusedGroups.Sum(g => g.Count);
-        ReusedCountLabel.Text = reusedEntriesCount.ToString();
-        WeakCountLabel.Text = report.WeakEntries.Count.ToString();
-        No2FaCountLabel.Text = report.MissingTotpEntries.Count.ToString();
+        var resources = Application.Current!.Resources;
+        var cyan = (Color)resources["TertiaryGlow"];
+        var success = (Color)resources["SuccessGlow"];
+        var warning = (Color)resources["Warning"];
+        var danger = (Color)resources["Danger"];
 
-        var danger = (Color)Application.Current!.Resources["Danger"];
-        var warning = (Color)Application.Current!.Resources["Warning"];
+        int reusedEntriesCount = report.ReusedGroups.Sum(g => g.Count);
+        int weakCount = report.WeakEntries.Count;
+        int no2FaCount = report.MissingTotpEntries.Count;
+
+        int score = 100 - (weakCount * 16) - (reusedEntriesCount * 14) - (_latestBreaches.Count * 22) - Math.Min(10, no2FaCount * 2);
+        score = Math.Clamp(score, 0, 100);
+
+        VaultScoreLabel.Text = $"{score} / 100";
+        VaultScoreLabel.TextColor = score >= 80 ? success : (score >= 55 ? warning : danger);
+
+        WeakCountLabel.Text = _loc.Format("FoundZeroFormat", weakCount);
+        WeakCountLabel.TextColor = weakCount == 0 ? cyan : warning;
+
+        ReusedCountLabel.Text = _loc.Format("FoundZeroFormat", reusedEntriesCount);
+        ReusedCountLabel.TextColor = reusedEntriesCount == 0 ? cyan : danger;
+
+        No2FaSummaryLabel.Text = _loc.Format("No2FaSummaryFormat", no2FaCount);
+
         string actionLabel = _loc.T("AuditFix");
         var rows = new List<AuditFindingRow>();
 

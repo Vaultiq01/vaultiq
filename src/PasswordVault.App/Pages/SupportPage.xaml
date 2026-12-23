@@ -6,7 +6,14 @@
              BackgroundColor="{StaticResource VaultBackground}">
 
     <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="16" MaximumWidthRequest="540" HorizontalOptions="Fill">
+        <VerticalStackLayout Padding="{OnIdiom Phone='16,14', Default='28,22,28,24'}" Spacing="16" MaximumWidthRequest="760" HorizontalOptions="Fill">
+
+            <Label x:Name="DesktopHeaderLabel"
+                   Text="Support &amp; Feedback"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource VaultText}"
+                   IsVisible="{OnIdiom Phone=False, Default=True}" />
 
             <!-- Hero Card -->
             <Border BackgroundColor="{StaticResource VaultSurface}"
