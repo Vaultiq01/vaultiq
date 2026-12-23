@@ -19,6 +19,7 @@ namespace PasswordVault.App.Services;
 public sealed partial class WindowsBrowserBridgeService : IDisposable
 {
     public const string NativeHostId = "com.vaultiq.app";
+    public const string OfficialEdgeExtensionId = "hpiogcdfnkfmgfficfnnofgnjhkljmie";
     private const string PipeName = "VaultiqNativeBridge_v1";
     private const string EnabledPreferenceKey = "AllowBrowserExtensionBridge";
     private const string ExtensionIdPreferenceKey = "BrowserExtensionId";
@@ -87,7 +88,9 @@ public sealed partial class WindowsBrowserBridgeService : IDisposable
 
     private string WriteNativeHostManifestAndRegistry(string chromeOrEdgeExtensionId)
     {
-        string normalizedId = NormalizeExtensionId(chromeOrEdgeExtensionId);
+        string normalizedId = string.IsNullOrWhiteSpace(chromeOrEdgeExtensionId)
+            ? OfficialEdgeExtensionId
+            : NormalizeExtensionId(chromeOrEdgeExtensionId);
         if (string.IsNullOrEmpty(normalizedId))
         {
             throw new ArgumentException("Ange ett giltigt Chrome/Edge Extension ID (32 tecken, t.ex. abcdef...).");
@@ -118,6 +121,13 @@ public sealed partial class WindowsBrowserBridgeService : IDisposable
             }
         }
 
+        var allowedOrigins = new List<string> { $"chrome-extension://{OfficialEdgeExtensionId}/" };
+        string userOrigin = $"chrome-extension://{normalizedId}/";
+        if (!allowedOrigins.Contains(userOrigin, StringComparer.OrdinalIgnoreCase))
+        {
+            allowedOrigins.Add(userOrigin);
+        }
+
         string manifestPath = Path.Combine(appDataDir, $"{NativeHostId}.json");
         var manifest = new NativeHostManifest
         {
@@ -125,10 +135,7 @@ public sealed partial class WindowsBrowserBridgeService : IDisposable
             Description = "Vaultiq Zero-Knowledge Local Browser Bridge",
             Path = File.Exists(deployedHostExe) ? deployedHostExe : hostExe,
             Type = "stdio",
-            AllowedOrigins =
-            [
-                $"chrome-extension://{normalizedId}/"
-            ]
+            AllowedOrigins = [.. allowedOrigins]
         };
 
         string json = JsonSerializer.Serialize(manifest, BridgeJsonContext.Default.NativeHostManifest);
