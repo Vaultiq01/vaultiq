@@ -33,7 +33,7 @@ Most modern password managers force you into cloud accounts, recurring subscript
 | **Windows (Microsoft Store)** | [**Get Vaultiq Password Manager**](https://apps.microsoft.com/detail/9NCFDHTDB5V5) |
 | **Windows Installer / Portable** | [**GitHub Releases (`Vaultiq-Setup.exe` / `win-x64.zip`)**](https://github.com/Vaultiq01/vaultiq/releases/latest) |
 | **Android (APK)** | [**GitHub Releases (`Vaultiq-Android.apk`)**](https://github.com/Vaultiq01/vaultiq/releases/latest) |
-| **Edge & Chrome Extension** | [**`Vaultiq-Chrome-Edge-Extension.zip`**](https://github.com/Vaultiq01/vaultiq/releases/latest) *(Edge Add-ons store listing in review)* |
+| **Edge & Chrome Extension** | [**Edge Add-ons (1-Click Install)**](https://microsoftedge.microsoft.com/addons/detail/hpiogcdfnkfmgfficfnnofgnjhkljmie) • [**GitHub `.zip`**](https://github.com/Vaultiq01/vaultiq/releases/latest) |
 
 ### Browser Extension Setup (`Vaultiq-Chrome-Edge-Extension.zip`)
 1. Download **`Vaultiq-Chrome-Edge-Extension.zip`** from the latest release and unzip it to a permanent folder.
