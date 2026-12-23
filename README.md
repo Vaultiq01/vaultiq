@@ -5,6 +5,7 @@
   <p>
     <a href="https://apps.microsoft.com/detail/9NCFDHTDB5V5"><img src="https://img.shields.io/badge/Microsoft%20Store-Download-6366F1?style=for-the-badge&logo=microsoft" alt="Microsoft Store" /></a>
     <a href="https://github.com/Vaultiq01/vaultiq/releases/latest"><img src="https://img.shields.io/github/v/release/Vaultiq01/vaultiq?style=for-the-badge&color=06B6D4" alt="Latest Release" /></a>
+    <a href="https://github.com/Vaultiq01/vaultiq/actions/workflows/ci-and-codeql.yml"><img src="https://img.shields.io/github/actions/workflow/status/Vaultiq01/vaultiq/ci-and-codeql.yml?branch=main&style=for-the-badge&label=CI%20%26%20CodeQL" alt="CI & CodeQL" /></a>
     <a href="https://vaultiq01.github.io/vaultiq-web/"><img src="https://img.shields.io/badge/Website-vaultiq01.github.io-10B981?style=for-the-badge" alt="Website" /></a>
   </p>
 </div>
@@ -38,6 +39,18 @@ Most modern password managers force you into cloud accounts, recurring subscript
 2. Open `edge://extensions` or `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and pick that folder.
 3. Copy the **32-character Extension ID**.
 4. Open **Vaultiq** on Windows → **Settings → Browser Extension (Chrome & Edge)**, enable the local bridge, paste your ID, and click **Enable bridge**.
+
+### Release SHA-256 Checksums (`v1.4.0`)
+
+Verify downloaded binaries locally (e.g. `Get-FileHash <file> -Algorithm SHA256` on Windows or `sha256sum` on Linux/macOS):
+
+| File | SHA-256 |
+| :--- | :--- |
+| `Vaultiq-Setup.exe` | `bde1b9132630a79503c547dedde28c9d25b0c6e87c20141cddf22cbe38eae8b8` |
+| `Vaultiq-Windows-win-x64.zip` | `0e37a4bb64b4b4b7c3cfbf643e399efc1c356ea977d9550b21c2e4fae99ef50e` |
+| `Vaultiq-Android.apk` | `3e4b6477807c75f276ccecc1cb71cdedce2d466afbd4c90bcbafc887ed56a4a5` |
+| `Vaultiq-Chrome-Edge-Extension.zip` | `06087fcfe9798305bf66e11c2502e558a06a5dbf2e29477c0b97a27df444df40` |
+| `Vaultiq-Password-Manager_1.4.0.0_x64.msix` | `e5dd1b8a4f52f3c51ecf1cf20682f191a852a8cb927996fc18647b0b567704a1` |
 
 ---
 
