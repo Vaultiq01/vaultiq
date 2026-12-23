@@ -97,7 +97,7 @@
                 </VerticalStackLayout>
             </Grid>
 
-            <!-- Crisp 1px Sidebar Divider -->
+            <!-- Sidebar Divider -->
             <BoxView Grid.Column="1" BackgroundColor="{StaticResource VaultBorder}" WidthRequest="1" />
         </Grid>
     </Shell.FlyoutContent>

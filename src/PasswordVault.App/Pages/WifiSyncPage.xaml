@@ -17,7 +17,7 @@
                    TextColor="{StaticResource VaultText}"
                    IsVisible="{OnIdiom Phone=False, Default=True}" />
 
-            <!-- Responsive 2-Column on Desktop, Stacked on Phone (matches mockup screenshot 3) -->
+            <!-- Two-Column Sync Layout on Desktop -->
             <Grid ColumnDefinitions="{OnIdiom Phone='*', Default='1.08*,0.92*'}"
                   RowDefinitions="{OnIdiom Phone='Auto,Auto', Default='Auto'}"
                   ColumnSpacing="18"
@@ -46,7 +46,7 @@
                                 <Label x:Name="Guide3Label" Text="3. Poster slås ihop automatiskt utifrån senaste ändringstid." FontSize="12.5" TextColor="{StaticResource VaultMutedText}" />
                             </VerticalStackLayout>
 
-                            <!-- Inset Deep Dark Pairing Code Display (matches mockup) -->
+                            <!-- Pairing Endpoint & PIN Display -->
                             <Border x:Name="HostInfoPanel"
                                     BackgroundColor="{StaticResource VaultCodeSurface}"
                                     Stroke="{StaticResource VaultBorder}"
@@ -214,7 +214,7 @@
                     </Border>
                 </VerticalStackLayout>
 
-                <!-- Right Column: Zero-Cloud Security Architecture (matches mockup screenshot 3) -->
+                <!-- Security Architecture Overview -->
                 <Border Grid.Column="{OnIdiom Phone='0', Default='1'}"
                         Grid.Row="{OnIdiom Phone='1', Default='0'}"
                         BackgroundColor="{StaticResource VaultSurface}"

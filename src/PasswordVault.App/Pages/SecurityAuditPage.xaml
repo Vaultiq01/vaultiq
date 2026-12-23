@@ -19,7 +19,7 @@
                    TextColor="{StaticResource VaultText}"
                    IsVisible="{OnIdiom Phone=False, Default=True}" />
 
-            <!-- 3 Hero Metric Cards (matches mockup screenshot 2) -->
+            <!-- Audit Summary Cards -->
             <Grid ColumnDefinitions="*,*,*" ColumnSpacing="14">
                 <Border Grid.Column="0"
                         BackgroundColor="{StaticResource VaultSurface}"

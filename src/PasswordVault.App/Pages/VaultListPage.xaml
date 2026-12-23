@@ -12,7 +12,7 @@
         <!-- Header + Search + Filters -->
         <VerticalStackLayout Grid.Row="0" Spacing="12">
 
-            <!-- Desktop Header (matches desktop mockup) -->
+            <!-- Desktop Header -->
             <Grid ColumnDefinitions="*,Auto"
                   IsVisible="{OnIdiom Phone=False, Default=True}"
                   Margin="0,0,0,2">
@@ -36,7 +36,7 @@
                         Clicked="OnAddEntryClicked" />
             </Grid>
 
-            <!-- Phone Header (matches mobile mockup) -->
+            <!-- Phone Header -->
             <Grid ColumnDefinitions="Auto,Auto,*,Auto"
                   ColumnSpacing="10"
                   IsVisible="{OnIdiom Phone=True, Default=False}">
@@ -212,7 +212,7 @@
                                     </Border>
                                 </HorizontalStackLayout>
 
-                                <!-- Combined Username • URL Subtitle (matches mockup) -->
+                                <!-- Combined Username • URL Subtitle -->
                                 <Label Text="{Binding SubtitleCombined}"
                                        FontSize="13"
                                        TextColor="{StaticResource VaultMutedText}"
@@ -257,7 +257,7 @@
                                 </HorizontalStackLayout>
                             </VerticalStackLayout>
 
-                            <!-- Right 2FA TOTP Badge (exact match to mockup, tap to copy) -->
+                            <!-- 2FA TOTP Badge (tap to copy) -->
                             <Border Grid.Column="1"
                                     BackgroundColor="{StaticResource VaultTealBadgeBg}"
                                     Stroke="{StaticResource VaultTealBadgeBorder}"
@@ -294,7 +294,7 @@
             </CollectionView.ItemTemplate>
         </CollectionView>
 
-        <!-- Phone Bottom CTA Button (matches mobile mockup) -->
+        <!-- Phone Primary Action -->
         <Button x:Name="PhoneAddButton"
                 Grid.Row="2"
                 Text="+ Add New Vault Entry"
