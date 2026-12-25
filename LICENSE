@@ -14,8 +14,16 @@ this source code and associated files (the "Software") to:
       referencing the Software; and
   (c) Compile and run the Software privately for personal, non-commercial use.
 
-3. Restrictions (No Commercial Redistribution or Rebranding)
-Except with prior written permission from the copyright holder, you may NOT:
+3. Restrictions & Commercial Licensing
+Personal, non-commercial use is always free of charge. However, companies,
+organizations, and commercial entities wishing to use the Software within
+their business operations or for commercial purposes must contact the
+copyright holder via the official website
+(https://vaultiq01.github.io/vaultiq-web/#support) to agree on a commercial
+license prior to deployment.
+
+Additionally, except with prior written permission from the copyright holder,
+you may NOT:
   (a) Sell, license, sublicense, rent, or charge fees for the Software or any
       derivative work;
   (b) Redistribute compiled binaries or modified versions of the Software to

@@ -75,4 +75,4 @@ dotnet test tests/PasswordVault.Core.Tests/PasswordVault.Core.Tests.csproj -c Re
 - **Security Architecture:** [SECURITY.md](SECURITY.md)
 - **Privacy Policy:** https://vaultiq01.github.io/vaultiq-web/privacy.html
 - **Feature Requests:** https://vaultiq01.github.io/vaultiq-web/feedback.html
-- **License:** [Vaultiq Source-Available License v1.0](LICENSE) — free to inspect, audit, and build for personal use; commercial redistribution reserved.
+- **License:** [Vaultiq Source-Available License v1.0](LICENSE) — free to inspect, audit, and use for personal, non-commercial purposes; companies and organizations interested in commercial use should [contact us via the website](https://vaultiq01.github.io/vaultiq-web/#support) to agree on a commercial license.
