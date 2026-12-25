@@ -5,14 +5,14 @@
     xmlns:pages="clr-namespace:PasswordVault.App.Pages"
     Shell.FlyoutBehavior="Disabled"
     Shell.FlyoutWidth="226"
-    Shell.FlyoutBackgroundColor="{StaticResource VaultSidebar}"
-    Shell.BackgroundColor="{StaticResource VaultBackground}"
-    Shell.ForegroundColor="{StaticResource VaultText}"
-    Shell.TitleColor="{StaticResource VaultText}"
+    Shell.FlyoutBackgroundColor="{DynamicResource VaultSidebar}"
+    Shell.BackgroundColor="{DynamicResource VaultBackground}"
+    Shell.ForegroundColor="{DynamicResource VaultText}"
+    Shell.TitleColor="{DynamicResource VaultText}"
     Title="Vaultiq">
 
     <Shell.FlyoutContent>
-        <Grid ColumnDefinitions="*,1" BackgroundColor="{StaticResource VaultSidebar}">
+        <Grid ColumnDefinitions="*,1" BackgroundColor="{DynamicResource VaultSidebar}">
             <Grid Grid.Column="0" RowDefinitions="Auto,*,Auto" Padding="14,18,14,16">
 
                 <!-- Phone Drawer Brand Header -->
@@ -24,7 +24,7 @@
                     <Label Text="Vaultiq"
                            FontSize="18"
                            FontAttributes="Bold"
-                           TextColor="{StaticResource VaultText}"
+                           TextColor="{DynamicResource VaultText}"
                            VerticalOptions="Center" />
                 </HorizontalStackLayout>
 
@@ -82,16 +82,16 @@
                             FontSize="12.5"
                             HeightRequest="38"
                             CornerRadius="10"
-                            BackgroundColor="{StaticResource VaultSurface}"
-                            BorderColor="{StaticResource VaultBorder}"
+                            BackgroundColor="{DynamicResource VaultSurface}"
+                            BorderColor="{DynamicResource VaultBorder}"
                             BorderWidth="1"
-                            TextColor="{StaticResource VaultSecondaryText}"
+                            TextColor="{DynamicResource VaultSecondaryText}"
                             Clicked="OnLockVaultClicked" />
                 </VerticalStackLayout>
             </Grid>
 
             <!-- Sidebar Divider -->
-            <BoxView Grid.Column="1" BackgroundColor="{StaticResource VaultBorder}" WidthRequest="1" />
+            <BoxView Grid.Column="1" BackgroundColor="{DynamicResource VaultBorder}" WidthRequest="1" />
         </Grid>
     </Shell.FlyoutContent>
 

@@ -4,7 +4,7 @@
              xmlns:pages="clr-namespace:PasswordVault.App.Pages"
              x:Class="PasswordVault.App.Pages.SecurityAuditPage"
              Title="Säkerhetskoll"
-             BackgroundColor="{StaticResource VaultBackground}">
+             BackgroundColor="{DynamicResource VaultBackground}">
 
     <Grid RowDefinitions="Auto,*" Padding="{OnIdiom Phone='16,14', Default='28,22,28,20'}" RowSpacing="16">
 
@@ -16,14 +16,14 @@
                    Text="Vault Health &amp; Security Audit"
                    FontSize="22"
                    FontAttributes="Bold"
-                   TextColor="{StaticResource VaultText}"
+                   TextColor="{DynamicResource VaultText}"
                    IsVisible="{OnIdiom Phone=False, Default=True}" />
 
             <!-- Audit Summary Cards -->
             <Grid ColumnDefinitions="*,*,*" ColumnSpacing="14">
                 <Border Grid.Column="0"
-                        BackgroundColor="{StaticResource VaultSurface}"
-                        Stroke="{StaticResource VaultBorder}"
+                        BackgroundColor="{DynamicResource VaultSurface}"
+                        Stroke="{DynamicResource VaultBorderBrush}"
                         StrokeThickness="1"
                         StrokeShape="RoundRectangle 14"
                         Padding="{OnIdiom Phone='12,14', Default='20,18'}">
@@ -31,19 +31,19 @@
                         <Label x:Name="ScoreCaptionLabel"
                                Text="Overall Vault Score"
                                FontSize="12"
-                               TextColor="{StaticResource VaultMutedText}"
+                               TextColor="{DynamicResource VaultMutedText}"
                                LineBreakMode="TailTruncation" />
                         <Label x:Name="VaultScoreLabel"
                                Text="100 / 100"
                                FontSize="{OnIdiom Phone='20', Default='28'}"
                                FontAttributes="Bold"
-                               TextColor="{StaticResource SuccessGlow}" />
+                               TextColor="{DynamicResource SuccessGlow}" />
                     </VerticalStackLayout>
                 </Border>
 
                 <Border Grid.Column="1"
-                        BackgroundColor="{StaticResource VaultSurface}"
-                        Stroke="{StaticResource VaultBorder}"
+                        BackgroundColor="{DynamicResource VaultSurface}"
+                        Stroke="{DynamicResource VaultBorderBrush}"
                         StrokeThickness="1"
                         StrokeShape="RoundRectangle 14"
                         Padding="{OnIdiom Phone='12,14', Default='20,18'}">
@@ -51,19 +51,19 @@
                         <Label x:Name="WeakCaptionLabel"
                                Text="Weak Passwords"
                                FontSize="12"
-                               TextColor="{StaticResource VaultMutedText}"
+                               TextColor="{DynamicResource VaultMutedText}"
                                LineBreakMode="TailTruncation" />
                         <Label x:Name="WeakCountLabel"
                                Text="0 Found"
                                FontSize="{OnIdiom Phone='20', Default='28'}"
                                FontAttributes="Bold"
-                               TextColor="{StaticResource TertiaryGlow}" />
+                               TextColor="{DynamicResource TertiaryGlow}" />
                     </VerticalStackLayout>
                 </Border>
 
                 <Border Grid.Column="2"
-                        BackgroundColor="{StaticResource VaultSurface}"
-                        Stroke="{StaticResource VaultBorder}"
+                        BackgroundColor="{DynamicResource VaultSurface}"
+                        Stroke="{DynamicResource VaultBorderBrush}"
                         StrokeThickness="1"
                         StrokeShape="RoundRectangle 14"
                         Padding="{OnIdiom Phone='12,14', Default='20,18'}">
@@ -71,20 +71,20 @@
                         <Label x:Name="ReusedCaptionLabel"
                                Text="Reused Passwords"
                                FontSize="12"
-                               TextColor="{StaticResource VaultMutedText}"
+                               TextColor="{DynamicResource VaultMutedText}"
                                LineBreakMode="TailTruncation" />
                         <Label x:Name="ReusedCountLabel"
                                Text="0 Found"
                                FontSize="{OnIdiom Phone='20', Default='28'}"
                                FontAttributes="Bold"
-                               TextColor="{StaticResource TertiaryGlow}" />
+                               TextColor="{DynamicResource TertiaryGlow}" />
                     </VerticalStackLayout>
                 </Border>
             </Grid>
 
             <!-- Local Diagnostics & Opt-in Anonymous Breach Check -->
-            <Border BackgroundColor="{StaticResource VaultSurface}"
-                    Stroke="{StaticResource VaultBorder}"
+            <Border BackgroundColor="{DynamicResource VaultSurface}"
+                    Stroke="{DynamicResource VaultBorderBrush}"
                     StrokeThickness="1"
                     StrokeShape="RoundRectangle 14"
                     Padding="20">
@@ -97,14 +97,14 @@
                                Text="Anonym dataläckekontroll (k-Anonymity)"
                                FontSize="15"
                                FontAttributes="Bold"
-                               TextColor="{StaticResource VaultText}" />
+                               TextColor="{DynamicResource VaultText}" />
                         <Label x:Name="BreachHintLabel"
                                Text="Valfri kontroll: skickar endast 5 tecken av en SHA-1-hash med padding. Dina lösenord lämnar aldrig enheten."
                                FontSize="12.5"
-                               TextColor="{StaticResource VaultMutedText}" />
+                               TextColor="{DynamicResource VaultMutedText}" />
                         <Label x:Name="No2FaSummaryLabel"
                                FontSize="12.5"
-                               TextColor="{StaticResource SuccessGlow}" />
+                               TextColor="{DynamicResource SuccessGlow}" />
                         <Label x:Name="BreachStatusLabel"
                                FontSize="12.5"
                                IsVisible="False" />
@@ -114,7 +114,7 @@
                             Grid.Column="{OnIdiom Phone='0', Default='1'}"
                             Grid.Row="{OnIdiom Phone='1', Default='0'}"
                             Text="Kontrollera mot kända dataläckor"
-                            BackgroundColor="{StaticResource Primary}"
+                            BackgroundColor="{DynamicResource Primary}"
                             TextColor="White"
                             FontAttributes="Bold"
                             CornerRadius="10"
@@ -131,8 +131,8 @@
                         Grid.Row="1"
                         SelectionMode="None">
             <CollectionView.EmptyView>
-                <Border BackgroundColor="{StaticResource VaultSurface}"
-                        Stroke="{StaticResource VaultTealBadgeBorder}"
+                <Border BackgroundColor="{DynamicResource VaultSurface}"
+                        Stroke="{DynamicResource VaultTealBadgeBorderBrush}"
                         StrokeThickness="1"
                         StrokeShape="RoundRectangle 14"
                         Padding="28"
@@ -143,12 +143,12 @@
                                Text="Allt ser starkt ut!"
                                FontSize="18"
                                FontAttributes="Bold"
-                               TextColor="{StaticResource SuccessGlow}"
+                               TextColor="{DynamicResource SuccessGlow}"
                                HorizontalOptions="Center" />
                         <Label x:Name="AuditCleanSubtitleLabel"
                                Text="Inga svaga eller återanvända lösenord hittades i ditt valv."
                                FontSize="13"
-                               TextColor="{StaticResource VaultMutedText}"
+                               TextColor="{DynamicResource VaultMutedText}"
                                HorizontalTextAlignment="Center" />
                     </VerticalStackLayout>
                 </Border>
@@ -156,8 +156,8 @@
 
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="pages:AuditFindingRow">
-                    <Border BackgroundColor="{StaticResource VaultSurface}"
-                            Stroke="{StaticResource VaultBorder}"
+                    <Border BackgroundColor="{DynamicResource VaultSurface}"
+                            Stroke="{DynamicResource VaultBorderBrush}"
                             StrokeThickness="1"
                             StrokeShape="RoundRectangle 12"
                             Padding="16,14"
@@ -171,7 +171,7 @@
                                 <Label Text="{Binding Title}"
                                        FontSize="15"
                                        FontAttributes="Bold"
-                                       TextColor="{StaticResource VaultText}" />
+                                       TextColor="{DynamicResource VaultText}" />
                                 <Label Text="{Binding Reason}"
                                        FontSize="12.5"
                                        TextColor="{Binding ReasonColor}" />
@@ -180,7 +180,7 @@
                                    Text="{Binding ActionLabel}"
                                    FontSize="12.5"
                                    FontAttributes="Bold"
-                                   TextColor="{StaticResource TertiaryGlow}"
+                                   TextColor="{DynamicResource TertiaryGlow}"
                                    VerticalOptions="Center" />
                         </Grid>
                     </Border>

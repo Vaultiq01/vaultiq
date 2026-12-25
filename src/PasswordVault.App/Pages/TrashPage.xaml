@@ -4,7 +4,7 @@
              xmlns:pages="clr-namespace:PasswordVault.App.Pages"
              x:Class="PasswordVault.App.Pages.TrashPage"
              Title="Papperskorg"
-             BackgroundColor="{StaticResource VaultBackground}">
+             BackgroundColor="{DynamicResource VaultBackground}">
 
     <Grid RowDefinitions="Auto,Auto,*,Auto" Padding="{OnIdiom Phone='16,14', Default='28,22,28,20'}" RowSpacing="12">
 
@@ -13,21 +13,21 @@
                Text="Trash"
                FontSize="22"
                FontAttributes="Bold"
-               TextColor="{StaticResource VaultText}"
+               TextColor="{DynamicResource VaultText}"
                IsVisible="{OnIdiom Phone=False, Default=True}" />
 
         <Label x:Name="TrashHintLabel"
                Grid.Row="1"
                Text="Raderade konton ligger kvar här så att du alltid kan ångra dig. Återställ eller ta bort permanent."
                FontSize="12.5"
-               TextColor="{StaticResource VaultMutedText}" />
+               TextColor="{DynamicResource VaultMutedText}" />
 
         <CollectionView x:Name="TrashCollection"
                         Grid.Row="2"
                         SelectionMode="None">
             <CollectionView.EmptyView>
-                <Border BackgroundColor="{StaticResource VaultSurface}"
-                        Stroke="{StaticResource VaultBorder}"
+                <Border BackgroundColor="{DynamicResource VaultSurface}"
+                        Stroke="{DynamicResource VaultBorderBrush}"
                         StrokeThickness="1"
                         StrokeShape="RoundRectangle 16"
                         Padding="24"
@@ -38,12 +38,12 @@
                                Text="Papperskorgen är tom"
                                FontSize="18"
                                FontAttributes="Bold"
-                               TextColor="{StaticResource VaultText}"
+                               TextColor="{DynamicResource VaultText}"
                                HorizontalOptions="Center" />
                         <Label x:Name="TrashEmptySubLabel"
                                Text="Konton du tar bort hamnar här först så du alltid kan ångra dig."
                                FontSize="13"
-                               TextColor="{StaticResource VaultMutedText}"
+                               TextColor="{DynamicResource VaultMutedText}"
                                HorizontalTextAlignment="Center" />
                     </VerticalStackLayout>
                 </Border>
@@ -51,16 +51,16 @@
 
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="pages:TrashEntryRow">
-                    <Border BackgroundColor="{StaticResource VaultSurface}"
-                            Stroke="{StaticResource VaultBorder}"
+                    <Border BackgroundColor="{DynamicResource VaultSurface}"
+                            Stroke="{DynamicResource VaultBorderBrush}"
                             StrokeThickness="1"
                             StrokeShape="RoundRectangle 14"
                             Padding="14"
                             Margin="0,0,0,8">
                         <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
                             <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
-                                <Label Text="{Binding Title}" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource VaultText}" />
-                                <Label Text="{Binding Username}" FontSize="12" TextColor="{StaticResource VaultMutedText}" />
+                                <Label Text="{Binding Title}" FontSize="15" FontAttributes="Bold" TextColor="{DynamicResource VaultText}" />
+                                <Label Text="{Binding Username}" FontSize="12" TextColor="{DynamicResource VaultMutedText}" />
                                 <Label Text="{Binding DeletedDisplay}" FontSize="11" TextColor="{StaticResource Gray500}" />
                             </VerticalStackLayout>
 
@@ -70,7 +70,7 @@
                                     Padding="10,4"
                                     HeightRequest="34"
                                     CornerRadius="8"
-                                    BackgroundColor="{StaticResource Primary}"
+                                    BackgroundColor="{DynamicResource Primary}"
                                     TextColor="White"
                                     FontAttributes="Bold"
                                     CommandParameter="{Binding Id}"
@@ -82,10 +82,10 @@
                                     Padding="10,4"
                                     HeightRequest="34"
                                     CornerRadius="8"
-                                    BackgroundColor="{StaticResource VaultSurfaceAlt}"
-                                    BorderColor="{StaticResource Danger}"
+                                    BackgroundColor="{DynamicResource VaultSurfaceAlt}"
+                                    BorderColor="{DynamicResource Danger}"
                                     BorderWidth="1"
-                                    TextColor="{StaticResource Danger}"
+                                    TextColor="{DynamicResource Danger}"
                                     CommandParameter="{Binding Id}"
                                     Clicked="OnPurgeClicked" />
                         </Grid>
@@ -97,7 +97,7 @@
         <Button x:Name="EmptyTrashButton"
                 Grid.Row="3"
                 Text="Töm papperskorg"
-                BackgroundColor="{StaticResource Danger}"
+                BackgroundColor="{DynamicResource Danger}"
                 TextColor="White"
                 FontAttributes="Bold"
                 CornerRadius="12"

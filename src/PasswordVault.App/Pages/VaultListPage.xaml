@@ -5,7 +5,7 @@
              x:Class="PasswordVault.App.Pages.VaultListPage"
              Shell.NavBarIsVisible="False"
              Title="Vaultiq"
-             BackgroundColor="{StaticResource VaultBackground}">
+             BackgroundColor="{DynamicResource VaultBackground}">
 
     <Grid RowDefinitions="Auto,*,Auto" Padding="{OnIdiom Phone='16,14', Default='28,22,28,18'}" RowSpacing="14">
 
@@ -21,12 +21,12 @@
                        Text="All Vault Items (0)"
                        FontSize="22"
                        FontAttributes="Bold"
-                       TextColor="{StaticResource VaultText}"
+                       TextColor="{DynamicResource VaultText}"
                        VerticalOptions="Center" />
                 <Button x:Name="DesktopAddButton"
                         Grid.Column="1"
                         Text="+ New Entry"
-                        BackgroundColor="{StaticResource Primary}"
+                        BackgroundColor="{DynamicResource Primary}"
                         TextColor="White"
                         FontAttributes="Bold"
                         FontSize="13.5"
@@ -47,10 +47,10 @@
                         WidthRequest="38"
                         HeightRequest="38"
                         CornerRadius="10"
-                        BackgroundColor="{StaticResource VaultSurface}"
-                        BorderColor="{StaticResource VaultBorder}"
+                        BackgroundColor="{DynamicResource VaultSurface}"
+                        BorderColor="{DynamicResource VaultBorder}"
                         BorderWidth="1"
-                        TextColor="{StaticResource VaultText}"
+                        TextColor="{DynamicResource VaultText}"
                         Clicked="OnOpenDrawerClicked" />
                 <Image Grid.Column="1"
                        Source="vaultiq_logo.png"
@@ -61,27 +61,27 @@
                        Text="Vaultiq"
                        FontSize="20"
                        FontAttributes="Bold"
-                       TextColor="{StaticResource VaultText}"
+                       TextColor="{DynamicResource VaultText}"
                        VerticalOptions="Center" />
                 <Label Grid.Column="3"
                        Text="AES-256-GCM"
                        FontSize="11"
                        FontAttributes="Bold"
-                       TextColor="{StaticResource TertiaryGlow}"
+                       TextColor="{DynamicResource TertiaryGlow}"
                        VerticalOptions="Center" />
             </Grid>
 
             <!-- Rounded Search Input -->
-            <Border BackgroundColor="{StaticResource VaultSurface}"
-                    Stroke="{StaticResource VaultBorder}"
+            <Border BackgroundColor="{DynamicResource VaultSurface}"
+                    Stroke="{DynamicResource VaultBorderBrush}"
                     StrokeThickness="1"
                     StrokeShape="RoundRectangle 12"
                     Padding="10,2">
                 <SearchBar x:Name="VaultSearchBar"
                            Placeholder="Search logins, usernames, or URLs..."
-                           PlaceholderColor="{StaticResource VaultMutedText}"
-                           TextColor="{StaticResource VaultText}"
-                           CancelButtonColor="{StaticResource TertiaryGlow}"
+                           PlaceholderColor="{DynamicResource VaultMutedText}"
+                           TextColor="{DynamicResource VaultText}"
+                           CancelButtonColor="{DynamicResource TertiaryGlow}"
                            TextChanged="OnSearchTextChanged" />
             </Border>
 
@@ -93,15 +93,15 @@
 
                 <Border x:Name="FeedbackPill"
                         Grid.Column="1"
-                        BackgroundColor="{StaticResource VaultTealBadgeBg}"
-                        Stroke="{StaticResource Success}"
+                        BackgroundColor="{DynamicResource VaultTealBadgeBg}"
+                        Stroke="{DynamicResource SuccessBrush}"
                         StrokeThickness="1"
                         StrokeShape="RoundRectangle 10"
                         Padding="12,4"
                         IsVisible="False">
                     <Label x:Name="FeedbackLabel"
                            FontSize="12"
-                           TextColor="{StaticResource SuccessGlow}"
+                           TextColor="{DynamicResource SuccessGlow}"
                            VerticalOptions="Center" />
                 </Border>
             </Grid>
@@ -112,8 +112,8 @@
                         Grid.Row="1"
                         SelectionMode="None">
             <CollectionView.EmptyView>
-                <Border BackgroundColor="{StaticResource VaultSurface}"
-                        Stroke="{StaticResource VaultBorder}"
+                <Border BackgroundColor="{DynamicResource VaultSurface}"
+                        Stroke="{DynamicResource VaultBorderBrush}"
                         StrokeThickness="1"
                         StrokeShape="RoundRectangle 18"
                         Padding="28"
@@ -130,16 +130,16 @@
                                Text="Ditt Vaultiq-valv är redo"
                                FontSize="20"
                                FontAttributes="Bold"
-                               TextColor="{StaticResource VaultText}"
+                               TextColor="{DynamicResource VaultText}"
                                HorizontalTextAlignment="Center" />
                         <Label x:Name="EmptySubtitleLabel"
                                Text="Lägg till ditt första konto, betalkort eller anteckning — eller återställ från krypterad backup i Inställningar."
                                FontSize="13"
-                               TextColor="{StaticResource VaultMutedText}"
+                               TextColor="{DynamicResource VaultMutedText}"
                                HorizontalTextAlignment="Center" />
                         <Button x:Name="EmptyAddButton"
                                 Text="+ Lägg till första posten"
-                                BackgroundColor="{StaticResource Primary}"
+                                BackgroundColor="{DynamicResource Primary}"
                                 TextColor="White"
                                 FontAttributes="Bold"
                                 CornerRadius="10"
@@ -147,10 +147,10 @@
                                 Clicked="OnAddEntryClicked" />
                         <Button x:Name="EmptySyncButton"
                                 Text="Importera backup / CSV"
-                                BackgroundColor="{StaticResource VaultSurfaceAlt}"
-                                BorderColor="{StaticResource VaultBorderStrong}"
+                                BackgroundColor="{DynamicResource VaultSurfaceAlt}"
+                                BorderColor="{DynamicResource VaultBorderStrong}"
                                 BorderWidth="1"
-                                TextColor="{StaticResource VaultText}"
+                                TextColor="{DynamicResource VaultText}"
                                 CornerRadius="10"
                                 HeightRequest="42"
                                 Clicked="OnImportSettingsClicked" />
@@ -160,8 +160,8 @@
 
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="pages:VaultEntryRow">
-                    <Border BackgroundColor="{StaticResource VaultSurface}"
-                            Stroke="{StaticResource VaultBorder}"
+                    <Border BackgroundColor="{DynamicResource VaultSurface}"
+                            Stroke="{DynamicResource VaultBorderBrush}"
                             StrokeThickness="1"
                             StrokeShape="RoundRectangle 14"
                             Padding="20,16"
@@ -179,17 +179,17 @@
                                 <HorizontalStackLayout Spacing="8">
                                     <Label Text="★"
                                            FontSize="14"
-                                           TextColor="{StaticResource Warning}"
+                                           TextColor="{DynamicResource Warning}"
                                            IsVisible="{Binding IsFavorite}"
                                            VerticalOptions="Center" />
                                     <Label Text="{Binding Title}"
                                            FontSize="16"
                                            FontAttributes="Bold"
-                                           TextColor="{StaticResource VaultText}"
+                                           TextColor="{DynamicResource VaultText}"
                                            LineBreakMode="TailTruncation"
                                            VerticalOptions="Center" />
-                                    <Border BackgroundColor="{StaticResource VaultSurfaceAlt}"
-                                            Stroke="{StaticResource VaultBorderStrong}"
+                                    <Border BackgroundColor="{DynamicResource VaultSurfaceAlt}"
+                                            Stroke="{DynamicResource VaultBorderStrongBrush}"
                                             StrokeThickness="1"
                                             StrokeShape="RoundRectangle 6"
                                             Padding="7,2"
@@ -197,10 +197,10 @@
                                             IsVisible="{Binding HasTypeBadge}">
                                         <Label Text="{Binding TypeBadgeText}"
                                                FontSize="10.5"
-                                               TextColor="{StaticResource TertiaryGlow}" />
+                                               TextColor="{DynamicResource TertiaryGlow}" />
                                     </Border>
-                                    <Border BackgroundColor="{StaticResource VaultSurfaceAlt}"
-                                            Stroke="{StaticResource VaultBorder}"
+                                    <Border BackgroundColor="{DynamicResource VaultSurfaceAlt}"
+                                            Stroke="{DynamicResource VaultBorderBrush}"
                                             StrokeThickness="1"
                                             StrokeShape="RoundRectangle 6"
                                             Padding="7,2"
@@ -208,21 +208,21 @@
                                             IsVisible="{Binding HasCategory}">
                                         <Label Text="{Binding Category}"
                                                FontSize="10.5"
-                                               TextColor="{StaticResource PrimaryDark}" />
+                                               TextColor="{DynamicResource PrimaryDark}" />
                                     </Border>
                                 </HorizontalStackLayout>
 
                                 <!-- Combined Username • URL Subtitle -->
                                 <Label Text="{Binding SubtitleCombined}"
                                        FontSize="13"
-                                       TextColor="{StaticResource VaultMutedText}"
+                                       TextColor="{DynamicResource VaultMutedText}"
                                        LineBreakMode="TailTruncation" />
 
                                 <!-- Password Masked Row + Quick Copy Buttons -->
                                 <HorizontalStackLayout Spacing="10" Margin="0,3,0,0">
                                     <Label Text="{Binding SecretMaskDisplay}"
                                            FontSize="12.5"
-                                           TextColor="{StaticResource VaultMutedText}"
+                                           TextColor="{DynamicResource VaultMutedText}"
                                            VerticalOptions="Center"
                                            IsVisible="{Binding HasSecretMask}" />
 
@@ -232,10 +232,10 @@
                                             HeightRequest="28"
                                             MinimumHeightRequest="28"
                                             CornerRadius="7"
-                                            BackgroundColor="{StaticResource VaultSurfaceAlt}"
-                                            BorderColor="{StaticResource VaultBorder}"
+                                            BackgroundColor="{DynamicResource VaultSurfaceAlt}"
+                                            BorderColor="{DynamicResource VaultBorder}"
                                             BorderWidth="1"
-                                            TextColor="{StaticResource VaultSecondaryText}"
+                                            TextColor="{DynamicResource VaultSecondaryText}"
                                             IsVisible="{Binding HasPrimaryBtn}"
                                             CommandParameter="{Binding Id}"
                                             Clicked="OnCopyPrimaryClicked" />
@@ -246,10 +246,10 @@
                                             HeightRequest="28"
                                             MinimumHeightRequest="28"
                                             CornerRadius="7"
-                                            BackgroundColor="{StaticResource VaultSurfaceAlt}"
-                                            BorderColor="{StaticResource VaultNavActiveBorder}"
+                                            BackgroundColor="{DynamicResource VaultSurfaceAlt}"
+                                            BorderColor="{DynamicResource VaultNavActiveBorder}"
                                             BorderWidth="1"
-                                            TextColor="{StaticResource VaultText}"
+                                            TextColor="{DynamicResource VaultText}"
                                             FontAttributes="Bold"
                                             IsVisible="{Binding HasSecondaryBtn}"
                                             CommandParameter="{Binding Id}"
@@ -259,8 +259,8 @@
 
                             <!-- 2FA TOTP Badge (tap to copy) -->
                             <Border Grid.Column="1"
-                                    BackgroundColor="{StaticResource VaultTealBadgeBg}"
-                                    Stroke="{StaticResource VaultTealBadgeBorder}"
+                                    BackgroundColor="{DynamicResource VaultTealBadgeBg}"
+                                    Stroke="{DynamicResource VaultTealBadgeBorderBrush}"
                                     StrokeThickness="1"
                                     StrokeShape="RoundRectangle 10"
                                     Padding="14,10"
@@ -273,17 +273,17 @@
                                     <Label Text="2FA"
                                            FontSize="11.5"
                                            FontAttributes="Bold"
-                                           TextColor="{StaticResource VaultMutedText}"
+                                           TextColor="{DynamicResource VaultMutedText}"
                                            VerticalOptions="Center" />
                                     <Label Text="{Binding TotpCodeDisplay}"
                                            FontSize="15.5"
                                            FontAttributes="Bold"
                                            FontFamily="OpenSansSemibold"
-                                           TextColor="{StaticResource TertiaryGlow}"
+                                           TextColor="{DynamicResource TertiaryGlow}"
                                            VerticalOptions="Center" />
                                     <Label Text="{Binding TotpSecondsDisplay}"
                                            FontSize="10.5"
-                                           TextColor="{StaticResource VaultMutedText}"
+                                           TextColor="{DynamicResource VaultMutedText}"
                                            VerticalOptions="Center" />
                                 </HorizontalStackLayout>
                             </Border>
@@ -298,7 +298,7 @@
         <Button x:Name="PhoneAddButton"
                 Grid.Row="2"
                 Text="+ Add New Vault Entry"
-                BackgroundColor="{StaticResource Primary}"
+                BackgroundColor="{DynamicResource Primary}"
                 TextColor="White"
                 FontAttributes="Bold"
                 FontSize="14.5"

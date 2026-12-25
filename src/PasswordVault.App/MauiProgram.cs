@@ -32,6 +32,7 @@ public static class MauiProgram
 
         builder.Services.AddSingleton<VaultSessionService>();
         builder.Services.AddSingleton<LocalizationService>();
+        builder.Services.AddSingleton<ThemeService>();
         builder.Services.AddSingleton<InactivityAutoLockService>();
         builder.Services.AddSingleton<ScreenCaptureProtectionService>();
         builder.Services.AddSingleton<KeyboardShortcutService>();

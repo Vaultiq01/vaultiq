@@ -3,21 +3,21 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="PasswordVault.App.Pages.EntryDetailPage"
              Title="Postdetaljer"
-             BackgroundColor="{StaticResource VaultBackground}">
+             BackgroundColor="{DynamicResource VaultBackground}">
 
     <ScrollView>
         <VerticalStackLayout Padding="{OnIdiom Phone='16,14', Default='28,22,28,24'}" Spacing="14" MaximumWidthRequest="760" HorizontalOptions="Fill">
 
             <!-- Main Fields -->
-            <Border BackgroundColor="{StaticResource VaultSurface}"
-                    Stroke="{StaticResource VaultBorder}"
+            <Border BackgroundColor="{DynamicResource VaultSurface}"
+                    Stroke="{DynamicResource VaultBorderBrush}"
                     StrokeThickness="1"
                     StrokeShape="RoundRectangle 14"
                     Padding="16">
                 <VerticalStackLayout Spacing="12">
 
                     <!-- Entry Type Segmented Selector -->
-                    <Label x:Name="EntryTypeLabel" Text="Typ av post" FontSize="12" TextColor="{StaticResource VaultMutedText}" />
+                    <Label x:Name="EntryTypeLabel" Text="Typ av post" FontSize="12" TextColor="{DynamicResource VaultMutedText}" />
                     <Grid ColumnDefinitions="*,*,*" ColumnSpacing="6">
                         <Button x:Name="TypeLoginButton"
                                 Grid.Column="0"
@@ -43,81 +43,81 @@
                     </Grid>
 
                     <Grid ColumnDefinitions="*,Auto">
-                        <Label x:Name="TitleFieldLabel" Text="Titel *" FontSize="12" TextColor="{StaticResource VaultMutedText}" VerticalOptions="Center" />
+                        <Label x:Name="TitleFieldLabel" Text="Titel *" FontSize="12" TextColor="{DynamicResource VaultMutedText}" VerticalOptions="Center" />
                         <HorizontalStackLayout Grid.Column="1" Spacing="6">
-                            <Label x:Name="FavoriteFieldLabel" Text="Favorit ★" FontSize="13" TextColor="{StaticResource Warning}" VerticalOptions="Center" />
-                            <Switch x:Name="FavoriteSwitch" OnColor="{StaticResource Warning}" />
+                            <Label x:Name="FavoriteFieldLabel" Text="Favorit ★" FontSize="13" TextColor="{DynamicResource Warning}" VerticalOptions="Center" />
+                            <Switch x:Name="FavoriteSwitch" OnColor="{DynamicResource Warning}" />
                         </HorizontalStackLayout>
                     </Grid>
                     <Entry x:Name="TitleEntry"
                            Placeholder="T.ex. GitHub, ICA-kort, Recovery-koder"
                            PlaceholderColor="{StaticResource Gray500}"
-                           TextColor="{StaticResource VaultText}"
-                           BackgroundColor="{StaticResource VaultSurfaceAlt}" />
+                           TextColor="{DynamicResource VaultText}"
+                           BackgroundColor="{DynamicResource VaultSurfaceAlt}" />
 
                     <!-- Login-specific fields -->
                     <VerticalStackLayout x:Name="LoginFieldsLayout" Spacing="12">
-                        <Label x:Name="UsernameFieldLabel" Text="Användarnamn / E-post" FontSize="12" TextColor="{StaticResource VaultMutedText}" />
+                        <Label x:Name="UsernameFieldLabel" Text="Användarnamn / E-post" FontSize="12" TextColor="{DynamicResource VaultMutedText}" />
                         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
                             <Entry x:Name="UsernameEntry"
                                    Grid.Column="0"
                                    Placeholder="anvandare@exempel.se"
                                    PlaceholderColor="{StaticResource Gray500}"
-                                   TextColor="{StaticResource VaultText}"
-                                   BackgroundColor="{StaticResource VaultSurfaceAlt}" />
+                                   TextColor="{DynamicResource VaultText}"
+                                   BackgroundColor="{DynamicResource VaultSurfaceAlt}" />
                             <Button Grid.Column="1"
                                     Text="Kopiera"
-                                    BackgroundColor="{StaticResource VaultSurfaceAlt}"
-                                    TextColor="{StaticResource VaultText}"
+                                    BackgroundColor="{DynamicResource VaultSurfaceAlt}"
+                                    TextColor="{DynamicResource VaultText}"
                                     CornerRadius="8"
                                     Clicked="OnCopyUsernameClicked" />
                         </Grid>
 
-                        <Label x:Name="PasswordFieldLabel" Text="Lösenord" FontSize="12" TextColor="{StaticResource VaultMutedText}" />
+                        <Label x:Name="PasswordFieldLabel" Text="Lösenord" FontSize="12" TextColor="{DynamicResource VaultMutedText}" />
                         <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="6">
                             <Entry x:Name="PasswordEntry"
                                    Grid.Column="0"
                                    Placeholder="Lösenord"
                                    PlaceholderColor="{StaticResource Gray500}"
-                                   TextColor="{StaticResource VaultText}"
-                                   BackgroundColor="{StaticResource VaultSurfaceAlt}"
+                                   TextColor="{DynamicResource VaultText}"
+                                   BackgroundColor="{DynamicResource VaultSurfaceAlt}"
                                    IsPassword="True" />
                             <Button x:Name="ToggleRevealButton"
                                     Grid.Column="1"
                                     Text="Visa"
-                                    BackgroundColor="{StaticResource VaultSurfaceAlt}"
-                                    TextColor="{StaticResource VaultText}"
+                                    BackgroundColor="{DynamicResource VaultSurfaceAlt}"
+                                    TextColor="{DynamicResource VaultText}"
                                     CornerRadius="8"
                                     Clicked="OnToggleRevealClicked" />
                             <Button Grid.Column="2"
                                     Text="Kopiera"
-                                    BackgroundColor="{StaticResource VaultSurfaceAlt}"
-                                    TextColor="{StaticResource VaultText}"
+                                    BackgroundColor="{DynamicResource VaultSurfaceAlt}"
+                                    TextColor="{DynamicResource VaultText}"
                                     CornerRadius="8"
                                     Clicked="OnCopyPasswordClicked" />
                             <Button Grid.Column="3"
                                     Text="Skapa"
                                     ToolTipProperties.Text="Öppna lösenordsgeneratorn"
-                                    BackgroundColor="{StaticResource Tertiary}"
+                                    BackgroundColor="{DynamicResource Tertiary}"
                                     TextColor="White"
                                     FontAttributes="Bold"
                                     CornerRadius="8"
                                     Clicked="OnGeneratePasswordClicked" />
                         </Grid>
 
-                        <Label x:Name="UrlFieldLabel" Text="Webbadress" FontSize="12" TextColor="{StaticResource VaultMutedText}" />
+                        <Label x:Name="UrlFieldLabel" Text="Webbadress" FontSize="12" TextColor="{DynamicResource VaultMutedText}" />
                         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
                             <Entry x:Name="UrlEntry"
                                    Grid.Column="0"
                                    Placeholder="https://..."
                                    PlaceholderColor="{StaticResource Gray500}"
-                                   TextColor="{StaticResource VaultText}"
-                                   BackgroundColor="{StaticResource VaultSurfaceAlt}"
+                                   TextColor="{DynamicResource VaultText}"
+                                   BackgroundColor="{DynamicResource VaultSurfaceAlt}"
                                    Keyboard="Url" />
                             <Button Grid.Column="1"
                                     Text="Öppna"
-                                    BackgroundColor="{StaticResource VaultSurfaceAlt}"
-                                    TextColor="{StaticResource Tertiary}"
+                                    BackgroundColor="{DynamicResource VaultSurfaceAlt}"
+                                    TextColor="{DynamicResource Tertiary}"
                                     CornerRadius="8"
                                     Clicked="OnOpenUrlClicked" />
                         </Grid>
@@ -125,57 +125,57 @@
 
                     <!-- Payment Card-specific fields -->
                     <VerticalStackLayout x:Name="CardFieldsLayout" Spacing="12" IsVisible="False">
-                        <Label x:Name="CardHolderFieldLabel" Text="Kortinnehavare" FontSize="12" TextColor="{StaticResource VaultMutedText}" />
+                        <Label x:Name="CardHolderFieldLabel" Text="Kortinnehavare" FontSize="12" TextColor="{DynamicResource VaultMutedText}" />
                         <Entry x:Name="CardHolderEntry"
                                Placeholder="Förnamn Efternamn"
                                PlaceholderColor="{StaticResource Gray500}"
-                               TextColor="{StaticResource VaultText}"
-                               BackgroundColor="{StaticResource VaultSurfaceAlt}" />
+                               TextColor="{DynamicResource VaultText}"
+                               BackgroundColor="{DynamicResource VaultSurfaceAlt}" />
 
-                        <Label x:Name="CardNumberFieldLabel" Text="Kortnummer" FontSize="12" TextColor="{StaticResource VaultMutedText}" />
+                        <Label x:Name="CardNumberFieldLabel" Text="Kortnummer" FontSize="12" TextColor="{DynamicResource VaultMutedText}" />
                         <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6">
                             <Entry x:Name="CardNumberEntry"
                                    Grid.Column="0"
                                    Placeholder="1234 5678 9012 3456"
                                    PlaceholderColor="{StaticResource Gray500}"
-                                   TextColor="{StaticResource VaultText}"
-                                   BackgroundColor="{StaticResource VaultSurfaceAlt}"
+                                   TextColor="{DynamicResource VaultText}"
+                                   BackgroundColor="{DynamicResource VaultSurfaceAlt}"
                                    Keyboard="Telephone"
                                    IsPassword="True" />
                             <Button x:Name="ToggleCardNumberRevealButton"
                                     Grid.Column="1"
                                     Text="Visa"
-                                    BackgroundColor="{StaticResource VaultSurfaceAlt}"
-                                    TextColor="{StaticResource VaultText}"
+                                    BackgroundColor="{DynamicResource VaultSurfaceAlt}"
+                                    TextColor="{DynamicResource VaultText}"
                                     CornerRadius="8"
                                     Clicked="OnToggleCardNumberRevealClicked" />
                             <Button Grid.Column="2"
                                     Text="Kopiera"
-                                    BackgroundColor="{StaticResource VaultSurfaceAlt}"
-                                    TextColor="{StaticResource VaultText}"
+                                    BackgroundColor="{DynamicResource VaultSurfaceAlt}"
+                                    TextColor="{DynamicResource VaultText}"
                                     CornerRadius="8"
                                     Clicked="OnCopyCardNumberClicked" />
                         </Grid>
 
                         <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
                             <VerticalStackLayout Grid.Column="0" Spacing="6">
-                                <Label x:Name="CardExpiryFieldLabel" Text="Utgångsdatum" FontSize="12" TextColor="{StaticResource VaultMutedText}" />
+                                <Label x:Name="CardExpiryFieldLabel" Text="Utgångsdatum" FontSize="12" TextColor="{DynamicResource VaultMutedText}" />
                                 <Entry x:Name="CardExpiryEntry"
                                        Placeholder="MM/ÅÅ"
                                        PlaceholderColor="{StaticResource Gray500}"
-                                       TextColor="{StaticResource VaultText}"
-                                       BackgroundColor="{StaticResource VaultSurfaceAlt}" />
+                                       TextColor="{DynamicResource VaultText}"
+                                       BackgroundColor="{DynamicResource VaultSurfaceAlt}" />
                             </VerticalStackLayout>
 
                             <VerticalStackLayout Grid.Column="1" Spacing="6">
-                                <Label x:Name="CardCvvFieldLabel" Text="CVV / CVC" FontSize="12" TextColor="{StaticResource VaultMutedText}" />
+                                <Label x:Name="CardCvvFieldLabel" Text="CVV / CVC" FontSize="12" TextColor="{DynamicResource VaultMutedText}" />
                                 <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="4">
                                     <Entry x:Name="CardCvvEntry"
                                            Grid.Column="0"
                                            Placeholder="123"
                                            PlaceholderColor="{StaticResource Gray500}"
-                                           TextColor="{StaticResource VaultText}"
-                                           BackgroundColor="{StaticResource VaultSurfaceAlt}"
+                                           TextColor="{DynamicResource VaultText}"
+                                           BackgroundColor="{DynamicResource VaultSurfaceAlt}"
                                            Keyboard="Numeric"
                                            MaxLength="4"
                                            IsPassword="True" />
@@ -184,75 +184,75 @@
                                             Text="Visa"
                                             FontSize="11"
                                             Padding="8,2"
-                                            BackgroundColor="{StaticResource VaultSurfaceAlt}"
-                                            TextColor="{StaticResource VaultText}"
+                                            BackgroundColor="{DynamicResource VaultSurfaceAlt}"
+                                            TextColor="{DynamicResource VaultText}"
                                             CornerRadius="8"
                                             Clicked="OnToggleCardCvvRevealClicked" />
                                     <Button Grid.Column="2"
                                             Text="Kopiera"
                                             FontSize="11"
                                             Padding="8,2"
-                                            BackgroundColor="{StaticResource VaultSurfaceAlt}"
-                                            TextColor="{StaticResource VaultText}"
+                                            BackgroundColor="{DynamicResource VaultSurfaceAlt}"
+                                            TextColor="{DynamicResource VaultText}"
                                             CornerRadius="8"
                                             Clicked="OnCopyCardCvvClicked" />
                                 </Grid>
                             </VerticalStackLayout>
                         </Grid>
 
-                        <Label x:Name="CardPinFieldLabel" Text="PIN-kod (valfri)" FontSize="12" TextColor="{StaticResource VaultMutedText}" />
+                        <Label x:Name="CardPinFieldLabel" Text="PIN-kod (valfri)" FontSize="12" TextColor="{DynamicResource VaultMutedText}" />
                         <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6">
                             <Entry x:Name="CardPinEntry"
                                    Grid.Column="0"
                                    Placeholder="1234"
                                    PlaceholderColor="{StaticResource Gray500}"
-                                   TextColor="{StaticResource VaultText}"
-                                   BackgroundColor="{StaticResource VaultSurfaceAlt}"
+                                   TextColor="{DynamicResource VaultText}"
+                                   BackgroundColor="{DynamicResource VaultSurfaceAlt}"
                                    Keyboard="Numeric"
                                    MaxLength="12"
                                    IsPassword="True" />
                             <Button x:Name="ToggleCardPinRevealButton"
                                     Grid.Column="1"
                                     Text="Visa"
-                                    BackgroundColor="{StaticResource VaultSurfaceAlt}"
-                                    TextColor="{StaticResource VaultText}"
+                                    BackgroundColor="{DynamicResource VaultSurfaceAlt}"
+                                    TextColor="{DynamicResource VaultText}"
                                     CornerRadius="8"
                                     Clicked="OnToggleCardPinRevealClicked" />
                             <Button Grid.Column="2"
                                     Text="Kopiera"
-                                    BackgroundColor="{StaticResource VaultSurfaceAlt}"
-                                    TextColor="{StaticResource VaultText}"
+                                    BackgroundColor="{DynamicResource VaultSurfaceAlt}"
+                                    TextColor="{DynamicResource VaultText}"
                                     CornerRadius="8"
                                     Clicked="OnCopyCardPinClicked" />
                         </Grid>
                     </VerticalStackLayout>
 
-                    <Label Text="Kategori" FontSize="12" TextColor="{StaticResource VaultMutedText}" />
+                    <Label Text="Kategori" FontSize="12" TextColor="{DynamicResource VaultMutedText}" />
                     <Entry x:Name="CategoryEntry"
                            Placeholder="T.ex. Privat, Arbete, Bank &amp; ID"
                            PlaceholderColor="{StaticResource Gray500}"
-                           TextColor="{StaticResource VaultText}"
-                           BackgroundColor="{StaticResource VaultSurfaceAlt}" />
+                           TextColor="{DynamicResource VaultText}"
+                           BackgroundColor="{DynamicResource VaultSurfaceAlt}" />
                     <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
                         <HorizontalStackLayout Spacing="6">
-                            <Button Text="Privat" FontSize="11" Padding="10,2" HeightRequest="28" CornerRadius="12" BackgroundColor="{StaticResource VaultSurfaceAlt}" TextColor="{StaticResource VaultText}" Clicked="OnCategoryQuickPick" />
-                            <Button Text="Arbete" FontSize="11" Padding="10,2" HeightRequest="28" CornerRadius="12" BackgroundColor="{StaticResource VaultSurfaceAlt}" TextColor="{StaticResource VaultText}" Clicked="OnCategoryQuickPick" />
-                            <Button Text="Bank &amp; ID" FontSize="11" Padding="10,2" HeightRequest="28" CornerRadius="12" BackgroundColor="{StaticResource VaultSurfaceAlt}" TextColor="{StaticResource VaultText}" Clicked="OnCategoryQuickPick" />
-                            <Button Text="Sociala medier" FontSize="11" Padding="10,2" HeightRequest="28" CornerRadius="12" BackgroundColor="{StaticResource VaultSurfaceAlt}" TextColor="{StaticResource VaultText}" Clicked="OnCategoryQuickPick" />
-                            <Button Text="Spel" FontSize="11" Padding="10,2" HeightRequest="28" CornerRadius="12" BackgroundColor="{StaticResource VaultSurfaceAlt}" TextColor="{StaticResource VaultText}" Clicked="OnCategoryQuickPick" />
-                            <Button Text="Shopping" FontSize="11" Padding="10,2" HeightRequest="28" CornerRadius="12" BackgroundColor="{StaticResource VaultSurfaceAlt}" TextColor="{StaticResource VaultText}" Clicked="OnCategoryQuickPick" />
+                            <Button Text="Privat" FontSize="11" Padding="10,2" HeightRequest="28" CornerRadius="12" BackgroundColor="{DynamicResource VaultSurfaceAlt}" TextColor="{DynamicResource VaultText}" Clicked="OnCategoryQuickPick" />
+                            <Button Text="Arbete" FontSize="11" Padding="10,2" HeightRequest="28" CornerRadius="12" BackgroundColor="{DynamicResource VaultSurfaceAlt}" TextColor="{DynamicResource VaultText}" Clicked="OnCategoryQuickPick" />
+                            <Button Text="Bank &amp; ID" FontSize="11" Padding="10,2" HeightRequest="28" CornerRadius="12" BackgroundColor="{DynamicResource VaultSurfaceAlt}" TextColor="{DynamicResource VaultText}" Clicked="OnCategoryQuickPick" />
+                            <Button Text="Sociala medier" FontSize="11" Padding="10,2" HeightRequest="28" CornerRadius="12" BackgroundColor="{DynamicResource VaultSurfaceAlt}" TextColor="{DynamicResource VaultText}" Clicked="OnCategoryQuickPick" />
+                            <Button Text="Spel" FontSize="11" Padding="10,2" HeightRequest="28" CornerRadius="12" BackgroundColor="{DynamicResource VaultSurfaceAlt}" TextColor="{DynamicResource VaultText}" Clicked="OnCategoryQuickPick" />
+                            <Button Text="Shopping" FontSize="11" Padding="10,2" HeightRequest="28" CornerRadius="12" BackgroundColor="{DynamicResource VaultSurfaceAlt}" TextColor="{DynamicResource VaultText}" Clicked="OnCategoryQuickPick" />
                         </HorizontalStackLayout>
                     </ScrollView>
 
-                    <Label Text="Taggar (kommaseparerade)" FontSize="12" TextColor="{StaticResource VaultMutedText}" />
+                    <Label Text="Taggar (kommaseparerade)" FontSize="12" TextColor="{DynamicResource VaultMutedText}" />
                     <Entry x:Name="TagsEntry"
                            Placeholder="t.ex. jobb, moln, viktig"
                            PlaceholderColor="{StaticResource Gray500}"
-                           TextColor="{StaticResource VaultText}"
-                           BackgroundColor="{StaticResource VaultSurfaceAlt}" />
+                           TextColor="{DynamicResource VaultText}"
+                           BackgroundColor="{DynamicResource VaultSurfaceAlt}" />
 
                     <Grid ColumnDefinitions="*,Auto">
-                        <Label x:Name="NotesFieldLabel" Text="Anteckningar" FontSize="12" TextColor="{StaticResource VaultMutedText}" VerticalOptions="Center" />
+                        <Label x:Name="NotesFieldLabel" Text="Anteckningar" FontSize="12" TextColor="{DynamicResource VaultMutedText}" VerticalOptions="Center" />
                         <Button x:Name="CopyNotesButton"
                                 Grid.Column="1"
                                 Text="Kopiera anteckning"
@@ -260,15 +260,15 @@
                                 Padding="10,2"
                                 HeightRequest="28"
                                 CornerRadius="6"
-                                BackgroundColor="{StaticResource VaultSurfaceAlt}"
-                                TextColor="{StaticResource VaultText}"
+                                BackgroundColor="{DynamicResource VaultSurfaceAlt}"
+                                TextColor="{DynamicResource VaultText}"
                                 Clicked="OnCopyNotesClicked" />
                     </Grid>
                     <Editor x:Name="NotesEditor"
                             Placeholder="Valfria anteckningar..."
                             PlaceholderColor="{StaticResource Gray500}"
-                            TextColor="{StaticResource VaultText}"
-                            BackgroundColor="{StaticResource VaultSurfaceAlt}"
+                            TextColor="{DynamicResource VaultText}"
+                            BackgroundColor="{DynamicResource VaultSurfaceAlt}"
                             HeightRequest="120" />
 
                 </VerticalStackLayout>
@@ -276,8 +276,8 @@
 
             <!-- 2FA / Google Authenticator Card -->
             <Border x:Name="TotpSectionCard"
-                    BackgroundColor="{StaticResource VaultSurface}"
-                    Stroke="{StaticResource Tertiary}"
+                    BackgroundColor="{DynamicResource VaultSurface}"
+                    Stroke="{DynamicResource TertiaryBrush}"
                     StrokeThickness="1"
                     StrokeShape="RoundRectangle 14"
                     Padding="16">
@@ -285,26 +285,26 @@
                     <Label Text="2FA / Google Authenticator (TOTP)"
                            FontSize="15"
                            FontAttributes="Bold"
-                           TextColor="{StaticResource VaultText}" />
+                           TextColor="{DynamicResource VaultText}" />
                     <Label Text="Klistra in din Base32-nyckel (t.ex. JBSWY3DPEHPK3PXP) eller en hel otpauth://totp/...-länk."
                            FontSize="12"
-                           TextColor="{StaticResource VaultMutedText}" />
+                           TextColor="{DynamicResource VaultMutedText}" />
 
                     <Entry x:Name="TotpSecretEntry"
                            Placeholder="Hemlig nyckel eller otpauth://totp/..."
                            PlaceholderColor="{StaticResource Gray500}"
-                           TextColor="{StaticResource VaultText}"
-                           BackgroundColor="{StaticResource VaultSurfaceAlt}"
+                           TextColor="{DynamicResource VaultText}"
+                           BackgroundColor="{DynamicResource VaultSurfaceAlt}"
                            TextChanged="OnTotpInputChanged" />
 
                     <Label x:Name="TotpMetaLabel"
                            FontSize="11"
-                           TextColor="{StaticResource VaultMutedText}"
+                           TextColor="{DynamicResource VaultMutedText}"
                            IsVisible="False" />
 
                     <Border x:Name="TotpPreviewCard"
-                            BackgroundColor="{StaticResource VaultSurfaceAlt}"
-                            Stroke="{StaticResource Primary}"
+                            BackgroundColor="{DynamicResource VaultSurfaceAlt}"
+                            Stroke="{DynamicResource PrimaryBrush}"
                             StrokeThickness="1"
                             StrokeShape="RoundRectangle 10"
                             Padding="12"
@@ -314,21 +314,21 @@
                                 <Label x:Name="TotpPreviewCodeLabel"
                                        FontSize="26"
                                        FontAttributes="Bold"
-                                       TextColor="{StaticResource TertiaryGlow}"
+                                       TextColor="{DynamicResource TertiaryGlow}"
                                        VerticalOptions="Center" />
                                 <Label x:Name="TotpPreviewCountdownLabel"
                                        Grid.Column="1"
                                        FontSize="13"
-                                       TextColor="{StaticResource VaultMutedText}"
+                                       TextColor="{DynamicResource VaultMutedText}"
                                        VerticalOptions="Center" />
                             </Grid>
                             <ProgressBar x:Name="TotpPreviewProgress"
                                          Progress="1"
-                                         ProgressColor="{StaticResource Tertiary}" />
+                                         ProgressColor="{DynamicResource Tertiary}" />
                             <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
                                 <Button Grid.Column="0"
                                         Text="Kopiera 2FA-kod"
-                                        BackgroundColor="{StaticResource Primary}"
+                                        BackgroundColor="{DynamicResource Primary}"
                                         TextColor="{StaticResource PrimaryDarkText}"
                                         FontAttributes="Bold"
                                         CornerRadius="8"
@@ -336,8 +336,8 @@
                                         Clicked="OnCopyTotpClicked" />
                                 <Button Grid.Column="1"
                                         Text="Kopiera otpauth://"
-                                        BackgroundColor="{StaticResource VaultSurface}"
-                                        TextColor="{StaticResource VaultText}"
+                                        BackgroundColor="{DynamicResource VaultSurface}"
+                                        TextColor="{DynamicResource VaultText}"
                                         CornerRadius="8"
                                         HeightRequest="38"
                                         Clicked="OnCopyOtpAuthUriClicked" />
@@ -349,8 +349,8 @@
 
             <!-- Password History -->
             <Border x:Name="HistoryCard"
-                    BackgroundColor="{StaticResource VaultSurface}"
-                    Stroke="{StaticResource VaultBorder}"
+                    BackgroundColor="{DynamicResource VaultSurface}"
+                    Stroke="{DynamicResource VaultBorderBrush}"
                     StrokeThickness="1"
                     StrokeShape="RoundRectangle 14"
                     Padding="16"
@@ -359,35 +359,35 @@
                     <Label Text="Tidigare lösenord"
                            FontSize="15"
                            FontAttributes="Bold"
-                           TextColor="{StaticResource VaultText}" />
+                           TextColor="{DynamicResource VaultText}" />
                     <Label Text="Tidigare lösenord sparas automatiskt när du ändrar lösenord på detta konto."
                            FontSize="11"
-                           TextColor="{StaticResource VaultMutedText}" />
+                           TextColor="{DynamicResource VaultMutedText}" />
                     <VerticalStackLayout x:Name="HistoryItemsLayout" Spacing="6" />
                 </VerticalStackLayout>
             </Border>
 
             <!-- Timestamps -->
             <Border x:Name="TimestampsCard"
-                    BackgroundColor="{StaticResource VaultSurface}"
-                    Stroke="{StaticResource VaultBorder}"
+                    BackgroundColor="{DynamicResource VaultSurface}"
+                    Stroke="{DynamicResource VaultBorderBrush}"
                     StrokeThickness="1"
                     StrokeShape="RoundRectangle 12"
                     Padding="14"
                     IsVisible="False">
                 <VerticalStackLayout Spacing="4">
-                    <Label x:Name="CreatedLabel" FontSize="12" TextColor="{StaticResource VaultMutedText}" />
-                    <Label x:Name="UpdatedLabel" FontSize="12" TextColor="{StaticResource VaultMutedText}" />
+                    <Label x:Name="CreatedLabel" FontSize="12" TextColor="{DynamicResource VaultMutedText}" />
+                    <Label x:Name="UpdatedLabel" FontSize="12" TextColor="{DynamicResource VaultMutedText}" />
                 </VerticalStackLayout>
             </Border>
 
             <Label x:Name="StatusLabel"
                    FontSize="13"
-                   TextColor="{StaticResource PrimaryDark}"
+                   TextColor="{DynamicResource PrimaryDark}"
                    IsVisible="False" />
 
             <Button Text="Spara post"
-                    BackgroundColor="{StaticResource Primary}"
+                    BackgroundColor="{DynamicResource Primary}"
                     TextColor="{StaticResource PrimaryDarkText}"
                     FontAttributes="Bold"
                     CornerRadius="12"
@@ -396,10 +396,10 @@
 
             <Button x:Name="DeleteButton"
                     Text="Ta bort post"
-                    BackgroundColor="{StaticResource VaultSurface}"
-                    BorderColor="{StaticResource Danger}"
+                    BackgroundColor="{DynamicResource VaultSurface}"
+                    BorderColor="{DynamicResource Danger}"
                     BorderWidth="1"
-                    TextColor="{StaticResource Danger}"
+                    TextColor="{DynamicResource Danger}"
                     CornerRadius="12"
                     HeightRequest="44"
                     IsVisible="False"

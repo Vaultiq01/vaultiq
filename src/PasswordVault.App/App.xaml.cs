@@ -8,6 +8,7 @@ public partial class App : Application
     private readonly InactivityAutoLockService _autoLock;
     private readonly KeyboardShortcutService _shortcuts;
     private readonly ScreenCaptureProtectionService _screenProtection;
+    private readonly ThemeService _theme;
     private readonly IServiceProvider _services;
 #if WINDOWS
     private readonly WindowsTrayService _tray;
@@ -27,10 +28,12 @@ public partial class App : Application
         WindowsBrowserBridgeService browserBridge,
 #endif
         ScreenCaptureProtectionService screenProtection,
+        ThemeService theme,
         IServiceProvider services)
     {
         InitializeComponent();
-        UserAppTheme = AppTheme.Dark;
+        _theme = theme;
+        _theme.Initialize(this);
         _autoLock = autoLock;
         _shortcuts = shortcuts;
 #if WINDOWS
@@ -66,15 +69,28 @@ public partial class App : Application
                 }
 
                 appWindow.Resize(new global::Windows.Graphics.SizeInt32(1080, 740));
-                ApplyDarkWindowsTitleBar(hwnd, appWindow);
+                ApplyWindowsTitleBar(hwnd, appWindow, _theme.IsDarkEffective);
                 _screenProtection.ApplyToWindowsHandle(hwnd);
                 _tray.Initialize(hwnd, appWindow);
                 _browserBridge.EnsureStarted();
 
                 if (winuiWindow.Content is Microsoft.UI.Xaml.FrameworkElement rootFe)
                 {
-                    rootFe.RequestedTheme = Microsoft.UI.Xaml.ElementTheme.Dark;
+                    rootFe.RequestedTheme = _theme.IsDarkEffective
+                        ? Microsoft.UI.Xaml.ElementTheme.Dark
+                        : Microsoft.UI.Xaml.ElementTheme.Light;
                 }
+
+                _theme.ThemeChanged += () => MainThread.BeginInvokeOnMainThread(() =>
+                {
+                    ApplyWindowsTitleBar(hwnd, appWindow, _theme.IsDarkEffective);
+                    if (winuiWindow.Content is Microsoft.UI.Xaml.FrameworkElement fe)
+                    {
+                        fe.RequestedTheme = _theme.IsDarkEffective
+                            ? Microsoft.UI.Xaml.ElementTheme.Dark
+                            : Microsoft.UI.Xaml.ElementTheme.Light;
+                    }
+                });
 
                 if (winuiWindow.Content is Microsoft.UI.Xaml.UIElement rootElement)
                 {
@@ -118,17 +134,17 @@ public partial class App : Application
     }
 
 #if WINDOWS
-    private static void ApplyDarkWindowsTitleBar(IntPtr hwnd, Microsoft.UI.Windowing.AppWindow appWindow)
+    private static void ApplyWindowsTitleBar(IntPtr hwnd, Microsoft.UI.Windowing.AppWindow appWindow, bool isDark)
     {
         try
         {
-            int useDarkMode = 1;
+            int useDarkMode = isDark ? 1 : 0;
             _ = DwmSetWindowAttribute(hwnd, 20, ref useDarkMode, sizeof(int));
 
             // DWMWA_BORDER_COLOR = 34, DWMWA_CAPTION_COLOR = 35, DWMWA_TEXT_COLOR = 36 (COLORREF = 0x00BBGGRR)
-            int captionColorRef = 0x001A0F0B; // #0B0F1A
-            int textColorRef = 0x00FCFAF8;    // #F8FAFC
-            int borderColorRef = 0x004D2F23;  // #232F4D
+            int captionColorRef = isDark ? 0x001A0F0B : 0x00FBF6F4; // #0B0F1A vs #F4F6FB
+            int textColorRef = isDark ? 0x00FCFAF8 : 0x002A170F;    // #F8FAFC vs #0F172A
+            int borderColorRef = isDark ? 0x004D2F23 : 0x00E8DCD6;  // #232F4D vs #D6DCE8
             _ = DwmSetWindowAttribute(hwnd, 35, ref captionColorRef, sizeof(int));
             _ = DwmSetWindowAttribute(hwnd, 36, ref textColorRef, sizeof(int));
             _ = DwmSetWindowAttribute(hwnd, 34, ref borderColorRef, sizeof(int));
@@ -144,25 +160,37 @@ public partial class App : Application
         }
 
         var titleBar = appWindow.TitleBar;
-        var obsidian = global::Windows.UI.Color.FromArgb(255, 11, 15, 26);   // #0B0F1A
-        var surfaceAlt = global::Windows.UI.Color.FromArgb(255, 23, 32, 54); // #172036
-        var pressed = global::Windows.UI.Color.FromArgb(255, 35, 47, 77);    // #232F4D
-        var text = global::Windows.UI.Color.FromArgb(255, 248, 250, 252);    // #F8FAFC
-        var btnText = global::Windows.UI.Color.FromArgb(255, 203, 213, 225); // #CBD5E1
-        var muted = global::Windows.UI.Color.FromArgb(255, 124, 139, 161);   // #7C8BA1
+        var bg = isDark
+            ? global::Windows.UI.Color.FromArgb(255, 11, 15, 26)
+            : global::Windows.UI.Color.FromArgb(255, 244, 246, 251);
+        var surfaceAlt = isDark
+            ? global::Windows.UI.Color.FromArgb(255, 23, 32, 54)
+            : global::Windows.UI.Color.FromArgb(255, 230, 235, 245);
+        var pressed = isDark
+            ? global::Windows.UI.Color.FromArgb(255, 35, 47, 77)
+            : global::Windows.UI.Color.FromArgb(255, 214, 220, 232);
+        var text = isDark
+            ? global::Windows.UI.Color.FromArgb(255, 248, 250, 252)
+            : global::Windows.UI.Color.FromArgb(255, 15, 23, 42);
+        var btnText = isDark
+            ? global::Windows.UI.Color.FromArgb(255, 203, 213, 225)
+            : global::Windows.UI.Color.FromArgb(255, 51, 65, 85);
+        var muted = isDark
+            ? global::Windows.UI.Color.FromArgb(255, 124, 139, 161)
+            : global::Windows.UI.Color.FromArgb(255, 100, 116, 139);
 
-        titleBar.BackgroundColor = obsidian;
+        titleBar.BackgroundColor = bg;
         titleBar.ForegroundColor = text;
-        titleBar.InactiveBackgroundColor = obsidian;
+        titleBar.InactiveBackgroundColor = bg;
         titleBar.InactiveForegroundColor = muted;
 
-        titleBar.ButtonBackgroundColor = obsidian;
+        titleBar.ButtonBackgroundColor = bg;
         titleBar.ButtonForegroundColor = btnText;
         titleBar.ButtonHoverBackgroundColor = surfaceAlt;
         titleBar.ButtonHoverForegroundColor = text;
         titleBar.ButtonPressedBackgroundColor = pressed;
         titleBar.ButtonPressedForegroundColor = text;
-        titleBar.ButtonInactiveBackgroundColor = obsidian;
+        titleBar.ButtonInactiveBackgroundColor = bg;
         titleBar.ButtonInactiveForegroundColor = muted;
     }
 #endif

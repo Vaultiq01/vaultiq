@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="PasswordVault.App.Pages.UnlockPage"
              Shell.NavBarIsVisible="False"
-             BackgroundColor="{StaticResource VaultBackground}">
+             BackgroundColor="{DynamicResource VaultBackground}">
 
     <ScrollView>
         <VerticalStackLayout Padding="24,24,24,32"
@@ -19,10 +19,10 @@
                         Padding="12,4"
                         HeightRequest="30"
                         CornerRadius="15"
-                        BackgroundColor="{StaticResource VaultSurface}"
-                        BorderColor="{StaticResource VaultBorderStrong}"
+                        BackgroundColor="{DynamicResource VaultSurface}"
+                        BorderColor="{DynamicResource VaultBorderStrong}"
                         BorderWidth="1"
-                        TextColor="{StaticResource VaultSecondaryText}"
+                        TextColor="{DynamicResource VaultSecondaryText}"
                         Clicked="OnToggleLanguageClicked" />
             </HorizontalStackLayout>
 
@@ -35,10 +35,10 @@
                 <Label Text="Vaultiq"
                        FontSize="34"
                        FontAttributes="Bold"
-                       TextColor="{StaticResource VaultText}"
+                       TextColor="{DynamicResource VaultText}"
                        HorizontalOptions="Center" />
-                <Border BackgroundColor="{StaticResource VaultSurface}"
-                        Stroke="{StaticResource VaultBorderStrong}"
+                <Border BackgroundColor="{DynamicResource VaultSurface}"
+                        Stroke="{DynamicResource VaultBorderStrongBrush}"
                         StrokeThickness="1"
                         StrokeShape="RoundRectangle 20"
                         Padding="14,5"
@@ -46,15 +46,15 @@
                     <Label x:Name="SubtitleLabel"
                            Text="Krypterat lokalt • Helt utan molnspårning"
                            FontSize="12"
-                           TextColor="{StaticResource TertiaryGlow}"
+                           TextColor="{DynamicResource TertiaryGlow}"
                            HorizontalTextAlignment="Center" />
                 </Border>
             </VerticalStackLayout>
 
             <!-- Unlock existing vault panel -->
             <Border x:Name="UnlockPanel"
-                    BackgroundColor="{StaticResource VaultSurface}"
-                    Stroke="{StaticResource VaultBorder}"
+                    BackgroundColor="{DynamicResource VaultSurface}"
+                    Stroke="{DynamicResource VaultBorderBrush}"
                     StrokeThickness="1"
                     StrokeShape="RoundRectangle 20"
                     Padding="22"
@@ -65,16 +65,16 @@
                            FontSize="11"
                            FontAttributes="Bold"
                            CharacterSpacing="1.2"
-                           TextColor="{StaticResource PrimaryDark}" />
+                           TextColor="{DynamicResource PrimaryDark}" />
 
                     <Label x:Name="UnlockWelcomeLabel"
                            Text="Välkommen tillbaka"
                            FontSize="20"
                            FontAttributes="Bold"
-                           TextColor="{StaticResource VaultText}" />
+                           TextColor="{DynamicResource VaultText}" />
 
-                    <Border BackgroundColor="{StaticResource VaultSurfaceAlt}"
-                            Stroke="{StaticResource VaultBorderStrong}"
+                    <Border BackgroundColor="{DynamicResource VaultSurfaceAlt}"
+                            Stroke="{DynamicResource VaultBorderStrongBrush}"
                             StrokeThickness="1"
                             StrokeShape="RoundRectangle 12"
                             Padding="10,2">
@@ -82,8 +82,8 @@
                             <Entry x:Name="UnlockPasswordEntry"
                                    Grid.Column="0"
                                    Placeholder="Huvudlösenord"
-                                   PlaceholderColor="{StaticResource VaultMutedText}"
-                                   TextColor="{StaticResource VaultText}"
+                                   PlaceholderColor="{DynamicResource VaultMutedText}"
+                                   TextColor="{DynamicResource VaultText}"
                                    BackgroundColor="Transparent"
                                    IsPassword="True"
                                    ReturnType="Done"
@@ -93,7 +93,7 @@
                                     Text="Visa"
                                     FontSize="12"
                                     BackgroundColor="Transparent"
-                                    TextColor="{StaticResource VaultSecondaryText}"
+                                    TextColor="{DynamicResource VaultSecondaryText}"
                                     WidthRequest="58"
                                     Clicked="OnToggleUnlockRevealClicked" />
                         </Grid>
@@ -101,7 +101,7 @@
 
                     <Button x:Name="UnlockButton"
                             Text="Lås upp Vaultiq"
-                            BackgroundColor="{StaticResource Primary}"
+                            BackgroundColor="{DynamicResource Primary}"
                             TextColor="White"
                             FontAttributes="Bold"
                             CornerRadius="12"
@@ -110,10 +110,10 @@
 
                     <Button x:Name="BiometricUnlockButton"
                             Text="Lås upp med Windows Hello"
-                            BackgroundColor="{StaticResource VaultSurfaceAlt}"
-                            BorderColor="{StaticResource Tertiary}"
+                            BackgroundColor="{DynamicResource VaultSurfaceAlt}"
+                            BorderColor="{DynamicResource Tertiary}"
                             BorderWidth="1"
-                            TextColor="{StaticResource TertiaryGlow}"
+                            TextColor="{DynamicResource TertiaryGlow}"
                             FontAttributes="Bold"
                             CornerRadius="12"
                             HeightRequest="46"
@@ -122,10 +122,10 @@
 
                     <Button x:Name="RestoreBackupButton"
                             Text="Återställ från automatisk säkerhetskopia (.bak)"
-                            BackgroundColor="{StaticResource VaultSurfaceAlt}"
-                            BorderColor="{StaticResource Warning}"
+                            BackgroundColor="{DynamicResource VaultSurfaceAlt}"
+                            BorderColor="{DynamicResource Warning}"
                             BorderWidth="1"
-                            TextColor="{StaticResource Warning}"
+                            TextColor="{DynamicResource Warning}"
                             FontSize="12"
                             CornerRadius="10"
                             HeightRequest="40"
@@ -136,15 +136,15 @@
 
             <!-- Step 2: Google Authenticator verification panel -->
             <Border x:Name="AppTotpPanel"
-                    BackgroundColor="{StaticResource VaultSurface}"
-                    Stroke="{StaticResource Tertiary}"
+                    BackgroundColor="{DynamicResource VaultSurface}"
+                    Stroke="{DynamicResource TertiaryBrush}"
                     StrokeThickness="1.5"
                     StrokeShape="RoundRectangle 20"
                     Padding="22"
                     IsVisible="False">
                 <VerticalStackLayout Spacing="14">
-                    <Border BackgroundColor="{StaticResource VaultSurfaceAlt}"
-                            Stroke="{StaticResource Tertiary}"
+                    <Border BackgroundColor="{DynamicResource VaultSurfaceAlt}"
+                            Stroke="{DynamicResource TertiaryBrush}"
                             StrokeThickness="1"
                             StrokeShape="RoundRectangle 8"
                             Padding="10,4"
@@ -153,28 +153,28 @@
                                Text="STEG 2 AV 2 • GOOGLE AUTHENTICATOR"
                                FontSize="11"
                                FontAttributes="Bold"
-                               TextColor="{StaticResource TertiaryGlow}" />
+                               TextColor="{DynamicResource TertiaryGlow}" />
                     </Border>
 
                     <Label x:Name="Step2TitleLabel"
                            Text="Bekräfta med engångskod"
                            FontSize="20"
                            FontAttributes="Bold"
-                           TextColor="{StaticResource VaultText}" />
+                           TextColor="{DynamicResource VaultText}" />
                     <Label x:Name="Step2HintLabel"
                            Text="Öppna Google Authenticator och skriv in den 6-siffriga koden (eller en återställningskod)."
                            FontSize="13"
-                           TextColor="{StaticResource VaultMutedText}" />
+                           TextColor="{DynamicResource VaultMutedText}" />
 
-                    <Border BackgroundColor="{StaticResource VaultSurfaceAlt}"
-                            Stroke="{StaticResource VaultBorderStrong}"
+                    <Border BackgroundColor="{DynamicResource VaultSurfaceAlt}"
+                            Stroke="{DynamicResource VaultBorderStrongBrush}"
                             StrokeThickness="1"
                             StrokeShape="RoundRectangle 12"
                             Padding="12,4">
                         <Entry x:Name="AppTotpCodeEntry"
                                Placeholder="123456 eller ABCD-EFGH"
-                               PlaceholderColor="{StaticResource VaultMutedText}"
-                               TextColor="{StaticResource VaultText}"
+                               PlaceholderColor="{DynamicResource VaultMutedText}"
+                               TextColor="{DynamicResource VaultText}"
                                BackgroundColor="Transparent"
                                HorizontalTextAlignment="Center"
                                FontSize="20"
@@ -185,7 +185,7 @@
 
                     <Button x:Name="VerifyAppTotpButton"
                             Text="Verifiera och öppna valvet"
-                            BackgroundColor="{StaticResource Primary}"
+                            BackgroundColor="{DynamicResource Primary}"
                             TextColor="White"
                             FontAttributes="Bold"
                             CornerRadius="12"
@@ -194,8 +194,8 @@
 
                     <Button x:Name="CancelTotpButton"
                             Text="Avbryt"
-                            BackgroundColor="{StaticResource VaultSurfaceAlt}"
-                            TextColor="{StaticResource VaultSecondaryText}"
+                            BackgroundColor="{DynamicResource VaultSurfaceAlt}"
+                            TextColor="{DynamicResource VaultSecondaryText}"
                             CornerRadius="12"
                             HeightRequest="42"
                             Clicked="OnCancelAppTotpClicked" />
@@ -204,15 +204,15 @@
 
             <!-- Cold Key (USB + Paper Code) Recovery Panel -->
             <Border x:Name="ColdKeyRestorePanel"
-                    BackgroundColor="{StaticResource VaultSurface}"
-                    Stroke="{StaticResource Tertiary}"
+                    BackgroundColor="{DynamicResource VaultSurface}"
+                    Stroke="{DynamicResource TertiaryBrush}"
                     StrokeThickness="1.5"
                     StrokeShape="RoundRectangle 20"
                     Padding="22"
                     IsVisible="False">
                 <VerticalStackLayout Spacing="12">
-                    <Border BackgroundColor="{StaticResource VaultSurfaceAlt}"
-                            Stroke="{StaticResource Tertiary}"
+                    <Border BackgroundColor="{DynamicResource VaultSurfaceAlt}"
+                            Stroke="{DynamicResource TertiaryBrush}"
                             StrokeThickness="1"
                             StrokeShape="RoundRectangle 8"
                             Padding="10,4"
@@ -221,27 +221,27 @@
                                Text="VAULTIQ COLD KEY • USB + PAPPERSKOD"
                                FontSize="11"
                                FontAttributes="Bold"
-                               TextColor="{StaticResource TertiaryGlow}" />
+                               TextColor="{DynamicResource TertiaryGlow}" />
                     </Border>
 
                     <Label x:Name="ColdKeyPanelTitleLabel"
                            Text="Återställ hela kontot från USB"
                            FontSize="20"
                            FontAttributes="Bold"
-                           TextColor="{StaticResource VaultText}" />
+                           TextColor="{DynamicResource VaultText}" />
                     <Label x:Name="ColdKeyPanelHintLabel"
                            Text="Välj återställningsfilen (.vaultiq-cold) på ditt USB-minne, ange din papperskod och välj ett nytt huvudlösenord."
                            FontSize="12"
-                           TextColor="{StaticResource VaultMutedText}" />
+                           TextColor="{DynamicResource VaultMutedText}" />
 
                     <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
                         <Button x:Name="ColdKeyPickFileButton"
                                 Grid.Column="0"
                                 Text="Välj Cold Key-fil (.vaultiq-cold)"
-                                BackgroundColor="{StaticResource VaultSurfaceAlt}"
-                                BorderColor="{StaticResource VaultBorderStrong}"
+                                BackgroundColor="{DynamicResource VaultSurfaceAlt}"
+                                BorderColor="{DynamicResource VaultBorderStrong}"
                                 BorderWidth="1"
-                                TextColor="{StaticResource VaultText}"
+                                TextColor="{DynamicResource VaultText}"
                                 FontSize="12"
                                 CornerRadius="10"
                                 HeightRequest="42"
@@ -249,10 +249,10 @@
                         <Button x:Name="ColdKeyDetectUsbButton"
                                 Grid.Column="1"
                                 Text="Hitta USB"
-                                BackgroundColor="{StaticResource VaultSurfaceAlt}"
-                                BorderColor="{StaticResource Tertiary}"
+                                BackgroundColor="{DynamicResource VaultSurfaceAlt}"
+                                BorderColor="{DynamicResource Tertiary}"
                                 BorderWidth="1"
-                                TextColor="{StaticResource TertiaryGlow}"
+                                TextColor="{DynamicResource TertiaryGlow}"
                                 FontSize="12"
                                 CornerRadius="10"
                                 HeightRequest="42"
@@ -260,60 +260,60 @@
                     </Grid>
 
                     <Border x:Name="ColdKeyFileStatusBorder"
-                            BackgroundColor="{StaticResource VaultSurfaceAlt}"
-                            Stroke="{StaticResource VaultBorder}"
+                            BackgroundColor="{DynamicResource VaultSurfaceAlt}"
+                            Stroke="{DynamicResource VaultBorderBrush}"
                             StrokeThickness="1"
                             StrokeShape="RoundRectangle 10"
                             Padding="12,8">
                         <Label x:Name="ColdKeyFileStatusLabel"
                                Text="Ingen .vaultiq-cold-fil vald ännu."
                                FontSize="12"
-                               TextColor="{StaticResource VaultSecondaryText}" />
+                               TextColor="{DynamicResource VaultSecondaryText}" />
                     </Border>
 
-                    <Border BackgroundColor="{StaticResource VaultSurfaceAlt}"
-                            Stroke="{StaticResource VaultBorderStrong}"
+                    <Border BackgroundColor="{DynamicResource VaultSurfaceAlt}"
+                            Stroke="{DynamicResource VaultBorderStrongBrush}"
                             StrokeThickness="1"
                             StrokeShape="RoundRectangle 12"
                             Padding="10,2">
                         <Entry x:Name="ColdKeyPaperEntry"
                                Placeholder="Papperskod (XXXX-XXXX-...)"
-                               PlaceholderColor="{StaticResource VaultMutedText}"
-                               TextColor="{StaticResource VaultText}"
+                               PlaceholderColor="{DynamicResource VaultMutedText}"
+                               TextColor="{DynamicResource VaultText}"
                                FontFamily="Consolas"
                                CharacterSpacing="1.1"
                                BackgroundColor="Transparent" />
                     </Border>
 
-                    <Border BackgroundColor="{StaticResource VaultSurfaceAlt}"
-                            Stroke="{StaticResource VaultBorderStrong}"
+                    <Border BackgroundColor="{DynamicResource VaultSurfaceAlt}"
+                            Stroke="{DynamicResource VaultBorderStrongBrush}"
                             StrokeThickness="1"
                             StrokeShape="RoundRectangle 12"
                             Padding="10,2">
                         <Entry x:Name="ColdKeyNewPasswordEntry"
                                Placeholder="Nytt huvudlösenord (minst 8 tecken)"
-                               PlaceholderColor="{StaticResource VaultMutedText}"
-                               TextColor="{StaticResource VaultText}"
+                               PlaceholderColor="{DynamicResource VaultMutedText}"
+                               TextColor="{DynamicResource VaultText}"
                                BackgroundColor="Transparent"
                                IsPassword="True" />
                     </Border>
 
-                    <Border BackgroundColor="{StaticResource VaultSurfaceAlt}"
-                            Stroke="{StaticResource VaultBorderStrong}"
+                    <Border BackgroundColor="{DynamicResource VaultSurfaceAlt}"
+                            Stroke="{DynamicResource VaultBorderStrongBrush}"
                             StrokeThickness="1"
                             StrokeShape="RoundRectangle 12"
                             Padding="10,2">
                         <Entry x:Name="ColdKeyConfirmPasswordEntry"
                                Placeholder="Bekräfta nytt huvudlösenord"
-                               PlaceholderColor="{StaticResource VaultMutedText}"
-                               TextColor="{StaticResource VaultText}"
+                               PlaceholderColor="{DynamicResource VaultMutedText}"
+                               TextColor="{DynamicResource VaultText}"
                                BackgroundColor="Transparent"
                                IsPassword="True" />
                     </Border>
 
                     <Button x:Name="ColdKeyRestoreConfirmButton"
                             Text="Återställ &amp; Öppna valvet"
-                            BackgroundColor="{StaticResource Primary}"
+                            BackgroundColor="{DynamicResource Primary}"
                             TextColor="White"
                             FontAttributes="Bold"
                             CornerRadius="12"
@@ -322,8 +322,8 @@
 
                     <Button x:Name="CancelColdKeyRestoreButton"
                             Text="Avbryt"
-                            BackgroundColor="{StaticResource VaultSurfaceAlt}"
-                            TextColor="{StaticResource VaultSecondaryText}"
+                            BackgroundColor="{DynamicResource VaultSurfaceAlt}"
+                            TextColor="{DynamicResource VaultSecondaryText}"
                             CornerRadius="12"
                             HeightRequest="42"
                             Clicked="OnCancelColdKeyRestoreClicked" />
@@ -332,8 +332,8 @@
 
             <!-- Create new vault panel -->
             <Border x:Name="CreatePanel"
-                    BackgroundColor="{StaticResource VaultSurface}"
-                    Stroke="{StaticResource VaultBorder}"
+                    BackgroundColor="{DynamicResource VaultSurface}"
+                    Stroke="{DynamicResource VaultBorderBrush}"
                     StrokeThickness="1"
                     StrokeShape="RoundRectangle 20"
                     Padding="22"
@@ -344,33 +344,33 @@
                            FontSize="11"
                            FontAttributes="Bold"
                            CharacterSpacing="1.2"
-                           TextColor="{StaticResource PrimaryDark}" />
+                           TextColor="{DynamicResource PrimaryDark}" />
 
                     <Label x:Name="NewVaultTitleLabel"
                            Text="Kom igång på 30 sekunder"
                            FontSize="20"
                            FontAttributes="Bold"
-                           TextColor="{StaticResource VaultText}" />
+                           TextColor="{DynamicResource VaultText}" />
 
                     <Grid ColumnDefinitions="*,*,*" ColumnSpacing="6">
-                        <Border Grid.Column="0" BackgroundColor="{StaticResource VaultSurfaceAlt}" Stroke="{StaticResource VaultBorder}" StrokeThickness="1" StrokeShape="RoundRectangle 10" Padding="8,6">
-                            <Label Text="Argon2id" FontSize="11" FontAttributes="Bold" TextColor="{StaticResource PrimaryDark}" HorizontalOptions="Center" />
+                        <Border Grid.Column="0" BackgroundColor="{DynamicResource VaultSurfaceAlt}" Stroke="{DynamicResource VaultBorderBrush}" StrokeThickness="1" StrokeShape="RoundRectangle 10" Padding="8,6">
+                            <Label Text="Argon2id" FontSize="11" FontAttributes="Bold" TextColor="{DynamicResource PrimaryDark}" HorizontalOptions="Center" />
                         </Border>
-                        <Border Grid.Column="1" BackgroundColor="{StaticResource VaultSurfaceAlt}" Stroke="{StaticResource VaultBorder}" StrokeThickness="1" StrokeShape="RoundRectangle 10" Padding="8,6">
-                            <Label Text="AES-256-GCM" FontSize="11" FontAttributes="Bold" TextColor="{StaticResource TertiaryGlow}" HorizontalOptions="Center" />
+                        <Border Grid.Column="1" BackgroundColor="{DynamicResource VaultSurfaceAlt}" Stroke="{DynamicResource VaultBorderBrush}" StrokeThickness="1" StrokeShape="RoundRectangle 10" Padding="8,6">
+                            <Label Text="AES-256-GCM" FontSize="11" FontAttributes="Bold" TextColor="{DynamicResource TertiaryGlow}" HorizontalOptions="Center" />
                         </Border>
-                        <Border Grid.Column="2" BackgroundColor="{StaticResource VaultSurfaceAlt}" Stroke="{StaticResource VaultBorder}" StrokeThickness="1" StrokeShape="RoundRectangle 10" Padding="8,6">
-                            <Label Text="Zero Cloud" FontSize="11" FontAttributes="Bold" TextColor="{StaticResource SuccessGlow}" HorizontalOptions="Center" />
+                        <Border Grid.Column="2" BackgroundColor="{DynamicResource VaultSurfaceAlt}" Stroke="{DynamicResource VaultBorderBrush}" StrokeThickness="1" StrokeShape="RoundRectangle 10" Padding="8,6">
+                            <Label Text="Zero Cloud" FontSize="11" FontAttributes="Bold" TextColor="{DynamicResource SuccessGlow}" HorizontalOptions="Center" />
                         </Border>
                     </Grid>
 
                     <Label x:Name="NewVaultHintLabel"
                            Text="Välj ett starkt huvudlösenord (sparas aldrig i klartext):"
                            FontSize="12"
-                           TextColor="{StaticResource VaultMutedText}" />
+                           TextColor="{DynamicResource VaultMutedText}" />
 
-                    <Border BackgroundColor="{StaticResource VaultSurfaceAlt}"
-                            Stroke="{StaticResource VaultBorderStrong}"
+                    <Border BackgroundColor="{DynamicResource VaultSurfaceAlt}"
+                            Stroke="{DynamicResource VaultBorderStrongBrush}"
                             StrokeThickness="1"
                             StrokeShape="RoundRectangle 12"
                             Padding="10,2">
@@ -378,8 +378,8 @@
                             <Entry x:Name="CreatePasswordEntry"
                                    Grid.Column="0"
                                    Placeholder="Minst 8 tecken"
-                                   PlaceholderColor="{StaticResource VaultMutedText}"
-                                   TextColor="{StaticResource VaultText}"
+                                   PlaceholderColor="{DynamicResource VaultMutedText}"
+                                   TextColor="{DynamicResource VaultText}"
                                    BackgroundColor="Transparent"
                                    IsPassword="True"
                                    TextChanged="OnCreatePasswordTextChanged" />
@@ -388,26 +388,26 @@
                                     Text="Visa"
                                     FontSize="12"
                                     BackgroundColor="Transparent"
-                                    TextColor="{StaticResource VaultSecondaryText}"
+                                    TextColor="{DynamicResource VaultSecondaryText}"
                                     WidthRequest="58"
                                     Clicked="OnToggleCreateRevealClicked" />
                         </Grid>
                     </Border>
 
                     <VerticalStackLayout x:Name="CreateStrengthBox" Spacing="4" IsVisible="False">
-                        <ProgressBar x:Name="CreateStrengthBar" Progress="0" ProgressColor="{StaticResource Success}" />
-                        <Label x:Name="CreateStrengthLabel" FontSize="11" TextColor="{StaticResource VaultSecondaryText}" />
+                        <ProgressBar x:Name="CreateStrengthBar" Progress="0" ProgressColor="{DynamicResource Success}" />
+                        <Label x:Name="CreateStrengthLabel" FontSize="11" TextColor="{DynamicResource VaultSecondaryText}" />
                     </VerticalStackLayout>
 
-                    <Border BackgroundColor="{StaticResource VaultSurfaceAlt}"
-                            Stroke="{StaticResource VaultBorderStrong}"
+                    <Border BackgroundColor="{DynamicResource VaultSurfaceAlt}"
+                            Stroke="{DynamicResource VaultBorderStrongBrush}"
                             StrokeThickness="1"
                             StrokeShape="RoundRectangle 12"
                             Padding="10,2">
                         <Entry x:Name="ConfirmPasswordEntry"
                                Placeholder="Bekräfta huvudlösenord"
-                               PlaceholderColor="{StaticResource VaultMutedText}"
-                               TextColor="{StaticResource VaultText}"
+                               PlaceholderColor="{DynamicResource VaultMutedText}"
+                               TextColor="{DynamicResource VaultText}"
                                BackgroundColor="Transparent"
                                IsPassword="True" />
                     </Border>
@@ -417,17 +417,17 @@
                                            IsVisible="False">
                         <CheckBox x:Name="EnableBiometricsCheckBox"
                                   IsChecked="True"
-                                  Color="{StaticResource Primary}" />
+                                  Color="{DynamicResource Primary}" />
                         <Label x:Name="EnableBiometricsLabel"
                                Text="Aktivera snabb upplåsning"
-                               TextColor="{StaticResource VaultSecondaryText}"
+                               TextColor="{DynamicResource VaultSecondaryText}"
                                VerticalOptions="Center"
                                FontSize="13" />
                     </HorizontalStackLayout>
 
                     <Button x:Name="CreateVaultButton"
                             Text="Skapa mitt valv"
-                            BackgroundColor="{StaticResource Primary}"
+                            BackgroundColor="{DynamicResource Primary}"
                             TextColor="White"
                             FontAttributes="Bold"
                             CornerRadius="12"
@@ -440,19 +440,19 @@
             <ActivityIndicator x:Name="BusyIndicator"
                                IsRunning="False"
                                IsVisible="False"
-                               Color="{StaticResource TertiaryGlow}"
+                               Color="{DynamicResource TertiaryGlow}"
                                HorizontalOptions="Center" />
 
             <Label x:Name="StatusLabel"
-                   TextColor="{StaticResource Danger}"
+                   TextColor="{DynamicResource Danger}"
                    FontSize="13"
                    HorizontalTextAlignment="Center"
                    IsVisible="False" />
 
             <!-- Initial Backup & Cold Key Recovery Options (only when no vault exists yet) -->
             <Border x:Name="InitialImportCard"
-                    BackgroundColor="{StaticResource VaultSurface}"
-                    Stroke="{StaticResource VaultBorder}"
+                    BackgroundColor="{DynamicResource VaultSurface}"
+                    Stroke="{DynamicResource VaultBorderBrush}"
                     StrokeThickness="1"
                     StrokeShape="RoundRectangle 14"
                     Padding="14"
@@ -461,7 +461,7 @@
                     <Label x:Name="HaveVaultElsewhereLabel"
                            Text="Har du redan Vaultiq på mobilen eller datorn?"
                            FontSize="12"
-                           TextColor="{StaticResource VaultMutedText}" />
+                           TextColor="{DynamicResource VaultMutedText}" />
                     <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
                         <Button x:Name="FetchWifiButton"
                                 Grid.Column="0"
@@ -469,10 +469,10 @@
                                 FontSize="12"
                                 Padding="10,6"
                                 HeightRequest="38"
-                                BackgroundColor="{StaticResource VaultSurfaceAlt}"
-                                BorderColor="{StaticResource VaultBorderStrong}"
+                                BackgroundColor="{DynamicResource VaultSurfaceAlt}"
+                                BorderColor="{DynamicResource VaultBorderStrong}"
                                 BorderWidth="1"
-                                TextColor="{StaticResource VaultText}"
+                                TextColor="{DynamicResource VaultText}"
                                 CornerRadius="8"
                                 Clicked="OnRestoreBackupFileClicked" />
                         <Button x:Name="ColdKeyUnlockButton"
@@ -481,10 +481,10 @@
                                 FontSize="12"
                                 Padding="10,6"
                                 HeightRequest="38"
-                                BackgroundColor="{StaticResource VaultSurfaceAlt}"
-                                BorderColor="{StaticResource Tertiary}"
+                                BackgroundColor="{DynamicResource VaultSurfaceAlt}"
+                                BorderColor="{DynamicResource Tertiary}"
                                 BorderWidth="1"
-                                TextColor="{StaticResource TertiaryGlow}"
+                                TextColor="{DynamicResource TertiaryGlow}"
                                 CornerRadius="8"
                                 Clicked="OnOpenColdKeyRestoreClicked" />
                     </Grid>

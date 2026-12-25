@@ -318,7 +318,13 @@
     "AccountsCountFormat": "Actieve accounts: {0}  |  Prullenbak: {1}",
     "VaultFileFormat": "Kluisbestand: {0}",
     "ProviderFingerprint": "Vingerafdruk",
-    "ProviderWindowsHello": "Windows Hello"
+    "ProviderWindowsHello": "Windows Hello",
+    "ThemeSection": "Thema / Weergave",
+    "ThemeHint": "Kies donkere modus, lichte modus of volg het systeem.",
+    "ThemeOptDark": "Donkere modus",
+    "ThemeOptLight": "Lichte modus",
+    "ThemeOptSystem": "Systeem volgen (Auto)",
+    "ThemeUpdatedMsg": "Thema bijgewerkt naar: {0}."
   },
   "de": {
     "Ok": "OK",
@@ -639,7 +645,13 @@
     "AccountsCountFormat": "Aktive Konten: {0}  |  Papierkorb: {1}",
     "VaultFileFormat": "Tresordatei: {0}",
     "ProviderFingerprint": "Fingerabdruck",
-    "ProviderWindowsHello": "Windows Hello"
+    "ProviderWindowsHello": "Windows Hello",
+    "ThemeSection": "Design / Erscheinungsbild",
+    "ThemeHint": "Dunkelmodus, Hellmodus oder Systemeinstellung wählen.",
+    "ThemeOptDark": "Dunkelmodus (Dark)",
+    "ThemeOptLight": "Hellmodus (Light)",
+    "ThemeOptSystem": "System folgen (Auto)",
+    "ThemeUpdatedMsg": "Design aktualisiert auf: {0}."
   },
   "fr": {
     "Ok": "OK",
@@ -960,7 +972,13 @@
     "AccountsCountFormat": "Comptes actifs : {0}  |  Corbeille : {1}",
     "VaultFileFormat": "Fichier du coffre : {0}",
     "ProviderFingerprint": "Empreinte digitale",
-    "ProviderWindowsHello": "Windows Hello"
+    "ProviderWindowsHello": "Windows Hello",
+    "ThemeSection": "Thème / Apparence",
+    "ThemeHint": "Choisissez le mode sombre, le mode clair ou le thème du système.",
+    "ThemeOptDark": "Mode sombre",
+    "ThemeOptLight": "Mode clair",
+    "ThemeOptSystem": "Suivre le système (Auto)",
+    "ThemeUpdatedMsg": "Thème mis à jour : {0}."
   },
   "es": {
     "Ok": "Aceptar",
@@ -1281,7 +1299,13 @@
     "AccountsCountFormat": "Cuentas activas: {0}  |  Papelera: {1}",
     "VaultFileFormat": "Archivo de bóveda: {0}",
     "ProviderFingerprint": "Huella digital",
-    "ProviderWindowsHello": "Windows Hello"
+    "ProviderWindowsHello": "Windows Hello",
+    "ThemeSection": "Tema / Apariencia",
+    "ThemeHint": "Elige modo oscuro, modo claro o seguir el tema del sistema.",
+    "ThemeOptDark": "Modo oscuro",
+    "ThemeOptLight": "Modo claro",
+    "ThemeOptSystem": "Seguir al sistema (Auto)",
+    "ThemeUpdatedMsg": "Tema actualizado a: {0}."
   },
   "it": {
     "Ok": "OK",
@@ -1602,7 +1626,13 @@
     "AccountsCountFormat": "Account attivi: {0}  |  Cestino: {1}",
     "VaultFileFormat": "File cassaforte: {0}",
     "ProviderFingerprint": "Impronta digitale",
-    "ProviderWindowsHello": "Windows Hello"
+    "ProviderWindowsHello": "Windows Hello",
+    "ThemeSection": "Tema / Aspetto",
+    "ThemeHint": "Scegli modalità scura, modalità chiara o segui il sistema.",
+    "ThemeOptDark": "Modalità scura",
+    "ThemeOptLight": "Modalità chiara",
+    "ThemeOptSystem": "Segui il sistema (Auto)",
+    "ThemeUpdatedMsg": "Tema aggiornato a: {0}."
   },
   "pt": {
     "Ok": "OK",
@@ -1923,7 +1953,13 @@
     "AccountsCountFormat": "Contas ativas: {0}  |  Reciclagem: {1}",
     "VaultFileFormat": "Ficheiro do cofre: {0}",
     "ProviderFingerprint": "Impressão digital",
-    "ProviderWindowsHello": "Windows Hello"
+    "ProviderWindowsHello": "Windows Hello",
+    "ThemeSection": "Tema / Aparência",
+    "ThemeHint": "Escolha o modo escuro, modo claro ou siga o tema do sistema.",
+    "ThemeOptDark": "Modo escuro",
+    "ThemeOptLight": "Modo claro",
+    "ThemeOptSystem": "Seguir o sistema (Auto)",
+    "ThemeUpdatedMsg": "Tema atualizado para: {0}."
   },
   "pl": {
     "Ok": "OK",
@@ -2244,7 +2280,13 @@
     "AccountsCountFormat": "Aktywne konta: {0}  |  Kosz: {1}",
     "VaultFileFormat": "Plik sejfu: {0}",
     "ProviderFingerprint": "Odcisk palca",
-    "ProviderWindowsHello": "Windows Hello"
+    "ProviderWindowsHello": "Windows Hello",
+    "ThemeSection": "Motyw / Wygląd",
+    "ThemeHint": "Wybierz tryb ciemny, jasny lub dopasuj do systemu.",
+    "ThemeOptDark": "Tryb ciemny",
+    "ThemeOptLight": "Tryb jasny",
+    "ThemeOptSystem": "Zgodnie z systemem (Auto)",
+    "ThemeUpdatedMsg": "Zmieniono motyw na: {0}."
   },
   "no": {
     "Ok": "OK",
@@ -2565,7 +2607,13 @@
     "AccountsCountFormat": "Aktive kontoer: {0}  |  Papirkurv: {1}",
     "VaultFileFormat": "Hvelvfil: {0}",
     "ProviderFingerprint": "Fingeravtrykk",
-    "ProviderWindowsHello": "Windows Hello"
+    "ProviderWindowsHello": "Windows Hello",
+    "ThemeSection": "Tema / Utseende",
+    "ThemeHint": "Velg mørk modus, lys modus eller følg systemet.",
+    "ThemeOptDark": "Mørk modus",
+    "ThemeOptLight": "Lys modus",
+    "ThemeOptSystem": "Følg systemet (Auto)",
+    "ThemeUpdatedMsg": "Tema oppdatert til: {0}."
   },
   "da": {
     "Ok": "OK",
@@ -2886,6 +2934,12 @@
     "AccountsCountFormat": "Aktive konti: {0}  |  Papirkurv: {1}",
     "VaultFileFormat": "Boksfil: {0}",
     "ProviderFingerprint": "Fingeraftryk",
-    "ProviderWindowsHello": "Windows Hello"
+    "ProviderWindowsHello": "Windows Hello",
+    "ThemeSection": "Tema / Udseende",
+    "ThemeHint": "Vælg mørk tilstand, lys tilstand eller følg systemet.",
+    "ThemeOptDark": "Mørk tilstand",
+    "ThemeOptLight": "Lys tilstand",
+    "ThemeOptSystem": "Følg systemet (Auto)",
+    "ThemeUpdatedMsg": "Tema opdateret til: {0}."
   }
 }

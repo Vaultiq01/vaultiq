@@ -31,6 +31,7 @@ public partial class SettingsPage : ContentPage
     private readonly CsvImportService _csvImport;
     private readonly IColdKeyStorageService _coldKeyStorage;
     private readonly LocalizationService _loc;
+    private readonly ThemeService _theme;
     private bool _isAvailable;
     private bool _isEnrolled;
     private bool _suppressAutoLockEvents;
@@ -53,7 +54,8 @@ public partial class SettingsPage : ContentPage
         TotpService totp,
         CsvImportService csvImport,
         IColdKeyStorageService coldKeyStorage,
-        LocalizationService loc)
+        LocalizationService loc,
+        ThemeService theme)
     {
         InitializeComponent();
         _session = session;
@@ -68,6 +70,7 @@ public partial class SettingsPage : ContentPage
         _csvImport = csvImport;
         _coldKeyStorage = coldKeyStorage;
         _loc = loc;
+        _theme = theme;
 
         _suppressAutoLockEvents = true;
         AutoLockPicker.ItemsSource = TimeoutOptions.Select(o => o.Label).ToList();
@@ -183,6 +186,9 @@ public partial class SettingsPage : ContentPage
         DesktopHeaderLabel.Text = _loc.T("SettingsTitle");
         LanguageTitleLabel.Text = _loc.T("LanguageSection");
         LanguageHintLabel.Text = _loc.T("LanguageHint");
+        ThemeTitleLabel.Text = _loc.T("ThemeSection");
+        ThemeHintLabel.Text = _loc.T("ThemeHint");
+        RefreshThemePickerItems();
         AndroidAutofillTitleLabel.Text = _loc.T("AndroidAutofillSection");
         AndroidAutofillButton.Text = _loc.T("EnableAutofillBtn");
         AppTotpTitleLabel.Text = _loc.T("GoogleAuthSection");
@@ -335,6 +341,30 @@ public partial class SettingsPage : ContentPage
         if (_suppressAutoLockEvents || idx < 0 || idx >= LocalizationService.SupportedOptions.Count) return;
         _loc.SetLanguagePreference(LocalizationService.SupportedOptions[idx].Code);
         await RefreshUiAsync();
+    }
+
+    private void RefreshThemePickerItems()
+    {
+        _suppressAutoLockEvents = true;
+        ThemePicker.ItemsSource = new List<string>
+        {
+            _loc.T("ThemeOptDark"),
+            _loc.T("ThemeOptLight"),
+            _loc.T("ThemeOptSystem")
+        };
+        ThemePicker.SelectedIndex = _theme.GetSelectedOptionIndex();
+        _suppressAutoLockEvents = false;
+    }
+
+    private async void OnThemePickerChanged(object? sender, EventArgs e)
+    {
+        int idx = ThemePicker.SelectedIndex;
+        if (_suppressAutoLockEvents || idx < 0 || idx > 2) return;
+        _autoLock.RecordActivity();
+        _theme.SetThemePreference(ThemeService.CodeFromIndex(idx));
+        await RefreshUiAsync();
+        string chosenLabel = ThemePicker.ItemsSource?[idx]?.ToString() ?? string.Empty;
+        ShowStatus(_loc.Format("ThemeUpdatedMsg", chosenLabel), isError: false);
     }
 
     private async void OnOpenTrashClicked(object? sender, EventArgs e)

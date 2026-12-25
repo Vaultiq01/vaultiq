@@ -7,16 +7,19 @@ public partial class AppShell : Shell
 {
     private readonly VaultSessionService _session;
     private readonly LocalizationService _loc;
+    private readonly ThemeService _theme;
     private readonly InactivityAutoLockService _autoLock;
 
     public AppShell(
         VaultSessionService session,
         LocalizationService loc,
+        ThemeService theme,
         InactivityAutoLockService autoLock)
     {
         InitializeComponent();
         _session = session;
         _loc = loc;
+        _theme = theme;
         _autoLock = autoLock;
 
         Routing.RegisterRoute(nameof(EntryDetailPage), typeof(EntryDetailPage));
@@ -27,6 +30,7 @@ public partial class AppShell : Shell
         Routing.RegisterRoute(nameof(SupportPage), typeof(SupportPage));
 
         _loc.LanguageChanged += OnLanguageChanged;
+        _theme.ThemeChanged += () => MainThread.BeginInvokeOnMainThread(UpdateActiveSidebarState);
         Navigated += OnShellNavigated;
         Loaded += (_, _) =>
         {

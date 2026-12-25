@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="PasswordVault.App.Pages.SupportPage"
              Title="Stöd Vaultiq"
-             BackgroundColor="{StaticResource VaultBackground}">
+             BackgroundColor="{DynamicResource VaultBackground}">
 
     <ScrollView>
         <VerticalStackLayout Padding="{OnIdiom Phone='16,14', Default='28,22,28,24'}" Spacing="16" MaximumWidthRequest="760" HorizontalOptions="Fill">
@@ -12,12 +12,12 @@
                    Text="Support &amp; Feedback"
                    FontSize="22"
                    FontAttributes="Bold"
-                   TextColor="{StaticResource VaultText}"
+                   TextColor="{DynamicResource VaultText}"
                    IsVisible="{OnIdiom Phone=False, Default=True}" />
 
             <!-- Hero Card -->
-            <Border BackgroundColor="{StaticResource VaultSurface}"
-                    Stroke="{StaticResource VaultBorder}"
+            <Border BackgroundColor="{DynamicResource VaultSurface}"
+                    Stroke="{DynamicResource VaultBorderBrush}"
                     StrokeThickness="1"
                     StrokeShape="RoundRectangle 18"
                     Padding="22">
@@ -31,17 +31,17 @@
                            Text="Stöd utvecklingen av Vaultiq"
                            FontSize="21"
                            FontAttributes="Bold"
-                           TextColor="{StaticResource VaultText}"
+                           TextColor="{DynamicResource VaultText}"
                            HorizontalTextAlignment="Center" />
 
                     <Label x:Name="HeroBodyLabel"
                            Text="Vaultiq är 100 % lokalt, reklamfritt och spårar ingenting. Alla säkerhetsfunktioner är alltid gratis. Om appen hjälper dig i vardagen får du gärna skänka ett valfritt bidrag för att hålla projektet uppdaterat och underhållet!"
                            FontSize="13"
-                           TextColor="{StaticResource VaultSecondaryText}"
+                           TextColor="{DynamicResource VaultSecondaryText}"
                            HorizontalTextAlignment="Center" />
 
-                    <Border BackgroundColor="{StaticResource VaultSurfaceAlt}"
-                            Stroke="{StaticResource Success}"
+                    <Border BackgroundColor="{DynamicResource VaultSurfaceAlt}"
+                            Stroke="{DynamicResource SuccessBrush}"
                             StrokeThickness="1"
                             StrokeShape="RoundRectangle 10"
                             Padding="10,6"
@@ -50,14 +50,14 @@
                                Text="100 % frivilligt • Alla funktioner ingår alltid"
                                FontSize="11"
                                FontAttributes="Bold"
-                               TextColor="{StaticResource SuccessGlow}" />
+                               TextColor="{DynamicResource SuccessGlow}" />
                     </Border>
                 </VerticalStackLayout>
             </Border>
 
             <!-- Website Support Card -->
-            <Border BackgroundColor="{StaticResource VaultSurface}"
-                    Stroke="{StaticResource Primary}"
+            <Border BackgroundColor="{DynamicResource VaultSurface}"
+                    Stroke="{DynamicResource PrimaryBrush}"
                     StrokeThickness="1"
                     StrokeShape="RoundRectangle 16"
                     Padding="18">
@@ -66,15 +66,15 @@
                            Text="Donationssida online"
                            FontSize="16"
                            FontAttributes="Bold"
-                           TextColor="{StaticResource VaultText}" />
+                           TextColor="{DynamicResource VaultText}" />
                     <Label x:Name="WebsiteHintLabel"
                            Text="Öppna Vaultiqs webbsida för att välja belopp och betalningssätt tryggt i din webbläsare."
                            FontSize="12"
-                           TextColor="{StaticResource VaultMutedText}" />
+                           TextColor="{DynamicResource VaultMutedText}" />
 
                     <Button x:Name="OpenWebsiteButton"
                             Text="Öppna donationssidan"
-                            BackgroundColor="{StaticResource Primary}"
+                            BackgroundColor="{DynamicResource Primary}"
                             TextColor="White"
                             FontAttributes="Bold"
                             CornerRadius="12"
@@ -84,8 +84,8 @@
             </Border>
 
             <!-- External Platforms Card -->
-            <Border BackgroundColor="{StaticResource VaultSurface}"
-                    Stroke="{StaticResource VaultBorder}"
+            <Border BackgroundColor="{DynamicResource VaultSurface}"
+                    Stroke="{DynamicResource VaultBorderBrush}"
                     StrokeThickness="1"
                     StrokeShape="RoundRectangle 16"
                     Padding="18">
@@ -94,34 +94,34 @@
                            Text="Andra sätt att stötta"
                            FontSize="16"
                            FontAttributes="Bold"
-                           TextColor="{StaticResource VaultText}" />
+                           TextColor="{DynamicResource VaultText}" />
 
                     <Button x:Name="BuyMeACoffeeButton"
                             Text="Buy Me a Coffee"
-                            BackgroundColor="{StaticResource VaultSurfaceAlt}"
-                            BorderColor="{StaticResource Warning}"
+                            BackgroundColor="{DynamicResource VaultSurfaceAlt}"
+                            BorderColor="{DynamicResource Warning}"
                             BorderWidth="1"
-                            TextColor="{StaticResource Warning}"
+                            TextColor="{DynamicResource Warning}"
                             CornerRadius="10"
                             HeightRequest="42"
                             Clicked="OnOpenBuyMeACoffeeClicked" />
 
                     <Button x:Name="GitHubSponsorsButton"
                             Text="GitHub Sponsors"
-                            BackgroundColor="{StaticResource VaultSurfaceAlt}"
-                            BorderColor="{StaticResource VaultBorderStrong}"
+                            BackgroundColor="{DynamicResource VaultSurfaceAlt}"
+                            BorderColor="{DynamicResource VaultBorderStrong}"
                             BorderWidth="1"
-                            TextColor="{StaticResource VaultText}"
+                            TextColor="{DynamicResource VaultText}"
                             CornerRadius="10"
                             HeightRequest="42"
                             Clicked="OnOpenGitHubSponsorsClicked" />
 
                     <Button x:Name="PayPalButton"
                             Text="PayPal.me"
-                            BackgroundColor="{StaticResource VaultSurfaceAlt}"
-                            BorderColor="{StaticResource VaultBorderStrong}"
+                            BackgroundColor="{DynamicResource VaultSurfaceAlt}"
+                            BorderColor="{DynamicResource VaultBorderStrong}"
                             BorderWidth="1"
-                            TextColor="{StaticResource VaultText}"
+                            TextColor="{DynamicResource VaultText}"
                             CornerRadius="10"
                             HeightRequest="42"
                             Clicked="OnOpenPayPalClicked" />
@@ -129,8 +129,8 @@
             </Border>
 
             <!-- Feature Request / Feedback Card -->
-            <Border BackgroundColor="{StaticResource VaultSurface}"
-                    Stroke="{StaticResource VaultBorderStrong}"
+            <Border BackgroundColor="{DynamicResource VaultSurface}"
+                    Stroke="{DynamicResource VaultBorderStrongBrush}"
                     StrokeThickness="1"
                     StrokeShape="RoundRectangle 16"
                     Padding="18">
@@ -139,33 +139,33 @@
                            Text="Önska en funktion eller ge feedback"
                            FontSize="16"
                            FontAttributes="Bold"
-                           TextColor="{StaticResource VaultText}" />
+                           TextColor="{DynamicResource VaultText}" />
                     <Label x:Name="FeatureHintLabel"
                            Text="Har du en idé som skulle göra Vaultiq ännu bättre? Skriv här – ingen valvdata bifogas någonsin."
                            FontSize="12"
-                           TextColor="{StaticResource VaultMutedText}" />
+                           TextColor="{DynamicResource VaultMutedText}" />
 
                     <Entry x:Name="FeatureTitleEntry"
                            Placeholder="Kort titel (t.ex. Stöd för hårdvarunyckel)"
                            PlaceholderColor="{StaticResource Gray500}"
-                           TextColor="{StaticResource VaultText}"
-                           BackgroundColor="{StaticResource VaultSurfaceAlt}" />
+                           TextColor="{DynamicResource VaultText}"
+                           BackgroundColor="{DynamicResource VaultSurfaceAlt}" />
 
                     <Editor x:Name="FeatureBodyEditor"
                             Placeholder="Beskriv funktionen eller problemet..."
                             PlaceholderColor="{StaticResource Gray500}"
-                            TextColor="{StaticResource VaultText}"
-                            BackgroundColor="{StaticResource VaultSurfaceAlt}"
+                            TextColor="{DynamicResource VaultText}"
+                            BackgroundColor="{DynamicResource VaultSurfaceAlt}"
                             HeightRequest="100" />
 
                     <HorizontalStackLayout Spacing="8">
                         <CheckBox x:Name="IncludeDeviceCheckBox"
                                   IsChecked="True"
-                                  Color="{StaticResource Primary}" />
+                                  Color="{DynamicResource Primary}" />
                         <Label x:Name="IncludeDeviceLabel"
                                Text="Inkludera plattform &amp; appversion (aldrig lösenord)"
                                FontSize="12"
-                               TextColor="{StaticResource VaultSecondaryText}"
+                               TextColor="{DynamicResource VaultSecondaryText}"
                                VerticalOptions="Center" />
                     </HorizontalStackLayout>
 
@@ -173,7 +173,7 @@
                         <Button x:Name="SendEmailFeatureButton"
                                 Grid.Column="0"
                                 Text="Skicka via e-post"
-                                BackgroundColor="{StaticResource Primary}"
+                                BackgroundColor="{DynamicResource Primary}"
                                 TextColor="White"
                                 FontAttributes="Bold"
                                 CornerRadius="10"
@@ -182,10 +182,10 @@
                         <Button x:Name="SendGitHubFeatureButton"
                                 Grid.Column="1"
                                 Text="Skapa på GitHub"
-                                BackgroundColor="{StaticResource VaultSurfaceAlt}"
-                                BorderColor="{StaticResource Tertiary}"
+                                BackgroundColor="{DynamicResource VaultSurfaceAlt}"
+                                BorderColor="{DynamicResource Tertiary}"
                                 BorderWidth="1"
-                                TextColor="{StaticResource TertiaryGlow}"
+                                TextColor="{DynamicResource TertiaryGlow}"
                                 CornerRadius="10"
                                 HeightRequest="42"
                                 Clicked="OnSendFeatureGitHubClicked" />
@@ -195,7 +195,7 @@
 
             <Label x:Name="StatusLabel"
                    FontSize="12"
-                   TextColor="{StaticResource SuccessGlow}"
+                   TextColor="{DynamicResource SuccessGlow}"
                    HorizontalTextAlignment="Center"
                    IsVisible="False" />
 
